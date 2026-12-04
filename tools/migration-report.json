@@ -1,0 +1,141 @@
+{
+  "source": "V1.2 ts-spaces/mindscope/index.html (read-only extraction)",
+  "totalQuestions": 387,
+  "counts": {
+    "cognitive": 96,
+    "bigfive": 50,
+    "mbti": 36,
+    "eq": 34,
+    "self": 48,
+    "hexaco": 24,
+    "riasec": 30,
+    "values": 21,
+    "critical": 24,
+    "learning": 24
+  },
+  "cognitivePerDimension": {
+    "logic": {
+      "total": 12,
+      "basic": 4,
+      "medium": 4,
+      "hard": 4,
+      "svg": 0
+    },
+    "abstract": {
+      "total": 12,
+      "basic": 4,
+      "medium": 4,
+      "hard": 4,
+      "svg": 0
+    },
+    "number": {
+      "total": 12,
+      "basic": 4,
+      "medium": 4,
+      "hard": 4,
+      "svg": 0
+    },
+    "verbal": {
+      "total": 12,
+      "basic": 4,
+      "medium": 4,
+      "hard": 4,
+      "svg": 0
+    },
+    "spatial": {
+      "total": 12,
+      "basic": 4,
+      "medium": 4,
+      "hard": 4,
+      "svg": 7
+    },
+    "memory": {
+      "total": 12,
+      "basic": 4,
+      "medium": 4,
+      "hard": 4,
+      "svg": 0
+    },
+    "pattern": {
+      "total": 12,
+      "basic": 4,
+      "medium": 4,
+      "hard": 4,
+      "svg": 6
+    },
+    "solve": {
+      "total": 12,
+      "basic": 4,
+      "medium": 4,
+      "hard": 4,
+      "svg": 0
+    }
+  },
+  "gaps": [
+    "大五 IPIP-50 英文原文条目未随机器提取保留（源文件注释中）；seed 仅记录中文译写 + 反向键，持续标注非标准化译写。",
+    "认知 SVG 参数化：13 题已参数化；其余空间/模式题仍为文字题干，Stage 2 可继续转换（目标 ≥50% 已达成：空间 7/12、模式 6/12）。",
+    "V1.2 全部题库的信度、效度、常模、题目分析均为「未测试」——无真实样本，Stage 1 不计算、不虚构。"
+  ],
+  "fixes": [
+    {
+      "area": "taxonomy",
+      "fix": "统一为 7 大类别：MBTI 由 V1.2 的「人格探索」归入「人格测评与探索」；V1.2 的 8 个渲染类别（CAT_ORDER）不再使用；原类别保留在 v12Category 字段备查。"
+    },
+    {
+      "area": "cognitive",
+      "fix": "solve 维度难度配平：COG-092（读 5–28 页共几页）由「中等」改为「基础」，内容与答案不变；配平后 8 维度在 96 题池中均为 4 基础 / 4 中等 / 4 较难。"
+    },
+    {
+      "area": "cognitive",
+      "fix": "COG-075「长方体绕最长边旋转」解析改为严格圆柱体：垂直于最长边的截面为宽×高矩形，绕其一边旋转扫过的空间是以该边长为高、半径为截面对角线长度的圆柱体，不是近似。"
+    },
+    {
+      "area": "cognitive",
+      "fix": "空间想象 7/12、模式识别 6/12 共 13 题升级为 JSON 参数驱动的 SVG 图形题（paperFold / rotate / mirror / cubeNet / cuboidRotate / matrix3x3 / sequence / clock / grid3x3 / arrows）；COG-073 原纯文字「字母 F 照镜子」题替换为参数化三角形+圆点镜像题（题干、选项、答案、解析同步重写，reviewStatus=v2_revised）。"
+    },
+    {
+      "area": "cognitive",
+      "fix": "认知报告文案不再写死「每维度 6 题」：limits 文本改为按题池与试卷版本动态表述；报告层须按实际作答题量读取（数据结构已在 BankTest.scoringConfig.forms 中记录三种试卷题量）。"
+    },
+    {
+      "area": "bigfive",
+      "fix": "IPIP-50 原样保留：50 题条目、维度归属与官方反向评分键（6 - v）逐题核对无改动；英文原文未随 V1.2 机器提取保留（源文件注释中），seed 仅记录中文译写并持续标注非标准化译写。"
+    },
+    {
+      "area": "eq",
+      "fix": "修正 V1.2 排序公式错误：原 `b.pts/a.max - a.pts/b.max` 改为 `b.pts/b.max - a.pts/a.max`；该公式仅用于情境任务内部相对排序展示，Stage 2 scoring.ts 中实现，seed 阶段已在 scoringConfig 中记录正确公式。"
+    },
+    {
+      "area": "eq",
+      "fix": "消除选项位置与字数偏差：V1.2 的 16 道情境题最高分选项全部位于 A 位（16/16），字数比最高 3.14。V2.0 全部 16 题重写干扰项为真实情境下的合理权衡选项，最高分选项字数 / 其他选项均值全部 ≤ 1.31（linter 实测）；渲染层须接入确定性打乱 seed=hash(sessionId+questionId)，按稳定 optionKey 计分——seed 已为每选项分配稳定 key（a/b/c/d），打乱实现在 Stage 2 shuffle.ts，Stage 1 由 linter 做 1000 种子均衡性校验。"
+    },
+    {
+      "area": "self",
+      "fix": "Q_SELF stress 维度配平：V1.2 为应对策略 4 / 情绪反应 3 / 身体反应 2 / 社会支持 3。V2.0 将第 28 题（原第 4 条应对策略「任务再多，我也会先列出清单」）改写为身体反应条目「压力大的时候，我的身体会先发出信号，比如肩膀发紧、心跳加快或容易疲倦。」（反向计分），配平后 4 主题 × 4 子构念 × 3 题 = 48 题；预计耗时由 6 分钟更新为 9 分钟；移除 V1.2 中「子构念仅 1–2 题」的过时描述。"
+    },
+    {
+      "area": "critical",
+      "fix": "V1.2 的 24 道批判性思维题没有任何逐题 source 字段（源文件缺失，非提取丢失）。V2.0 seed 统一标注来源为「本站自编 · 批判性思维与决策（表现型任务）」，reviewStatus 记为 needs_review，待内容复核时补写逐题设计依据；linter 要求 source 非空，此处为明确标注的默认值，不是编造的文献来源。"
+    },
+    {
+      "area": "learning",
+      "fix": "交卷崩溃修复（数据层）：AssessmentSession.itemOrderJson + AnswerRecord 全量作答映射保证逐题回顾总能取到 answers；Question.difficulty 可为空，回顾卡片在无 diff 字段的测评（critical、learning）中隐藏难度栏而非留空——该渲染规则已写入类型契约与 CHANGELOG，UI 实现在 Stage 3；seed 阶段已保证 critical/learning 全部题目的 difficulty 为 null。"
+    },
+    {
+      "area": "keyboard",
+      "fix": "键盘快捷键索引越界修复（契约）：作答页快捷键须统一读取当前试卷实例 session.items[idx]，而非静态全量题库 QUESTIONS[testId][idx]；AssessmentSession.itemOrderJson 即为该实例的题目顺序来源；UI 实现在 Stage 3，Stage 1 已在数据模型与 CHANGELOG 中锁定该规则。"
+    },
+    {
+      "area": "memory-timer",
+      "fix": "记忆任务计时契约：记忆任务倒计时一旦启动，切换标签页仅暂停计时、绝不重置剩余秒数；练习模式（可提前跳过）与标准呈现模式（固定 6 秒不可跳过）严格区分；状态字段为 AssessmentSession.memoryTimersJson（{questionCode: remainingSec, mode}），UI 实现在 Stage 3。"
+    },
+    {
+      "area": "form-switch",
+      "fix": "切换认知 48/64/80 试卷契约：若存在未完成会话须弹出二次确认，禁止静默清空进度；会话状态由 AssessmentSession.status=IN_PROGRESS 判定，UI 实现在 Stage 3。"
+    },
+    {
+      "area": "learning-crash",
+      "fix": "learning 交卷崩溃：根因为 V1.2 自检用全 5 分构造作答时结果记录未保存完整作答映射；V2.0 的 AssessmentResult.scoresJson 与 AnswerRecord 全量映射保证逐题回顾有据可查。"
+    }
+  ]
+}

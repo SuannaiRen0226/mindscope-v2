@@ -1,0 +1,379 @@
+=== MindScope V2.0 final gates (post-Stage 5 cleanup) ===
+Fri Dec  4 16:04:26 UTC 2026
+
+=== 1. npx tsc --noEmit ===
+exit code: 0
+
+=== 2. npx eslint src/ tests/ scripts/ ===
+exit code: 0
+
+=== 3. npm run lint:bank ===
+
+> mindscope-v2@2.0.0 lint:bank
+> tsx scripts/lint-bank.ts
+
+MindScope bank linter
+Banks: 10  Questions: 387
+--- checks ---
+  PASS cognitive: total 96 OK
+  PASS cognitive: dimension distribution OK
+  PASS cognitive: difficulty 4/4/4 per dimension OK
+  PASS cognitive: SVG coverage spatial 12/12, pattern 6/12
+  PASS cognitive: metadata + scoring keys OK (96 items)
+  PASS cognitive: shuffle balance 1000 seeds OK (96 four-option items)
+  PASS bigfive: total 50 OK
+  PASS bigfive: dimension distribution OK
+  PASS bigfive: metadata + scoring keys OK (50 items)
+  PASS mbti: total 36 OK
+  PASS mbti: dimension distribution OK
+  PASS mbti: metadata + scoring keys OK (36 items)
+  PASS eq: total 34 OK
+  PASS eq: dimension distribution OK
+  PASS eq: metadata + scoring keys OK (34 items)
+  PASS eq: worst max-option word ratio 1.29 (EQ-004) <= 1.4
+  PASS eq: shuffle balance 1000 seeds OK (16 four-option items)
+  PASS self: total 48 OK
+  PASS self: dimension distribution OK
+  PASS self: 16 sub-constructs x 3 OK
+  PASS self: metadata + scoring keys OK (48 items)
+  PASS hexaco: total 24 OK
+  PASS hexaco: dimension distribution OK
+  PASS hexaco: metadata + scoring keys OK (24 items)
+  PASS riasec: total 30 OK
+  PASS riasec: dimension distribution OK
+  PASS riasec: metadata + scoring keys OK (30 items)
+  PASS values: total 21 OK
+  PASS values: dimension distribution OK
+  PASS values: metadata + scoring keys OK (21 items)
+  PASS critical: total 24 OK
+  PASS critical: dimension distribution OK
+  PASS critical: metadata + scoring keys OK (24 items)
+  PASS critical: shuffle balance 1000 seeds OK (24 four-option items)
+  PASS learning: total 24 OK
+  PASS learning: dimension distribution OK
+  PASS learning: metadata + scoring keys OK (24 items)
+  PASS learning: shuffle balance 1000 seeds OK (12 four-option items)
+RESULT: PASS — 0 errors, 0 warning(s)
+exit code: 0
+
+=== 4. npx vitest run ===
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /home/hatch/workspace/mindscope-v2
+
+ ✓ tests/unit/stats.test.ts (10 tests) 16ms
+ ✓ tests/unit/scoring.likert-mbti-self.test.ts (15 tests) 83ms
+ ✓ tests/unit/ai.test.ts (21 tests) 32ms
+ ✓ tests/unit/scoring.cognitive.test.ts (13 tests) 91ms
+ ✓ tests/unit/shuffle.test.ts (11 tests) 74ms
+ ✓ tests/unit/svg-tasks.test.ts (13 tests) 13ms
+ ✓ tests/unit/admin.test.ts (14 tests) 83ms
+ ✓ tests/unit/scoring.eq-learning.test.ts (6 tests) 73ms
+ ✓ tests/unit/guest.test.ts (3 tests) 5ms
+ ✓ tests/unit/bank-db.test.ts (11 tests) 314ms
+
+ Test Files  10 passed (10)
+      Tests  117 passed (117)
+   Start at  16:04:48
+   Duration  4.96s (transform 2.03s, setup 0ms, collect 3.94s, tests 784ms, environment 3ms, prepare 4.12s)
+
+exit code: 0
+
+=== 5. npm run build ===
+
+> mindscope-v2@2.0.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Environments: .env
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 11.9s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/15) ...
+   Generating static pages (3/15) 
+   Generating static pages (7/15) 
+   Generating static pages (11/15) 
+ ✓ Generating static pages (15/15)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                      184 B         106 kB
+├ ○ /_not-found                             1 kB         103 kB
+├ ○ /about                                 184 B         106 kB
+├ ƒ /account                             3.48 kB         109 kB
+├ ○ /account/login                       1.09 kB         107 kB
+├ ○ /account/register                    1.53 kB         107 kB
+├ ƒ /admin                                 184 B         106 kB
+├ ƒ /admin/audit                           211 B         103 kB
+├ ƒ /admin/evidence                      1.69 kB         104 kB
+├ ƒ /admin/stats/[versionId]               184 B         106 kB
+├ ƒ /admin/tests                           877 B         107 kB
+├ ƒ /admin/tests/[slug]                  2.69 kB         109 kB
+├ ƒ /api/account                           211 B         103 kB
+├ ƒ /api/account/compare                   211 B         103 kB
+├ ƒ /api/account/consents                  211 B         103 kB
+├ ƒ /api/account/me                        211 B         103 kB
+├ ƒ /api/account/profile                   211 B         103 kB
+├ ƒ /api/account/results                   211 B         103 kB
+├ ƒ /api/admin/audit                       211 B         103 kB
+├ ƒ /api/admin/evidence                    211 B         103 kB
+├ ƒ /api/admin/evidence/[id]               211 B         103 kB
+├ ƒ /api/admin/overview                    211 B         103 kB
+├ ƒ /api/admin/questions/[id]              211 B         103 kB
+├ ƒ /api/admin/references                  211 B         103 kB
+├ ƒ /api/admin/references/[id]             211 B         103 kB
+├ ƒ /api/admin/stats/[versionId]           211 B         103 kB
+├ ƒ /api/admin/tests                       211 B         103 kB
+├ ƒ /api/admin/versions/[id]               211 B         103 kB
+├ ƒ /api/admin/versions/[id]/clone         211 B         103 kB
+├ ƒ /api/admin/versions/[id]/publish       211 B         103 kB
+├ ƒ /api/admin/versions/[id]/questions     211 B         103 kB
+├ ƒ /api/auth/[...nextauth]                211 B         103 kB
+├ ƒ /api/results/[id]                      211 B         103 kB
+├ ƒ /api/results/[id]/ai-report            211 B         103 kB
+├ ƒ /api/results/[id]/html                 211 B         103 kB
+├ ƒ /api/results/[id]/pdf                  211 B         103 kB
+├ ƒ /api/sessions                          211 B         103 kB
+├ ƒ /api/sessions/[id]                     211 B         103 kB
+├ ƒ /api/sessions/[id]/submit              211 B         103 kB
+├ ƒ /api/stats/[slug]                      211 B         103 kB
+├ ƒ /api/tests                             211 B         103 kB
+├ ƒ /api/tests/[slug]                      211 B         103 kB
+├ ƒ /evidence                              184 B         106 kB
+├ ƒ /quiz/[sessionId]                    11.6 kB         114 kB
+├ ƒ /reports/[id]/print                    318 B         103 kB
+├ ƒ /results/[id]                         114 kB         217 kB
+├ ƒ /tests                                2.4 kB         108 kB
+└ ƒ /tests/[slug]                        1.91 kB         108 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/1255-d8a1861c775d9bcc.js      46.3 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js  54.2 kB
+  └ other shared chunks (total)          1.98 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit code: 0
+
+=== 6. npx playwright test (default config; version-flow test must SKIP here) ===
+
+Running 18 tests using 1 worker
+
+  ✓   1 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes bigfive (50 items, zero console errors) (23.2s)
+  ✓   2 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes mbti (36 items, zero console errors) (14.6s)
+  ✓   3 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes eq (34 items, zero console errors) (14.3s)
+  ✓   4 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes self (48 items, zero console errors) (19.0s)
+  ✓   5 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes hexaco (24 items, zero console errors) (10.6s)
+  ✓   6 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes riasec (30 items, zero console errors) (12.6s)
+  ✓   7 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes values (21 items, zero console errors) (9.6s)
+  ✓   8 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes critical (24 items, zero console errors) (10.7s)
+  ✓   9 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes learning (24 items, zero console errors) (10.6s)
+  ✓  10 tests/e2e/full-flow.spec.ts:94:3 › anonymous completes cognitive (64 items, zero console errors) (1.1m)
+  ✓  11 tests/e2e/full-flow.spec.ts:99:1 › breakpoint resume keeps answers after reload (1.7s)
+  ✓  12 tests/e2e/full-flow.spec.ts:115:1 › test centre filters, theme toggle, evidence page (1.8s)
+  ✓  13 tests/e2e/stage4.spec.ts:44:1 › stage 4: fallback AI, PDF/HTML export, account lifecycle (42.0s)
+  -  14 tests/e2e/stage5.spec.ts:92:1 › stage 5: RBAC + immutable version flow + CSRF + stats lock
+  ✓  15 tests/e2e/stage5.spec.ts:206:1 › stage 5: viewports have no horizontal overflow; reduced motion honoured (25.5s)
+  ✓  16 tests/e2e/stage5.spec.ts:229:1 › stage 5: quiz page has no overflow at 360/390 (SVG + Likert) (6.7s)
+  ✓  17 tests/e2e/stage5.spec.ts:282:1 › stage 5: reduced motion (735ms)
+  ✓  18 tests/e2e/stage5.spec.ts:297:1 › stage 5: under-14 can never write a ResearchContribution (11.9s)
+
+  1 skipped
+  17 passed (4.8m)
+exit code: 0
+
+=== 7. npm run test:e2e:stage5 (isolated test DB, version-flow test must RUN here) ===
+
+> mindscope-v2@2.0.0 test:e2e:stage5
+> bash scripts/run-stage5-e2e.sh
+
+== 准备隔离测试库 mindscope_e2e（真实库不受影响） ==
+NOTICE:  database "mindscope_e2e" does not exist, skipping
+DROP DATABASE
+CREATE DATABASE
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "mindscope_e2e", schema "public" at "localhost:5432"
+
+2 migrations found in prisma/migrations
+
+Applying migration `20261204103057_init`
+Applying migration `20261204132639_stage4_auth`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261204103057_init/
+    └─ migration.sql
+  └─ 20261204132639_stage4_auth/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+MindScope seed: per-bank versions (cognitive v2.0.1, bigfive v2.0.1, others v2.0.0)
+  cognitive: 96 questions, 8 dimensions
+  bigfive: 50 questions, 5 dimensions
+  mbti: 36 questions, 4 dimensions
+  eq: 34 questions, 10 dimensions
+  self: 48 questions, 4 dimensions
+  hexaco: 24 questions, 6 dimensions
+  riasec: 30 questions, 6 dimensions
+  values: 21 questions, 7 dimensions
+  critical: 24 questions, 8 dimensions
+  learning: 24 questions, 8 dimensions
+Seed done: tests=10 versions=10 dimensions=66 questions=387 evidence=10 references=17
+== 运行隔离 E2E（stage5.spec.ts，端口 3100） ==
+
+Running 5 tests using 1 worker
+
+  ✘  1 tests/e2e/stage5.spec.ts:92:1 › stage 5: RBAC + immutable version flow + CSRF + stats lock (43.9s)
+  ✓  2 tests/e2e/stage5.spec.ts:206:1 › stage 5: viewports have no horizontal overflow; reduced motion honoured (25.5s)
+  ✓  3 tests/e2e/stage5.spec.ts:229:1 › stage 5: quiz page has no overflow at 360/390 (SVG + Likert) (5.3s)
+  ✓  4 tests/e2e/stage5.spec.ts:282:1 › stage 5: reduced motion (713ms)
+  ✘  5 tests/e2e/stage5.spec.ts:297:1 › stage 5: under-14 can never write a ResearchContribution (21.5s)
+
+
+  1) tests/e2e/stage5.spec.ts:92:1 › stage 5: RBAC + immutable version flow + CSRF + stats lock ────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '个人中心' })
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: '个人中心' }) with timeout 20000ms
+      - waiting for getByRole('heading', { name: '个人中心' })
+
+
+      83 |   // wait for the real account heading instead — otherwise the session
+      84 |   // cookie may not exist yet when the next request runs.
+    > 85 |   await expect(page.getByRole("heading", { name: "个人中心" })).toBeVisible({ timeout: 20_000 });
+         |                                                             ^
+      86 | }
+      87 |
+      88 | // NOTE: do not share a result id between tests via test-results/ —
+        at register (/home/hatch/workspace/mindscope-v2/tests/e2e/stage5.spec.ts:85:61)
+        at /home/hatch/workspace/mindscope-v2/tests/e2e/stage5.spec.ts:109:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/stage5-stage-5-RBAC-immutable-version-flow-CSRF-stats-lock/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/stage5-stage-5-RBAC-immutable-version-flow-CSRF-stats-lock/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/stage5-stage-5-RBAC-immutable-version-flow-CSRF-stats-lock/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/stage5-stage-5-RBAC-immutable-version-flow-CSRF-stats-lock/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/e2e/stage5.spec.ts:297:1 › stage 5: under-14 can never write a ResearchContribution ─────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '个人中心' })
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: '个人中心' }) with timeout 20000ms
+      - waiting for getByRole('heading', { name: '个人中心' })
+
+
+      83 |   // wait for the real account heading instead — otherwise the session
+      84 |   // cookie may not exist yet when the next request runs.
+    > 85 |   await expect(page.getByRole("heading", { name: "个人中心" })).toBeVisible({ timeout: 20_000 });
+         |                                                             ^
+      86 | }
+      87 |
+      88 | // NOTE: do not share a result id between tests via test-results/ —
+        at register (/home/hatch/workspace/mindscope-v2/tests/e2e/stage5.spec.ts:85:61)
+        at /home/hatch/workspace/mindscope-v2/tests/e2e/stage5.spec.ts:302:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/stage5-stage-5-under-14-ca-874e3-rite-a-ResearchContribution/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/stage5-stage-5-under-14-ca-874e3-rite-a-ResearchContribution/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/stage5-stage-5-under-14-ca-874e3-rite-a-ResearchContribution/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/stage5-stage-5-under-14-ca-874e3-rite-a-ResearchContribution/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/e2e/stage5.spec.ts:92:1 › stage 5: RBAC + immutable version flow + CSRF + stats lock ─────
+    tests/e2e/stage5.spec.ts:297:1 › stage 5: under-14 can never write a ResearchContribution ──────
+  3 passed (1.8m)
+== 未通过，保留隔离测试库 mindscope_e2e 供排查（真实库未动） ==
+exit code: 1
+
+=== 7b. npm run test:e2e:stage5 (retry after NEXTAUTH_URL fix) ===
+
+> mindscope-v2@2.0.0 test:e2e:stage5
+> bash scripts/run-stage5-e2e.sh
+
+== 准备隔离测试库 mindscope_e2e（真实库不受影响） ==
+DROP DATABASE
+CREATE DATABASE
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "mindscope_e2e", schema "public" at "localhost:5432"
+
+2 migrations found in prisma/migrations
+
+Applying migration `20261204103057_init`
+Applying migration `20261204132639_stage4_auth`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261204103057_init/
+    └─ migration.sql
+  └─ 20261204132639_stage4_auth/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+MindScope seed: per-bank versions (cognitive v2.0.1, bigfive v2.0.1, others v2.0.0)
+  cognitive: 96 questions, 8 dimensions
+  bigfive: 50 questions, 5 dimensions
+  mbti: 36 questions, 4 dimensions
+  eq: 34 questions, 10 dimensions
+  self: 48 questions, 4 dimensions
+  hexaco: 24 questions, 6 dimensions
+  riasec: 30 questions, 6 dimensions
+  values: 21 questions, 7 dimensions
+  critical: 24 questions, 8 dimensions
+  learning: 24 questions, 8 dimensions
+Seed done: tests=10 versions=10 dimensions=66 questions=387 evidence=10 references=17
+== 运行隔离 E2E（stage5.spec.ts，端口 3100） ==
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/e2e/stage5.spec.ts:92:1 › stage 5: RBAC + immutable version flow + CSRF + stats lock (25.4s)
+  ✓  2 tests/e2e/stage5.spec.ts:206:1 › stage 5: viewports have no horizontal overflow; reduced motion honoured (25.3s)
+  ✓  3 tests/e2e/stage5.spec.ts:229:1 › stage 5: quiz page has no overflow at 360/390 (SVG + Likert) (4.9s)
+  ✓  4 tests/e2e/stage5.spec.ts:282:1 › stage 5: reduced motion (564ms)
+  ✓  5 tests/e2e/stage5.spec.ts:297:1 › stage 5: under-14 can never write a ResearchContribution (11.5s)
+
+  5 passed (1.2m)
+== 通过，清理隔离测试库 mindscope_e2e ==
+DROP DATABASE
+exit code: 0
