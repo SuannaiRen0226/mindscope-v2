@@ -3,8 +3,9 @@
 // Charts are per-unit (see charts.tsx): Likert means 1–5, ratios 0–1,
 // MBTI percents 0–100 — never mixed on one axis. MBTI preference (×)
 // is taken from the frozen score everywhere, never re-judged here.
-// Stage 4: the export entry offers real PDF / HTML downloads and the
-// print view; the AI interpretation section below is loaded async from
+// Stage 4: the export entry offers a real HTML download and the print
+// view (server-side PDF export was removed 2026-12-05); the AI
+// interpretation section below is loaded async from
 // POST /api/results/[id]/ai-report and is always labelled READY
 // (model) or FALLBACK (local rule report) — it never changes a score.
 "use client";
@@ -166,7 +167,7 @@ export default function ResultClient({ resultId }: { resultId: string }) {
         </p>
         <div className="no-print" style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
           <button type="button" className="btn" onClick={() => setExportOpen(true)}>
-            导出报告（PDF / HTML）
+            导出报告（HTML）
           </button>
           <button type="button" className="btn" onClick={() => window.print()}>
             打印本页
@@ -184,10 +185,7 @@ export default function ResultClient({ resultId }: { resultId: string }) {
               以下导出均基于本次已冻结的确定性计分结果生成，与本页内容一致。
             </p>
             <div style={{ display: "flex", gap: 10, marginTop: 16, flexWrap: "wrap" }}>
-              <a className="btn btn-primary" href={`/api/results/${resultId}/pdf`} download>
-                下载 PDF 报告
-              </a>
-              <a className="btn" href={`/api/results/${resultId}/html`} download>
+              <a className="btn btn-primary" href={`/api/results/${resultId}/html`} download>
                 下载 HTML 报告
               </a>
               <a className="btn" href={`/reports/${resultId}/print`} target="_blank" rel="noreferrer">

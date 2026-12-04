@@ -1,0 +1,52 @@
+=== PDF removal gates (rerun) — 2026-12-04 16:53 UTC ===
+
+--- npm run build ---
+├ ƒ /api/auth/[...nextauth]                208 B         103 kB
+├ ƒ /api/results/[id]                      208 B         103 kB
+├ ƒ /api/results/[id]/ai-report            208 B         103 kB
+├ ƒ /api/results/[id]/html                 208 B         103 kB
+├ ƒ /api/sessions                          208 B         103 kB
+├ ƒ /api/sessions/[id]                     208 B         103 kB
+├ ƒ /api/sessions/[id]/submit              208 B         103 kB
+├ ƒ /api/stats/[slug]                      208 B         103 kB
+├ ƒ /api/tests                             208 B         103 kB
+├ ƒ /api/tests/[slug]                      208 B         103 kB
+├ ƒ /evidence                              184 B         106 kB
+├ ƒ /quiz/[sessionId]                    11.6 kB         114 kB
+├ ƒ /reports/[id]/print                    295 B         103 kB
+├ ƒ /results/[id]                         114 kB         217 kB
+├ ƒ /tests                                2.4 kB         108 kB
+└ ƒ /tests/[slug]                        1.91 kB         108 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/1255-d8a1861c775d9bcc.js      46.3 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js  54.2 kB
+  └ other shared chunks (total)          1.98 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+build exit: 0
+
+--- npx tsc --noEmit ---
+tsc exit: 0
+
+--- npx eslint src/ tests/ scripts/ ---
+eslint exit: 0
+
+--- npm run lint:bank ---
+  PASS learning: shuffle balance 1000 seeds OK (12 four-option items)
+RESULT: PASS — 0 errors, 0 warning(s)
+
+--- npx vitest run ---
+      Tests  117 passed (117)
+   Start at  16:55:03
+   Duration  4.37s (transform 1.98s, setup 0ms, collect 3.43s, tests 745ms, environment 3ms, prepare 2.28s)
+
+
+--- Playwright stage4.spec.ts (PDF-removal verification) ---
+npx playwright test tests/e2e/stage4.spec.ts: 1 passed (48.3s)
+playwright exit: 0
+
+--- grep check ---
+grep -c "api/results/[id]/pdf" in build route table: 0 occurrences (route removed)

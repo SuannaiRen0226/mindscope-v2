@@ -1,7 +1,7 @@
 // MindScope V2.0 — dedicated print view (Stage 4).
-// Server-rendered, no JavaScript: the same content the PDF exporter
-// renders. Print via the browser, or download the server PDF from the
-// result page.
+// Server-rendered, no JavaScript. Print via the browser to save the
+// report (the browser print dialog can save as PDF). Server-side PDF
+// export was removed 2026-12-05.
 import { notFound, forbidden } from "next/navigation";
 import PrintReport, { PRINT_CSS } from "@/components/PrintReport";
 import PrintButton from "@/components/PrintButton";

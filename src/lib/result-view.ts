@@ -1,4 +1,5 @@
-// MindScope V2.0 — shared result loader for print / PDF / HTML export
+// MindScope V2.0 — shared result loader for print / HTML export
+// (server-side PDF export was removed 2026-12-05)
 // (Stage 4). Same ownership rules as GET /api/results/[id]: the caller
 // must be the guest who owns the session, or the logged-in user who owns
 // the result. The score itself is never recomputed — the frozen

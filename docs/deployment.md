@@ -5,7 +5,7 @@
 - Next.js 15 App Router + React 19 + TypeScript `strict:true`，PostgreSQL 16 + Prisma 6。
 - 匿名优先（HTTP-only 签名访客 Cookie）+ 可选邮箱登录（Auth.js v5 Credentials，scrypt 哈希）。
 - AI 解读为服务端 OpenAI-Compatible 适配，未配 Key 时降级为本地规则报告（FALLBACK）。
-- PDF 由服务端 Playwright 无头渲染，内嵌本地 Noto Sans CJK SC。
+- 服务端 PDF 导出已移除（2026-12-05）；如需保存报告请用浏览器打印功能。打印视图仍用本地 Noto Sans CJK SC 渲染中文。
 
 ## 本地运行（开发机已有 PostgreSQL 16 时）
 
@@ -59,7 +59,6 @@ npm run dev
 3. `npm ci`（或 `npm install`）→ `npx prisma generate` → `npx prisma migrate deploy` → `npm run db:seed`。
 4. 注册第一个管理员账号后，`npx tsx scripts/promote-admin.ts <email>` 提权。
 5. `npm run build && npm start`（建议用 systemd / PM2 守护，监听 3000 端口，前置反向代理做 HTTPS）。
-6. PDF 导出依赖 Playwright Chromium：部署机需装系统依赖（Debian/Ubuntu：`npx playwright install-deps chromium`）或复用构建期已装好的浏览器。
 
 ## 管理员安全须知
 

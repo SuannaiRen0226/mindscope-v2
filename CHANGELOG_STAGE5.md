@@ -118,3 +118,15 @@
   为 ƒ 动态页，`/` 与 `/evidence` 同为 ƒ）、默认 Playwright 17 passed +
   1 skipped（版本流用例）、隔离 Playwright 5 passed。真实库 bigfive 仍为
   v2.0.10 已发布，隔离库已删。
+
+## PDF 导出移除（2026-12-05，用户明确要求不要 PDF）
+
+已移除服务端 PDF 导出；如需保存报告请用浏览器打印功能（打印视图 `/reports/[id]/print` 保留，按钮为“打印”，浏览器打印对话框可另存为 PDF；HTML 下载保留）。
+
+- 删除：`src/app/api/results/[id]/pdf/route.ts`（服务端 Playwright 无头 Chromium 生成 A4 PDF 的整条路由）。
+- 删除：结果页导出弹窗中的「下载 PDF 报告」入口；导出按钮文案由「导出报告（PDF / HTML）」改为「导出报告（HTML）」。
+- 删除：`src/components/PrintButton.tsx` 文案中的“另存为 PDF”，改为“打印”。
+- 清理注释与文档：`PrintReport.tsx`、`print/page.tsx`、`result-view.ts` 中关于服务端 PDF 渲染的注释已改写；`docs/deployment.md` 删除 PDF 部署步骤；`public/fonts/README.md` 改为打印视图用字体；`README_STAGE4.md` 与 `CHANGELOG_STAGE4.md` 顶部加移除提示（以下为阶段四当时的历史记录）；`package.json` 删除仅供 PDF 路由使用的 `playwright` 直接依赖（`@playwright/test` 仍保留供 E2E 测试使用，`playwright` 仍作为其传递依赖存在于 lockfile 中）。
+- 测试：`tests/e2e/stage4.spec.ts` 删除 PDF 字节流断言，改为断言导出弹窗中无「下载 PDF 报告」且 `GET /api/results/[id]/pdf` 返回 404。
+- 保留未动：打印视图与两个 `.ttc` 中文字体文件（打印视图仍用它们渲染中文）、HTML 导出、评分引擎、AI 解读、管理后台、数据库。阶段一至三文档中“PDF 属于阶段四范围 / 当时未实现”的表述为历史记录，未改写。
+- 门禁结果见 `pdf-removal-gates.log`：`npm run build` 通过（路由表确认无 `/api/results/[id]/pdf`，`/api/results/[id]/html` 与 `/reports/[id]/print` 仍在）、`tsc --noEmit` 0 错误、eslint 0 错误、`lint:bank` 0 错误 0 警告、Vitest 117/117；Playwright `stage4.spec.ts` 1 passed（含导出弹窗无 PDF 入口与 PDF 路由返回 404 的断言）。注：首轮门禁曾出现陈旧 `.next/types` 残留的 tsc 报错与本地 PostgreSQL 未启动导致的 bank-db 单测失败，两者均与本次改动无关（重新构建与重建本地库后通过；本地库当时不存在，重建方式为 migrate + seed 幂等恢复 387 题，未删除任何已有数据）。

@@ -1,10 +1,11 @@
 // MindScope V2.0 — printable report (Stage 4).
 // Server-rendered, no JavaScript dependency: dimension bars are plain
-// HTML/CSS, so the server-side Playwright PDF render is deterministic.
-// Used by both /reports/[id]/print and /api/results/[id]/html.
-// Font: Noto Sans CJK SC served locally from /public/fonts (see the
-// @font-face in PRINT_CSS); Chromium's print-to-PDF embeds the used
-// glyphs. Never mixed units: each chart owns one scale.
+// HTML/CSS. Used by both /reports/[id]/print and /api/results/[id]/html.
+// Server-side PDF export was removed 2026-12-05; to save the report,
+// use the browser print function. Font: Noto Sans CJK SC served locally
+// from /public/fonts (see the @font-face in PRINT_CSS), so the print
+// view renders Chinese correctly. Never mixed units: each chart owns
+// one scale.
 import { normalizeScore, type NormalizedRow } from "@/lib/ai/normalize";
 import type { ResultView } from "@/lib/result-view";
 

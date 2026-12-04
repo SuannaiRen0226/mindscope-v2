@@ -1,8 +1,9 @@
 // MindScope V2.0 — Stage 4 E2E gate (real browser, production server).
 // Covers, with no AI key configured (the honest environment state):
 //   1. AI report degrades to the labelled local rule report (FALLBACK).
-//   2. PDF export returns a real %PDF byte stream with embedded fonts.
-//   3. HTML export + print view render the same frozen result.
+//   2. HTML export + print view render the same frozen result.
+//      (Server-side PDF export was removed 2026-12-05; the PDF
+//      assertions that used to be here were deleted with it.)
 //   4. Register -> guest results are claimed -> history shows them ->
 //      two runs of the same test compare raw scores -> account hard
 //      delete removes ONLY this isolated test account and its own
@@ -41,7 +42,7 @@ async function completeLikertAssessment(page: Page, slug: string, total: number)
   return page.url().split("/results/")[1];
 }
 
-test("stage 4: fallback AI, PDF/HTML export, account lifecycle", async ({ page }) => {
+test("stage 4: fallback AI, HTML export, account lifecycle", async ({ page }) => {
   const errors: string[] = [];
   installErrorTrap(page, errors);
   const email = `stage4-${Date.now()}@example.test`;
@@ -53,21 +54,15 @@ test("stage 4: fallback AI, PDF/HTML export, account lifecycle", async ({ page }
   await expect(page.getByText(/降级原因/)).toBeVisible();
   await expect(page.getByText(/深度解读/)).toBeVisible();
 
-  // 2. Export dialog offers real downloads (no placeholder).
+  // 2. Export dialog offers a real download (no placeholder) and no
+  //    PDF entry (server-side PDF export was removed 2026-12-05).
   await page.getByRole("button", { name: /导出/ }).first().click();
-  await expect(page.getByText(/下载 PDF 报告/)).toBeVisible();
   await expect(page.getByText(/下载 HTML 报告/)).toBeVisible();
+  await expect(page.getByText(/下载 PDF 报告/)).toHaveCount(0);
+  const pdfGone = await page.request.get(`/api/results/${bigfiveId}/pdf`);
+  expect(pdfGone.status()).toBe(404);
 
-  // 3. PDF: real %PDF stream, content-type, embedded-font size.
-  const pdf = await page.request.get(`/api/results/${bigfiveId}/pdf`);
-  expect(pdf.status()).toBe(200);
-  expect(pdf.headers()["content-type"]).toContain("application/pdf");
-  const pdfBody = await pdf.body();
-  expect(pdfBody.subarray(0, 5).toString()).toBe("%PDF-");
-  expect(pdfBody.length).toBeGreaterThan(10_000); // local CJK fonts embedded
-  expect(pdfBody.toString("latin1")).toContain("/Font");
-
-  // 4. HTML export + print view render the same frozen result.
+  // 3. HTML export + print view render the same frozen result.
   const html = await page.request.get(`/api/results/${bigfiveId}/html`);
   expect(html.status()).toBe(200);
   const htmlText = await html.text();
@@ -78,7 +73,7 @@ test("stage 4: fallback AI, PDF/HTML export, account lifecycle", async ({ page }
   const printText = await print.text();
   expect(printText).toContain("data-print-ready");
 
-  // 5. Register (age 14–17 to also exercise the youth path) and claim
+  // 4. Register (age 14–17 to also exercise the youth path) and claim
   //    the guest result into the account history.
   await page.goto("/account/register");
   await page.getByLabel(/邮箱/).fill(email);
@@ -92,7 +87,7 @@ test("stage 4: fallback AI, PDF/HTML export, account lifecycle", async ({ page }
   expect(meJson.loggedIn).toBe(true);
   const userId = meJson.userId as string;
 
-  // 6. Two runs of the same test -> longitudinal raw-score comparison.
+  // 5. Two runs of the same test -> longitudinal raw-score comparison.
   const valuesId1 = await completeLikertAssessment(page, "values", 21);
   const valuesId2 = await completeLikertAssessment(page, "values", 21);
   await page.goto("/account");
@@ -100,7 +95,7 @@ test("stage 4: fallback AI, PDF/HTML export, account lifecycle", async ({ page }
   await expect(page.getByText(/未作显著性检验/)).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText(/仅并排展示两次的原始分/)).toBeVisible();
 
-  // 7. Hard delete the account: history + results disappear, the
+  // 6. Hard delete the account: history + results disappear, the
   //    session is signed out. The identifiers are recorded for the
   //    read-only DB verification script (scripts/verify-isolated-delete.ts),
   //    which asserts ONLY this account's rows are zero.
