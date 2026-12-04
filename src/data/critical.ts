@@ -4,7 +4,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const CRITICAL_BANK: BankTest = {
   "slug": "critical",
-  "category": "批判性思维",
+  "category": "思维与认知",
   "v12Category": "批判性思维",
   "name": "批判性思维与决策",
   "enName": "Critical Thinking & Decision Making · 表现型任务",

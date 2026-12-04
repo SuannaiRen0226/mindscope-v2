@@ -22,7 +22,7 @@ cp .env.example .env   # 按需改 DATABASE_URL；NEXTAUTH_SECRET 用 openssl ra
 npm install
 npx prisma generate
 npx prisma migrate deploy
-npm run db:seed        # 幂等；现行题库 387 题
+npm run db:seed        # 幂等；现行题库 457 题（13 套）
 
 # 4. 提权第一个管理员（先在 /account/register 注册该邮箱）
 npx tsx scripts/promote-admin.ts admin@example.com

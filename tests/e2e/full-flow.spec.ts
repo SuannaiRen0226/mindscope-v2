@@ -1,4 +1,4 @@
-// MindScope V2.0 — Stage 3 E2E gate: an anonymous user completes all 10
+// MindScope V2.0 — Stage 3 E2E gate: an anonymous user completes all 13
 // assessments in a real browser (cognitive with the 64-item form, learning
 // included), with zero console errors and zero page errors. Every
 // assessment is driven through the real UI: detail page -> start -> answer
@@ -10,14 +10,17 @@ import { test, expect, type Page } from "@playwright/test";
 
 const ASSESSMENTS: { slug: string; formCode?: string; total: number }[] = [
   { slug: "bigfive", total: 50 },
-  { slug: "mbti", total: 36 },
-  { slug: "eq", total: 34 },
+  { slug: "mbti", total: 48 },
+  { slug: "eq", total: 42 },
   { slug: "self", total: 48 },
   { slug: "hexaco", total: 24 },
   { slug: "riasec", total: 30 },
   { slug: "values", total: 21 },
   { slug: "critical", total: 24 },
   { slug: "learning", total: 24 },
+  { slug: "phq9", total: 9 },
+  { slug: "gad7", total: 7 },
+  { slug: "pss", total: 10 },
   { slug: "cognitive", formCode: "COG-FORM-64", total: 64 },
 ];
 
@@ -116,11 +119,11 @@ test("test centre filters, theme toggle, evidence page", async ({ page }) => {
   const errors: string[] = [];
   installErrorTrap(page, errors);
   await page.goto("/tests");
-  await expect(page.getByText("共 10 套")).toBeVisible();
+  await expect(page.getByText("共 13 套")).toBeVisible();
   await page.getByLabel("搜索测评").fill("大五");
   await expect(page.getByText("共 1 套")).toBeVisible();
   await page.getByLabel("搜索测评").fill("");
-  await expect(page.getByText("共 10 套")).toBeVisible();
+  await expect(page.getByText("共 13 套")).toBeVisible();
   // Theme: light -> dark -> system cycles without errors.
   const toggle = page.getByRole("button", { name: /切换主题/ });
   await toggle.click();

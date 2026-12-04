@@ -225,8 +225,8 @@ const COGNITIVE_DIM_ORDER = [
 ];
 
 /**
- * Build a cognitive form from the 96-item pool (12/dimension, 4/4/4
- * difficulty per dimension in Stage 1).
+ * Build a cognitive form from the 120-item pool (15/dimension, 5/5/5
+ * difficulty per dimension since Stage 6).
  *  - 48 classic: the fixed `classic === true` items (6/dimension).
  *  - 64 standard: 8/dimension, difficulty-balanced take rotating
  *    3/3/2 across dimensions (deterministic seeded shuffle per stratum).
@@ -964,6 +964,98 @@ export function scoreLearning(bank: BankTest, answers: AnswerMap): LearningScore
 }
 
 // ---------------------------------------------------------------------------
+// Screening scales (Stage 6): PHQ-9 / GAD-7 / PSS-10.
+// Items are single_choice with pts on every option (0-3 for PHQ-9/GAD-7,
+// 0-4 for PSS-10; PSS reverse items carry reversed pts in the bank).
+// The score is the plain sum of pts — never a standardised score, never
+// a percentile. Bands use ONLY the published cut-offs of the original
+// papers (Kroenke 2001: 5/10/15/20; Spitzer 2006: 5/10/15); PSS-10 has
+// no published cut-off, so it reports the total only. A band is a prompt
+// to pay attention, never a diagnosis.
+// ---------------------------------------------------------------------------
+
+export interface ScreeningBand {
+  min: number;
+  max: number;
+  label: string;
+}
+
+export const SCREENING_BANDS: Record<string, ScreeningBand[]> = {
+  phq9: [
+    { min: 0, max: 4, label: "轻微范围" },
+    { min: 5, max: 9, label: "轻度范围" },
+    { min: 10, max: 14, label: "中度范围" },
+    { min: 15, max: 19, label: "中重度范围" },
+    { min: 20, max: 27, label: "重度范围" },
+  ],
+  gad7: [
+    { min: 0, max: 4, label: "轻微范围" },
+    { min: 5, max: 9, label: "轻度范围" },
+    { min: 10, max: 14, label: "中度范围" },
+    { min: 15, max: 21, label: "重度范围" },
+  ],
+  pss: [],
+};
+
+export interface ScreeningScore extends BaseScore {
+  /** Sum of pts across answered items. */
+  pointsTotal: number;
+  pointsMax: number;
+  /** Published-cut-off band label, or null when the scale has no cut-offs. */
+  band: string | null;
+  /** Always present: screening is not a diagnosis. */
+  screeningNote: string;
+}
+
+export function scoreScreening(bank: BankTest, answers: AnswerMap): ScreeningScore {
+  const invalid: ScoreIssue[] = [];
+  const missing: string[] = [];
+  let pointsTotal = 0;
+  let pointsMax = 0;
+  for (const q of bank.questions) {
+    const optionMax = Math.max(...(q.options ?? []).map((o) => o.pts ?? 0));
+    pointsMax += optionMax;
+    const raw = answers[q.code];
+    if (raw === undefined) {
+      missing.push(q.code);
+      continue;
+    }
+    const key = resolveOptionKey(q, raw, invalid);
+    if (key === null) continue;
+    const opt = (q.options ?? []).find((o) => o.key === key);
+    pointsTotal += opt?.pts ?? 0;
+  }
+  const bands = SCREENING_BANDS[bank.slug] ?? [];
+  const band =
+    missing.length === 0
+      ? (bands.find((b) => pointsTotal >= b.min && pointsTotal <= b.max)?.label ?? null)
+      : null;
+  const notes = [
+    "筛查工具，不是诊断工具：分数不能确诊，也不能排除；是否需要进一步评估应由专业人员判断。",
+  ];
+  if (bands.length === 0) {
+    notes.push("本量表没有公认的分界值，只报告总分与逐题作答，不划分轻重等级。");
+  } else {
+    notes.push("提示范围采用原量表文献的常用分界，仅用于提示是否值得进一步关注，不作诊断分级。");
+  }
+  if (missing.length > 0) {
+    notes.push(`有 ${missing.length} 题未作答，总分按已答题计算，仅供参考；未答全时不显示提示范围。`);
+  }
+  return {
+    testSlug: bank.slug,
+    total: bank.questions.length,
+    answered: bank.questions.length - missing.length,
+    missing,
+    invalid,
+    pointsTotal,
+    pointsMax,
+    band,
+    screeningNote: "筛查不是诊断。",
+    notes,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Dispatcher (for Stage 3 callers; scoring only, no rendering / DB)
 // ---------------------------------------------------------------------------
 
@@ -977,7 +1069,8 @@ export type AnyScore =
   | RiasecScore
   | ValuesScore
   | CriticalScore
-  | LearningScore;
+  | LearningScore
+  | ScreeningScore;
 
 export function scoreTest(
   bank: BankTest,
@@ -1007,6 +1100,10 @@ export function scoreTest(
       return scoreCritical(bank, answers);
     case "learning":
       return scoreLearning(bank, answers);
+    case "phq9":
+    case "gad7":
+    case "pss":
+      return scoreScreening(bank, answers);
     default:
       throw new Error(`未知测评 slug: ${bank.slug}`);
   }

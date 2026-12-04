@@ -15,7 +15,7 @@ export default function LoginPage() {
     <div className="card" style={{ padding: 20, maxWidth: 480 }}>
       <h1 style={{ fontSize: 20, fontWeight: 800, margin: "0 0 4px" }}>登录</h1>
       <p className="muted" style={{ fontSize: 13.5, lineHeight: 1.7 }}>
-        登录仅用于查看历史报告与纵向对比；不登录也可以完成全部 10 套测评。
+        登录仅用于查看历史报告与纵向对比；不登录也可以完成全部 13 套测评。
       </p>
       <form action={action} style={{ display: "grid", gap: 12, marginTop: 16 }}>
         <label style={{ display: "grid", gap: 4, fontSize: 14 }}>

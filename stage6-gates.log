@@ -1,0 +1,15 @@
+MindScope Stage 6 refactor gates — 2026-12-05 (UTC ~18:20)
+Local DB note: VM restart removed apt PostgreSQL 16; reinstalled from apt cache,
+cluster 16/main restarted, postgres password reset per docs/deployment.md,
+migrations applied via psql (prisma CLI aborts on TLS ECONNRESET in this sandbox;
+_prisma_migrations rows written with file checksums). Fresh seed:
+tests=13 versions=13 dimensions=69 questions=457 evidence=13 references=23.
+
+- npx tsc --noEmit: 0 errors
+- npm run lint: 0 errors
+- npm run lint:bank: PASS (0 errors 0 warnings)
+- Vitest: 133/133 passed (11 files)
+- npm run build: pass (routes listed; /tests dynamic)
+- Playwright tests/e2e/full-flow.spec.ts: 15/15 passed (3.5m)
+  all 13 assessments complete with zero console errors, incl. mbti 48 items,
+  cognitive 64 items, phq9 9 items; resume + test centre filters pass.

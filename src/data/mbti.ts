@@ -4,16 +4,16 @@ import type { BankTest } from "../psychometrics/types";
 
 export const MBTI_BANK: BankTest = {
   "slug": "mbti",
-  "category": "人格测评与探索",
+  "category": "人格与兴趣",
   "v12Category": "人格探索",
-  "name": "16 型偏好探索",
-  "enName": "16-Type Preference Exploration · 非官方",
+  "name": "MBTI 16 型偏好探索",
+  "enName": "MBTI 16-Type Preference Exploration · 非官方探索",
   "typeLabel": "偏好探索（情境二选一 + 情境依赖选项）",
   "evidenceTier": "非官方自编 · 与 MBTI® 官方量表无关",
   "ageMin": 14,
   "minutes": 8,
   "level": "basic",
-  "version": "v2.0.0",
+  "version": "v2.0.1",
   "purpose": "以情境选择的方式探索自己在信息获取、决策与生活安排上的偏好倾向，作为自我观察的起点，而不是给自己贴上固定类型标签。",
   "theory": "四组维度划分源自 Myers-Briggs 偏好传统。需要说明的是：将连续偏好二分为「类型」的做法在心理学界存在争议，同一个人间隔数周重测时类型改变并不罕见。因此本站报告连续倾向分数，对接近中间的维度明确标注「无明显偏好」。",
   "limits": "本站题目为独立编写，未使用 MBTI® 官方量表、题目或报告（MBTI® 为 The Myers-Briggs Company 注册商标）。题量增加不等于心理测量学效度提高，本模块未做任何信效度验证。结果仅供人格探索，不得用于诊断、招聘或分流。",
@@ -1097,6 +1097,354 @@ export const MBTI_BANK: BankTest = {
       "source": "本站独立编写 · 非官方 16 型偏好探索，与 MBTI® 官方量表无关。",
       "designBasis": "",
       "reviewStatus": "reviewed"
+    },
+    {
+      "code": "MBTI-037",
+      "dimension": "EI",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "周末有一天空闲，你更可能：",
+      "options": [
+        {
+          "key": "a",
+          "text": "约上几个同学一起出去玩",
+          "pole": "E"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "自己安排点喜欢的事做",
+          "pole": "I"
+        }
+      ],
+      "explanation": "本题探索空闲时间更倾向与人相处还是独自安排；无标准答案。",
+      "source": "本站自编 · 偏好探索（精力方向）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-038",
+      "dimension": "EI",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "班里组织了一个新兴趣小组，你更可能：",
+      "options": [
+        {
+          "key": "a",
+          "text": "先加进去看看，和大家一起玩",
+          "pole": "E"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "先观望一阵，熟悉了再决定",
+          "pole": "I"
+        }
+      ],
+      "explanation": "本题探索面对新群体时更倾向直接参与还是先观察；无标准答案。",
+      "source": "本站自编 · 偏好探索（精力方向）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-039",
+      "dimension": "EI",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "自习课上遇到不会的题，你更可能：",
+      "options": [
+        {
+          "key": "a",
+          "text": "马上问问周围的同学",
+          "pole": "E"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "先自己琢磨，实在想不出再问",
+          "pole": "I"
+        }
+      ],
+      "explanation": "本题探索遇到难题时更倾向向外求助还是先独立思考；无标准答案。",
+      "source": "本站自编 · 偏好探索（精力方向）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-040",
+      "dimension": "SN",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "拿到一本新教材，你更可能先：",
+      "options": [
+        {
+          "key": "a",
+          "text": "翻目录和章节标题，看看整体讲什么",
+          "pole": "N"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "从第一页开始，按顺序往下看",
+          "pole": "S"
+        }
+      ],
+      "explanation": "本题探索接触新材料时更倾向先把握整体还是按顺序阅读；无标准答案。",
+      "source": "本站自编 · 偏好探索（信息获取）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-041",
+      "dimension": "SN",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "听同学讲一个新点子时，你更关注：",
+      "options": [
+        {
+          "key": "a",
+          "text": "它有没有具体的例子和数据支撑",
+          "pole": "S"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "它背后可能带来什么新变化",
+          "pole": "N"
+        }
+      ],
+      "explanation": "本题探索听取新想法时更关注具体依据还是可能的变化；无标准答案。",
+      "source": "本站自编 · 偏好探索（信息获取）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-042",
+      "dimension": "SN",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "做一道开放性的探究题时，你更可能：",
+      "options": [
+        {
+          "key": "a",
+          "text": "先想想有哪些不同的思路可以试",
+          "pole": "N"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "先找找有没有现成的步骤可以套用",
+          "pole": "S"
+        }
+      ],
+      "explanation": "本题探索面对开放性问题时更倾向发散思路还是寻找现成方法；无标准答案。",
+      "source": "本站自编 · 偏好探索（信息获取）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-043",
+      "dimension": "TF",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "好朋友向你借笔记，但你自己也还没复习完，你更可能：",
+      "options": [
+        {
+          "key": "a",
+          "text": "先把笔记借给他，复习的事再想办法",
+          "pole": "F"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "先说明自己的情况，约好轮流使用",
+          "pole": "T"
+        }
+      ],
+      "explanation": "本题探索在人情与实际安排冲突时更倾向先照顾对方还是先协商办法；无标准答案。",
+      "source": "本站自编 · 偏好探索（决策方式）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-044",
+      "dimension": "TF",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "小组作业里有人一直拖进度，你更可能先：",
+      "options": [
+        {
+          "key": "a",
+          "text": "直接指出进度问题，让大家按分工推进",
+          "pole": "T"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "先问问他是不是遇到了什么困难",
+          "pole": "F"
+        }
+      ],
+      "explanation": "本题探索面对拖延时更倾向先指出问题还是先了解原因；无标准答案。",
+      "source": "本站自编 · 偏好探索（决策方式）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-045",
+      "dimension": "TF",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "看到同学因为分数低而哭，你的第一反应更接近：",
+      "options": [
+        {
+          "key": "a",
+          "text": "先安慰他，等他平静了再说",
+          "pole": "F"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "先帮他看看错在哪里",
+          "pole": "T"
+        }
+      ],
+      "explanation": "本题探索面对他人难过时更倾向先安抚情绪还是先分析问题；无标准答案。",
+      "source": "本站自编 · 偏好探索（决策方式）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-046",
+      "dimension": "JP",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "新学期开始，你更可能：",
+      "options": [
+        {
+          "key": "a",
+          "text": "先把这学期的目标和计划列出来",
+          "pole": "J"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "先过几天，摸清节奏再说",
+          "pole": "P"
+        }
+      ],
+      "explanation": "本题探索新阶段开始时更倾向先制定计划还是先适应节奏；无标准答案。",
+      "source": "本站自编 · 偏好探索（生活态度）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-047",
+      "dimension": "JP",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "课表临时换了自习内容，你更可能：",
+      "options": [
+        {
+          "key": "a",
+          "text": "按新安排来，随机应变就行",
+          "pole": "P"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "先把自己的计划重新排一下",
+          "pole": "J"
+        }
+      ],
+      "explanation": "本题探索计划被打乱时更倾向随遇而安还是重新安排；无标准答案。",
+      "source": "本站自编 · 偏好探索（生活态度）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "MBTI-048",
+      "dimension": "JP",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "forced_3",
+      "stem": "准备一场班级展示，你更可能：",
+      "options": [
+        {
+          "key": "a",
+          "text": "提前几天排练好，到时按部就班",
+          "pole": "J"
+        },
+        {
+          "key": "m",
+          "text": "看情况",
+          "pole": "middle"
+        },
+        {
+          "key": "b",
+          "text": "准备个大概，现场发挥也不错",
+          "pole": "P"
+        }
+      ],
+      "explanation": "本题探索准备展示时更倾向提前排练到位还是留出临场发挥空间；无标准答案。",
+      "source": "本站自编 · 偏好探索（生活态度）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
     }
   ],
   "scoringConfig": {

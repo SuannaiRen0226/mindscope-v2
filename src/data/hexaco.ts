@@ -4,7 +4,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const HEXACO_BANK: BankTest = {
   "slug": "hexaco",
-  "category": "人格测评与探索",
+  "category": "人格与兴趣",
   "v12Category": "人格测评",
   "name": "HEXACO 人格探索",
   "enName": "HEXACO Personality Exploration · 自编探索版",

@@ -4,7 +4,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const LEARNING_BANK: BankTest = {
   "slug": "learning",
-  "category": "学习策略",
+  "category": "思维与认知",
   "v12Category": "学习策略",
   "name": "学习策略与元认知",
   "enName": "Learning Strategies & Metacognition",

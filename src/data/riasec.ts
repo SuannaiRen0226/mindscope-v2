@@ -4,7 +4,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const RIASEC_BANK: BankTest = {
   "slug": "riasec",
-  "category": "职业兴趣与价值观",
+  "category": "人格与兴趣",
   "v12Category": "职业兴趣与价值观",
   "name": "职业兴趣探索（RIASEC）",
   "enName": "RIASEC Career Interest Exploration · 自编探索版",

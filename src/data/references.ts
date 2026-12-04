@@ -43,7 +43,10 @@ export const REFERENCES: BankReference[] = [
       "riasec",
       "values",
       "critical",
-      "learning"
+      "learning",
+      "phq9",
+      "gad7",
+      "pss"
     ]
   },
   {
@@ -100,7 +103,40 @@ export const REFERENCES: BankReference[] = [
     "tests": [
       "bigfive"
     ]
-  }
+  },
+  {
+  "title": "The PHQ-9: validity of a brief depression severity measure",
+  "authors": "Kroenke K, Spitzer RL, Williams JBW",
+  "year": 2001,
+  "src": "J Gen Intern Med, 16(9), 606–613",
+  "link": "https://doi.org/10.1046/j.1525-1497.2001.016009606.x",
+  "note": "PHQ-9 的原始验证论文与分界来源：9 条目抑郁严重程度筛查量表，常用提示分界为 5 / 10 / 15 / 20。",
+  "tests": [
+    "phq9"
+  ]
+},
+{
+  "title": "A brief measure for assessing generalized anxiety disorder: the GAD-7",
+  "authors": "Spitzer RL, Kroenke K, Williams JBW, Löwe B",
+  "year": 2006,
+  "src": "Arch Intern Med, 166(10), 1092–1097",
+  "link": "https://doi.org/10.1001/archinte.166.10.1092",
+  "note": "GAD-7 的原始验证论文与分界来源：7 条目广泛性焦虑筛查量表，常用提示分界为 5 / 10 / 15。",
+  "tests": [
+    "gad7"
+  ]
+},
+{
+  "title": "A global measure of perceived stress",
+  "authors": "Cohen S, Kamarck T, Mermelstein R",
+  "year": 1983,
+  "src": "J Health Soc Behav, 24(4), 385–396",
+  "link": "https://doi.org/10.2307/2136404",
+  "note": "PSS-10 的原始论文：测量个体对生活中不可预测、不可控与超负荷事件的主观压力感受；该量表没有公认的临床分界，只报告总分。",
+  "tests": [
+    "pss"
+  ]
+}
 ];
 
 export const BLUEPRINTS: BankBlueprint[] = [
@@ -233,5 +269,44 @@ export const BLUEPRINTS: BankBlueprint[] = [
     "analysis": "未测试（暂无样本数据）",
     "reliability": "未测试（暂无样本数据）",
     "youth": "面向 14 岁以上设计；情境取材于中学生日常学习"
-  }
+  },
+  {
+  "test": "phq9",
+  "construct": "过去两周内抑郁相关体验出现的频率（筛查自评，非诊断）",
+  "sub": "单维度：抑郁情绪，9 题",
+  "method": "李克特 4 点频率自陈（0–3），回顾过去两周",
+  "mapping": "9 条目对应抑郁的 9 组核心表现；逐题标注维度 depression",
+  "scoring": "每题按频率计 0–3 分，总分 0–27 分；5 / 10 / 15 / 20 为文献常用提示分界，仅提示是否值得进一步关注",
+  "expected": "描述过去两周内抑郁相关体验出现的频率，作为自我觉察的起点",
+  "forbidden": "筛查不是诊断；不得确诊抑郁症，不得排除抑郁症；不得作诊断分级",
+  "analysis": "未测试（暂无样本数据）",
+  "reliability": "未测试（暂无样本数据）",
+  "youth": "面向 14 岁以上设计；未做分年龄段适用性验证；本站使用量表原题的中文转写，未做本地化信效度验证"
+},
+{
+  "test": "gad7",
+  "construct": "过去两周内焦虑相关体验出现的频率（筛查自评，非诊断）",
+  "sub": "单维度：焦虑情绪，7 题",
+  "method": "李克特 4 点频率自陈（0–3），回顾过去两周",
+  "mapping": "7 条目对应广泛性焦虑的核心表现；逐题标注维度 anxiety",
+  "scoring": "每题按频率计 0–3 分，总分 0–21 分；5 / 10 / 15 为文献常用提示分界，仅提示是否值得进一步关注",
+  "expected": "描述过去两周内焦虑相关体验出现的频率，作为自我觉察的起点",
+  "forbidden": "筛查不是诊断；不得确诊焦虑障碍，不得排除焦虑障碍；不得作诊断分级",
+  "analysis": "未测试（暂无样本数据）",
+  "reliability": "未测试（暂无样本数据）",
+  "youth": "面向 14 岁以上设计；未做分年龄段适用性验证；本站使用量表原题的中文转写，未做本地化信效度验证"
+},
+{
+  "test": "pss",
+  "construct": "过去一个月内自我感受到的压力程度（自评，非诊断）",
+  "sub": "单维度：压力感受，10 题（含 4 道反向题）",
+  "method": "李克特 5 点频率自陈（0–4），回顾过去一个月；反向题已反向计分",
+  "mapping": "10 条目测量对不可预测、不可控与超负荷事件的主观感受；逐题标注维度 stress",
+  "scoring": "每题计 0–4 分（反向题已反向处理），总分 0–40 分；无公认分界，只报告总分与逐题作答",
+  "expected": "描述过去一个月内自我感受到的压力程度，作为自我觉察的参考",
+  "forbidden": "自评不是诊断；不得确诊、不得排除任何疾病；总分无公认分界，不得划分轻重等级",
+  "analysis": "未测试（暂无样本数据）",
+  "reliability": "未测试（暂无样本数据）",
+  "youth": "面向 14 岁以上设计；未做分年龄段适用性验证；本站使用量表原题的中文转写，未做本地化信效度验证"
+}
 ];

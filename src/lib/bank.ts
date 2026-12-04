@@ -282,10 +282,6 @@ export interface PublicOption {
 export interface PublicQuestion {
   code: string;
   index: number;
-  dimension: string;
-  dimensionName: string;
-  subDimension: string | null;
-  difficulty: string | null;
   responseType: ResponseType;
   stem: string;
   likertText?: string;
@@ -302,7 +298,11 @@ export interface PublicQuestion {
 /**
  * Build the presentation view of a session's questions: in item order,
  * options deterministically shuffled by hash(sessionId + questionCode),
- * scoring keys stripped. Memory items alternate practice/standard
+ * scoring keys stripped. Stage 6: dimension / sub-dimension / difficulty
+ * are NEVER sent to the client during answering — knowing what an item
+ * measures creates test pressure. Dimension interpretation appears only
+ * in the post-submit report.
+ * Memory items alternate practice/standard
  * presentation by position (first memory item = practice, rest standard)
  * — the mode is derived from position, never from the answer.
  */
@@ -312,7 +312,6 @@ export function publicQuestions(
   sessionId: string,
 ): PublicQuestion[] {
   const byCode = new Map(bank.questions.map((q) => [q.code, q]));
-  const dimName = new Map(bank.dimensions.map((d) => [d.key, d.name]));
   let memorySeen = 0;
   return itemOrder
     .map((code, i) => {
@@ -326,10 +325,6 @@ export function publicQuestions(
       const pq: PublicQuestion = {
         code: q.code,
         index: i,
-        dimension: q.dimension,
-        dimensionName: dimName.get(q.dimension) ?? q.dimension,
-        subDimension: q.subDimension ?? null,
-        difficulty: q.difficulty,
         responseType: q.responseType,
         stem: q.stem,
         likertText: q.likertText,

@@ -1,8 +1,8 @@
 import { defineConfig } from "@playwright/test";
-// Stage 3: full anonymous flow — all 10 assessments end-to-end in a real
+// Stage 3: full anonymous flow — all 13 assessments end-to-end in a real
 // browser, zero console errors. The production server is started by the
 // config (reuseExistingServer when a dev already runs one); the DB must
-// be seeded (387 questions) before running.
+// be seeded (457 questions) before running.
 export default defineConfig({
   testDir: "./tests/e2e",
   // One assessment can take minutes (memory presenters are fixed 6 s,

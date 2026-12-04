@@ -4,7 +4,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const EQ_BANK: BankTest = {
   "slug": "eq",
-  "category": "情绪能力",
+  "category": "情绪与状态",
   "v12Category": "情绪能力",
   "name": "情绪能力评估",
   "enName": "Emotional Scenario Assessment · 探索性情绪学习模块",
@@ -13,7 +13,7 @@ export const EQ_BANK: BankTest = {
   "ageMin": 14,
   "minutes": 10,
   "level": "standard",
-  "version": "v2.0.0",
+  "version": "v2.0.1",
   "purpose": "从情绪识别、促进、理解、管理四个能力分支观察自己在情境任务中的选择倾向，并与自我报告的情绪觉察、调节策略等并列对照——两者是不同类型的证据，分别呈现、互不推断。",
   "theory": "能力部分依据 Mayer & Salovey 的情绪智力四分支能力模型（识别情绪、促进思维、理解情绪、管理情绪）；自我报告部分考察情绪觉察、自我理解、调节策略与恢复倾向；共情部分区分认知共情（观点采择）与情绪共鸣。本站题目均为自编，未使用 MSCEIT 等受版权保护的正式测验材料。由于没有专家共识评分程序，情境任务的赋分只是依据理论一般原则的练习性参考赋分。",
   "limits": "本模块定位为 Emotional Scenario Assessment（情绪情境判断与理解练习），不是标准化情绪智力测验：情境选择不等于实际能力。本模块不输出 EQ 分数。情境题测的是「在描述情境中倾向于选择什么」，不等同于真实行为表现；自我报告反映自我认知，可能偏高或偏低。两类分数独立呈现，本站不根据两者差距推断你是否高估或低估自己。",
@@ -879,6 +879,278 @@ export const EQ_BANK: BankTest = {
       "source": "本站自编 · 情绪自我报告",
       "designBasis": "",
       "reviewStatus": "reviewed"
+    },
+    {
+      "code": "EQ-035",
+      "dimension": "perceive",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "single_choice",
+      "stem": "情境：宿舍里，平时总哼着歌的室友今晚洗漱完一声不吭，爬上床就蒙头睡了。较合适的判断是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "他可能今天累了或有心事，先留意一下",
+          "pts": 3
+        },
+        {
+          "key": "b",
+          "text": "他可能只是想早点睡，别多想",
+          "pts": 1
+        },
+        {
+          "key": "c",
+          "text": "他大概和谁闹了别扭，等他自己说",
+          "pts": 1
+        },
+        {
+          "key": "d",
+          "text": "他也许今天心情一般，明天再观察",
+          "pts": 1
+        }
+      ],
+      "explanation": "留意状态变化并暂缓下结论，是情绪识别中结合言语外线索做谨慎判断的做法。",
+      "source": "本站自编 · 情绪情境（情绪识别）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "EQ-036",
+      "dimension": "perceive",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "single_choice",
+      "stem": "情境：上课时，老师点名让一位同学回答问题，他站起来后声音很小、一直抠手指。较合适的判断是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "他可能只是嗓子不舒服，没什么特别",
+          "pts": 1
+        },
+        {
+          "key": "b",
+          "text": "他可能有点紧张，不是不想回答",
+          "pts": 3
+        },
+        {
+          "key": "c",
+          "text": "他大概没听清题目，需要再听一遍",
+          "pts": 1
+        },
+        {
+          "key": "d",
+          "text": "他也许昨晚没睡好，状态比较差",
+          "pts": 1
+        }
+      ],
+      "explanation": "从声音、动作等非言语信号读出紧张，比只看表面行为更贴近情绪识别。",
+      "source": "本站自编 · 情绪情境（情绪识别）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "EQ-037",
+      "dimension": "facilitate",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "single_choice",
+      "stem": "情境：你要在晚自习上背一篇较长的文言文，但现在脑子有点发蒙。哪种做法更有助于开始？",
+      "options": [
+        {
+          "key": "a",
+          "text": "先站起来走动几步，等精神好些再背",
+          "pts": 1
+        },
+        {
+          "key": "b",
+          "text": "先背最熟的一段，用成就感带动状态",
+          "pts": 3
+        },
+        {
+          "key": "c",
+          "text": "反复告诉自己必须背完，硬撑着继续",
+          "pts": 0
+        },
+        {
+          "key": "d",
+          "text": "先刷会儿手机放松，等有心情再说",
+          "pts": 0
+        }
+      ],
+      "explanation": "用一段熟悉内容唤起积极状态，是情绪促进中让情绪服务于当前任务的做法。",
+      "source": "本站自编 · 情绪情境（情绪促进思维）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "EQ-038",
+      "dimension": "facilitate",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "single_choice",
+      "stem": "情境：班级要办一场联欢会，需要有人想节目创意。你现在心情不错，想让这份好心情帮上忙。较合适的做法是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "趁现在灵感多，先把点子都记下来",
+          "pts": 3
+        },
+        {
+          "key": "b",
+          "text": "等心情平静下来，再认真想节目",
+          "pts": 1
+        },
+        {
+          "key": "c",
+          "text": "先找同学聊聊，看看大家想要什么",
+          "pts": 2
+        },
+        {
+          "key": "d",
+          "text": "把创意交给别人，自己负责后勤",
+          "pts": 1
+        }
+      ],
+      "explanation": "趁情绪高涨时捕捉灵感，是情绪促进中利用积极情绪拓展思维的做法。",
+      "source": "本站自编 · 情绪情境（情绪促进思维）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "EQ-039",
+      "dimension": "understand",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "single_choice",
+      "stem": "情境：小陈原本很期待运动会，临近比赛却说「不想参加了」。较合理的理解是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "期待和紧张可以并存，他未必真想退出",
+          "pts": 3
+        },
+        {
+          "key": "b",
+          "text": "他可能只是随口一说，不必当真",
+          "pts": 1
+        },
+        {
+          "key": "c",
+          "text": "他大概是怕输，所以找借口退出",
+          "pts": 1
+        },
+        {
+          "key": "d",
+          "text": "他也许最近太累了，想休息一下",
+          "pts": 1
+        }
+      ],
+      "explanation": "期待与紧张并存的理解，体现了情绪理解中对混合情绪的认识。",
+      "source": "本站自编 · 情绪情境（情绪理解）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "EQ-040",
+      "dimension": "understand",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "single_choice",
+      "stem": "情境：妈妈听说你这次考得不错，却没有像往常那样夸你，只是淡淡说了句「知道了」。较合理的理解是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "她可能正忙别的事，平淡不等于不在意",
+          "pts": 3
+        },
+        {
+          "key": "b",
+          "text": "她大概觉得这次成绩还不够好",
+          "pts": 1
+        },
+        {
+          "key": "c",
+          "text": "她也许认为考好本就是应该的",
+          "pts": 1
+        },
+        {
+          "key": "d",
+          "text": "她可能今天心情一般，与成绩无关",
+          "pts": 1
+        }
+      ],
+      "explanation": "把平淡反应放在具体情境中理解，体现了情绪理解中情绪成因多样性的认识。",
+      "source": "本站自编 · 情绪情境（情绪理解）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "EQ-041",
+      "dimension": "manage",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "single_choice",
+      "stem": "情境：宿舍熄灯后，室友还在小声说话，你明天还要早起。你感到很烦躁。较合适的做法是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "直接大声制止，让他们马上安静",
+          "pts": 0
+        },
+        {
+          "key": "b",
+          "text": "先深呼吸平复一下，再轻声提醒他们",
+          "pts": 3
+        },
+        {
+          "key": "c",
+          "text": "蒙上被子忍着，等他们自己停下",
+          "pts": 1
+        },
+        {
+          "key": "d",
+          "text": "起身去走廊待一会儿再回来睡",
+          "pts": 1
+        }
+      ],
+      "explanation": "先调节自身情绪再沟通，是情绪管理中在冲突情境下建设性应对的做法。",
+      "source": "本站自编 · 情绪情境（情绪管理）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
+    },
+    {
+      "code": "EQ-042",
+      "dimension": "manage",
+      "subDimension": null,
+      "difficulty": null,
+      "responseType": "single_choice",
+      "stem": "情境：社团活动和考试复习撞了时间，你既不想失约，又担心复习不够，心里很焦虑。较合适的做法是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "先列出两边的任务，再决定如何取舍",
+          "pts": 3
+        },
+        {
+          "key": "b",
+          "text": "先去参加活动，复习的事回来再说",
+          "pts": 1
+        },
+        {
+          "key": "c",
+          "text": "两边都硬撑着，熬夜把事情做完",
+          "pts": 0
+        },
+        {
+          "key": "d",
+          "text": "干脆推掉活动，专心复习考试",
+          "pts": 1
+        }
+      ],
+      "explanation": "把焦虑转化为列出任务、权衡取舍，是情绪管理中用行动缓解压力的做法。",
+      "source": "本站自编 · 情绪情境（情绪管理）",
+      "designBasis": "",
+      "reviewStatus": "v2_added"
     }
   ],
   "scoringConfig": {

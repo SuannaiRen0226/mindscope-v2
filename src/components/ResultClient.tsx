@@ -218,6 +218,9 @@ export default function ResultClient({ resultId }: { resultId: string }) {
         {slug === "values" && <ValuesSection score={score} />}
         {slug === "critical" && <CriticalSection score={score} />}
         {slug === "learning" && <LearningSection score={score} />}
+        {(slug === "phq9" || slug === "gad7" || slug === "pss") && (
+          <ScreeningSection score={score} slug={slug} review={review} />
+        )}
       </div>
 
       <AiSection ai={ai} aiError={aiError} />
@@ -450,6 +453,47 @@ function EqSection({ score }: { score: AnyRecord }) {
           title="共情均分（观点采择 vs 情绪共鸣，各自独立刻度）"
           data={empathyRows.map((d): LabeledValue => ({ name: str(d.name), value: num(d.mean) }))}
         />
+      </section>
+    </div>
+  );
+}
+
+function ScreeningSection({ score, slug, review }: { score: AnyRecord; slug: string; review: ReviewItem[] }) {
+  const pts = num(score.pointsTotal) ?? 0;
+  const max = num(score.pointsMax) ?? 0;
+  const band = str(score.band);
+  const cutoffs = slug === "phq9" ? "5 / 10 / 15 / 20" : slug === "gad7" ? "5 / 10 / 15" : null;
+  // PHQ-9 item 9 (self-harm thoughts): if answered above "完全不会",
+  // show a direct support note. The review carries the selected option
+  // and its pts; this never changes the frozen score.
+  const selfHarmItem = review.find((r) => r.code === "PHQ9-009");
+  const selfHarmPts =
+    selfHarmItem?.options.find((o) => o.key === selfHarmItem.selected)?.pts ?? 0;
+  return (
+    <div style={{ display: "grid", gap: 16 }}>
+      <section className="card" style={{ padding: 16 }}>
+        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.8 }}>
+          总分 <strong style={{ fontSize: 22 }}>{pts}</strong> / {max} 分
+          {band ? (
+            <>
+              {" · "}
+              <strong>提示范围：{band}</strong>
+            </>
+          ) : null}
+        </p>
+        <p className="muted" style={{ fontSize: 13.5, lineHeight: 1.7, margin: "8px 0 0" }}>
+          {cutoffs
+            ? `提示范围采用原量表文献的常用分界（${cutoffs}）。分数达到提示范围，只说明这段时间值得进一步关注，不能确诊，也不能排除。`
+            : "本量表没有公认的分界值，只报告总分与逐题作答，不划分轻重等级。"}
+          筛查不是诊断。
+        </p>
+      </section>
+      <section className="card-muted" style={{ padding: 14 }} role="note" aria-label="求助提示">
+        <p style={{ fontSize: 14, lineHeight: 1.8, margin: 0 }}>
+          {selfHarmPts > 0
+            ? "你在第 9 题表示有过伤害自己的念头。如果你现在有这样的想法，请马上告诉身边信任的成年人，或拨打全国心理援助热线 12356（24 小时）。你不是一个人在面对这些。"
+            : "如果你最近感觉不太好，可以先和信任的人聊聊，也可以拨打全国心理援助热线 12356。分数只反映过去一段时间的自我报告，不代表你这个人怎么样。"}
+        </p>
       </section>
     </div>
   );

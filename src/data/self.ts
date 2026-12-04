@@ -4,7 +4,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const SELF_BANK: BankTest = {
   "slug": "self",
-  "category": "心理探索",
+  "category": "人格与兴趣",
   "v12Category": "心理探索",
   "name": "心理倾向与自我认知",
   "enName": "Psychological Self-Exploration",

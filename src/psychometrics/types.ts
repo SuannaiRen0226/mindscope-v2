@@ -96,7 +96,7 @@ export interface BankDimension {
 
 export interface BankTest {
   slug: string;
-  /** Unified 7-category taxonomy (Stage 1 fix: V1.2 had 8 render categories). */
+  /** Stage 6: three plain-language sections replace the 7-category taxonomy. */
   category: string;
   v12Category?: string;
   name: string;

@@ -4,7 +4,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const COGNITIVE_BANK: BankTest = {
   "slug": "cognitive",
-  "category": "认知能力",
+  "category": "思维与认知",
   "v12Category": "认知能力",
   "name": "认知能力挑战",
   "enName": "Cognitive Abilities Challenge",
@@ -13,10 +13,10 @@ export const COGNITIVE_BANK: BankTest = {
   "ageMin": 14,
   "minutes": 20,
   "level": "advanced",
-  "version": "v2.0.1",
+  "version": "v2.0.2",
   "purpose": "通过一组短时认知任务，观察你在不同类型的推理与记忆任务上的相对表现，发现自己的认知强项与相对薄弱的任务类型。",
   "theory": "任务设计参照流体推理（fluid reasoning）研究传统中的矩阵/序列推理范式，以及 Baddeley 工作记忆模型中的短时保持与心理操作任务。本题库为本站自行编写，未经过标准化施测。工作记忆维度中区分了「短时保持」任务（原样复现）与「工作记忆」任务（保持的同时进行加工操作），两者在认知心理学中并不等同。",
-  "limits": "本题库未经信效度检验与常模建立，因此只能称为「非正式认知评估」。96 道候选题池（每维度 12 题）；经典卷每维度 6 题，标准卷每维度 8 题，进阶卷每维度 10 题。单个维度的对错仍带有偶然性，请结合整体表现看；难度等级为设计预估，未经题目分析验证；成绩受临场状态、疲劳与设备影响，不代表智力水平，更不能用于选拔或分流。",
+  "limits": "本题库未经信效度检验与常模建立，因此只能称为「非正式认知评估」。120 道候选题池（每维度 15 题）；经典卷每维度 6 题，标准卷每维度 8 题，进阶卷每维度 10 题（题池每维度 15 题，难度分布 5/5/5）。单个维度的对错仍带有偶然性，请结合整体表现看；难度等级为设计预估，未经题目分析验证；成绩受临场状态、疲劳与设备影响，不代表智力水平，更不能用于选拔或分流。",
   "privacy": "匿名作答。答案只用于当场计分并生成报告，保存在当前页面会话内，不上传、不用于任何其他用途。",
   "scoring": "逐题正误判定（对=1，错=0）；报告总体正确率、各维度答对题数与各难度层级正确率。不换算 IQ，不提供百分位。",
   "dimensions": [
@@ -3363,6 +3363,808 @@ export const COGNITIVE_BANK: BankTest = {
       "source": "本站自编 · 资源分配情境",
       "designBasis": "",
       "reviewStatus": "reviewed",
+      "classic": false
+    },
+    {
+      "code": "COG-097",
+      "dimension": "logic",
+      "subDimension": null,
+      "difficulty": "basic",
+      "responseType": "single_choice",
+      "stem": "已知：如果小明参加了运动会，他就一定穿了运动鞋。\n小明参加了运动会。下列哪项一定正确？",
+      "options": [
+        {
+          "key": "a",
+          "text": "小明穿了运动鞋"
+        },
+        {
+          "key": "b",
+          "text": "小明没有穿运动鞋"
+        },
+        {
+          "key": "c",
+          "text": "小明不喜欢参加运动会"
+        },
+        {
+          "key": "d",
+          "text": "无法得出任何结论"
+        }
+      ],
+      "answer": 0,
+      "explanation": "原命题为「参加运动会 → 穿运动鞋」；小明参加了运动会，肯定前件，可推出他穿了运动鞋。注意不能反过来推理：看到穿运动鞋的人，不能断定他参加了运动会（肯定后件是无效推理）。",
+      "source": "本站自编 · 条件推理（肯定前件）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-098",
+      "dimension": "logic",
+      "subDimension": null,
+      "difficulty": "medium",
+      "responseType": "single_choice",
+      "stem": "已知：① 所有参加夏令营的学生都提交了申请表；② 有些提交了申请表的学生来自外地。\n下列哪项一定正确？",
+      "options": [
+        {
+          "key": "a",
+          "text": "所有来自外地的学生都参加了夏令营"
+        },
+        {
+          "key": "b",
+          "text": "有些参加夏令营的学生来自外地"
+        },
+        {
+          "key": "c",
+          "text": "有些来自外地的学生提交了申请表"
+        },
+        {
+          "key": "d",
+          "text": "以上都不一定正确"
+        }
+      ],
+      "answer": 2,
+      "explanation": "②「有些提交了申请表的学生来自外地」换位后即为「有些来自外地的学生提交了申请表」，两者等值。但来自外地的提交者未必参加了夏令营（前提①只说夏令营学生都交了表，没说交表者都参加了夏令营），所以第二项不成立；第一项把「有些」扩大为「所有」，也不成立。",
+      "source": "本站自编 · 逻辑关系（存在命题换位）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-099",
+      "dimension": "logic",
+      "subDimension": null,
+      "difficulty": "hard",
+      "responseType": "single_choice",
+      "stem": "甲、乙、丙、丁四人中恰有两人说真话。\n甲说：「乙和丙中至少有一人说真话。」\n乙说：「丙说的是假话。」\n丙说：「丁说的是真话。」\n丁说：「甲说的是假话。」\n哪两人说的是真话？",
+      "options": [
+        {
+          "key": "a",
+          "text": "甲和丙"
+        },
+        {
+          "key": "b",
+          "text": "甲和乙"
+        },
+        {
+          "key": "c",
+          "text": "乙和丁"
+        },
+        {
+          "key": "d",
+          "text": "丙和丁"
+        }
+      ],
+      "answer": 1,
+      "explanation": "逐一假设：若甲说真话，则丁「甲说假话」为假；丙「丁说真话」也为假；乙「丙说假话」为真——恰好甲、乙两人说真话，符合条件。若甲说假话，则丁为真、丙为真，但此时乙、丙中丙为真，甲的话「乙和丙中至少一人真」就成了真话，与假设矛盾。故说真话的是甲和乙。",
+      "source": "本站自编 · 多人真假话推理",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-100",
+      "dimension": "abstract",
+      "subDimension": null,
+      "difficulty": "basic",
+      "responseType": "single_choice",
+      "stem": "类比推理：\n「鸟」与「飞翔」的关系，与「鱼」和下列哪项的关系最接近？",
+      "options": [
+        {
+          "key": "a",
+          "text": "潜水"
+        },
+        {
+          "key": "b",
+          "text": "捕食"
+        },
+        {
+          "key": "c",
+          "text": "歌唱"
+        },
+        {
+          "key": "d",
+          "text": "游泳"
+        }
+      ],
+      "answer": 3,
+      "explanation": "鸟以飞翔为其典型运动方式，鱼以游泳为其典型运动方式，同为「动物—典型运动方式」关系。「潜水」是人或潜水器的活动，「捕食」是进食行为，「歌唱」不是鱼的典型运动方式。",
+      "source": "本站自编 · 概念类比（行为方式）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-101",
+      "dimension": "abstract",
+      "subDimension": null,
+      "difficulty": "medium",
+      "responseType": "single_choice",
+      "stem": "类比推理：\n「鸡」与「蛋」的关系，与「牛」和下列哪项的关系最接近？",
+      "options": [
+        {
+          "key": "a",
+          "text": "草"
+        },
+        {
+          "key": "b",
+          "text": "牛角"
+        },
+        {
+          "key": "c",
+          "text": "牧场"
+        },
+        {
+          "key": "d",
+          "text": "牛奶"
+        }
+      ],
+      "answer": 3,
+      "explanation": "蛋是鸡的产物，牛奶是牛的产物，同为「生产者—产品」关系。草是牛的食物，牛角是牛的身体部位，牧场是牛生活的场所。",
+      "source": "本站自编 · 概念类比（生产者—产品）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-102",
+      "dimension": "abstract",
+      "subDimension": null,
+      "difficulty": "hard",
+      "responseType": "single_choice",
+      "stem": "类比推理：\n「小说」与「作家」的关系，与「交响乐」和下列哪项的关系最接近？",
+      "options": [
+        {
+          "key": "a",
+          "text": "指挥家"
+        },
+        {
+          "key": "b",
+          "text": "作曲家"
+        },
+        {
+          "key": "c",
+          "text": "乐器"
+        },
+        {
+          "key": "d",
+          "text": "音乐厅"
+        }
+      ],
+      "answer": 1,
+      "explanation": "小说由作家创作，交响乐由作曲家创作，同为「作品—创作者」关系。指挥家负责指挥演奏，是作品的演绎者而非创作者；乐器是演奏工具，音乐厅是演出场所。关键在于区分「创作者」与「表演者」。",
+      "source": "本站自编 · 概念类比（作品—创作者）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-103",
+      "dimension": "number",
+      "subDimension": null,
+      "difficulty": "basic",
+      "responseType": "single_choice",
+      "stem": "找规律，选出问号处的数字：\n4，8，12，16，20，？",
+      "options": [
+        {
+          "key": "a",
+          "text": "22"
+        },
+        {
+          "key": "b",
+          "text": "24"
+        },
+        {
+          "key": "c",
+          "text": "26"
+        },
+        {
+          "key": "d",
+          "text": "28"
+        }
+      ],
+      "answer": 1,
+      "explanation": "每一项比前一项多 4（等差数列），下一项为 20+4=24。",
+      "source": "本站自编 · 数列规律（等差数列）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-104",
+      "dimension": "number",
+      "subDimension": null,
+      "difficulty": "medium",
+      "responseType": "single_choice",
+      "stem": "找规律，选出问号处的数字：\n1，3，7，13，21，？",
+      "options": [
+        {
+          "key": "a",
+          "text": "27"
+        },
+        {
+          "key": "b",
+          "text": "29"
+        },
+        {
+          "key": "c",
+          "text": "33"
+        },
+        {
+          "key": "d",
+          "text": "31"
+        }
+      ],
+      "answer": 3,
+      "explanation": "相邻差依次为 2、4、6、8，每次增加 2，下一差为 10，故下一项为 21+10=31。直接看原数列不易发现规律，需要先算出差数列。",
+      "source": "本站自编 · 数列规律（二级差数列）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-105",
+      "dimension": "number",
+      "subDimension": null,
+      "difficulty": "hard",
+      "responseType": "single_choice",
+      "stem": "甲、乙两人同时从 A、B 两地相向而行，甲每小时走 5 千米，乙每小时走 4 千米。\n3 小时后两人相遇并继续前行，又过了 1 小时，两人相距多少千米？",
+      "options": [
+        {
+          "key": "a",
+          "text": "9 千米"
+        },
+        {
+          "key": "b",
+          "text": "18 千米"
+        },
+        {
+          "key": "c",
+          "text": "27 千米"
+        },
+        {
+          "key": "d",
+          "text": "36 千米"
+        }
+      ],
+      "answer": 0,
+      "explanation": "两人 3 小时相遇，说明 A、B 两地相距 (5+4)×3=27 千米；相遇后两人继续沿原方向前行，又 1 小时后分别走了 5 千米和 4 千米，相距 5+4=9 千米。易错点是把「相遇时的距离 27 千米」或「27+9」当作答案：相遇后两人是背向而行，距离应从 0 开始重新计算。",
+      "source": "本站自编 · 行程问题（相遇后距离）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-106",
+      "dimension": "verbal",
+      "subDimension": null,
+      "difficulty": "basic",
+      "responseType": "single_choice",
+      "stem": "成语「画蛇添足」最接近的含义是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "做事恰到好处"
+        },
+        {
+          "key": "b",
+          "text": "画画技术高超"
+        },
+        {
+          "key": "c",
+          "text": "遇到困难不退缩"
+        },
+        {
+          "key": "d",
+          "text": "多此一举，反而把事情弄糟"
+        }
+      ],
+      "answer": 3,
+      "explanation": "「画蛇添足」比喻做了多余的事，反而弄巧成拙。它强调的是「多余的举动起了反作用」，与画画技术或是否退缩无关。",
+      "source": "本站自编 · 语义关系（成语理解）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-107",
+      "dimension": "verbal",
+      "subDimension": null,
+      "difficulty": "medium",
+      "responseType": "single_choice",
+      "stem": "阅读短文，回答问题：\n二战期间，研究人员统计了返航轰炸机上的弹孔分布，发现机翼和机身中部弹孔密集，而驾驶舱和发动机部位弹孔很少。有人据此建议在弹孔密集的部位加装装甲。\n下列哪项最能指出这一建议的问题？",
+      "options": [
+        {
+          "key": "a",
+          "text": "弹孔多的部位最需要加固"
+        },
+        {
+          "key": "b",
+          "text": "弹孔少的部位最坚固，不需要加装装甲"
+        },
+        {
+          "key": "c",
+          "text": "应减少飞机装甲重量以提高速度"
+        },
+        {
+          "key": "d",
+          "text": "弹孔少的部位一旦被击中飞机就无法返航，说明那里最脆弱、最需要加固"
+        }
+      ],
+      "answer": 3,
+      "explanation": "统计样本只是「返航的飞机」——被击中驾驶舱或发动机的飞机大多已经坠毁，无法进入样本。弹孔少恰恰说明这些部位一旦中弹就致命，是最需要加固的地方。只看幸存样本会得出与事实相反的结论，这就是「幸存者偏差」。",
+      "source": "本站自编 · 阅读理解（幸存者偏差）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-108",
+      "dimension": "verbal",
+      "subDimension": null,
+      "difficulty": "hard",
+      "responseType": "single_choice",
+      "stem": "阅读短文，回答问题：\n调查发现，成功的企业家大多有早起的习惯。有人据此得出结论：「想要成功，就必须早起。」\n这段推理最主要的问题是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "把「大多成功者早起」当成了「早起是成功的必要条件」，相关关系不等于因果或必要条件"
+        },
+        {
+          "key": "b",
+          "text": "调查的样本量太小"
+        },
+        {
+          "key": "c",
+          "text": "没有给出「成功」的明确定义"
+        },
+        {
+          "key": "d",
+          "text": "调查问卷的设计可能存在问题"
+        }
+      ],
+      "answer": 0,
+      "explanation": "「大多成功者早起」最多说明早起与成功之间存在相关，且「大多」不等于「全部」——即使所有成功者都早起，也只能说明早起可能是必要条件之一，不能排除其他因素（如自律、资源、机遇）的共同作用，更不能仅凭相关就断言因果。选项 b、c、d 都没有触及这一核心逻辑问题：即使样本再大、定义再清晰，相关关系本身也推不出「必须」。",
+      "source": "本站自编 · 论证结构（相关与必要条件）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-109",
+      "dimension": "spatial",
+      "subDimension": null,
+      "difficulty": "basic",
+      "responseType": "single_choice",
+      "stem": "如下图所示，图中左端为原图（蓝色三角形 + 橙色圆点）。\n将原图绕中心顺时针旋转 180° 后，得到的图形是哪个？",
+      "options": [
+        {
+          "key": "a",
+          "text": "图 A"
+        },
+        {
+          "key": "b",
+          "text": "图 B"
+        },
+        {
+          "key": "c",
+          "text": "图 C"
+        },
+        {
+          "key": "d",
+          "text": "图 D"
+        }
+      ],
+      "answer": 1,
+      "explanation": "顺时针旋转 180°，相当于把图形上下、左右同时翻转：原在左上的三角形转到右下，圆点由右侧中部转到左侧中部，即图 B。图 A 是旋转 90° 的结果，图 C 是左右镜像，图 D 是旋转 270° 的结果。",
+      "source": "本站自编 · 图形旋转（SVG 图形题）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false,
+      "svg": {
+        "type": "rotate",
+        "shape": "triangle-dot",
+        "angle": 180,
+        "direction": "cw"
+      }
+    },
+    {
+      "code": "COG-110",
+      "dimension": "spatial",
+      "subDimension": null,
+      "difficulty": "medium",
+      "responseType": "single_choice",
+      "stem": "如下图所示，图中为一个蓝色直角三角形与橙色圆点的组合图案（直角在左上角，圆点在右侧中部）。把它上下镜像后，得到的图案是哪个？",
+      "options": [
+        {
+          "key": "a",
+          "text": "三角形直角在左上角，圆点在右侧"
+        },
+        {
+          "key": "b",
+          "text": "三角形直角在右上角，圆点在左侧"
+        },
+        {
+          "key": "c",
+          "text": "三角形直角在左下角，圆点在右侧"
+        },
+        {
+          "key": "d",
+          "text": "三角形直角在右下角，圆点在左侧"
+        }
+      ],
+      "answer": 2,
+      "explanation": "上下镜像把上、下互换，左、右不变：直角原来在左上角，镜像后变到左下角；圆点在右侧中部，上下位置不变，仍在右侧。注意它与左右镜像不同：左右镜像会把圆点换到左侧。",
+      "source": "本站自编 · 图形镜像（上下镜像）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false,
+      "svg": {
+        "type": "mirror",
+        "shape": "triangle-dot",
+        "axis": "horizontal"
+      }
+    },
+    {
+      "code": "COG-111",
+      "dimension": "spatial",
+      "subDimension": null,
+      "difficulty": "hard",
+      "responseType": "single_choice",
+      "stem": "一个正方体，前面是红色，后面是蓝色，上面是白色，下面是黑色，左面是绿色，右面是黄色。\n把它向前翻滚一次（向前面方向倒下），此时上面是什么颜色？",
+      "options": [
+        {
+          "key": "a",
+          "text": "蓝色"
+        },
+        {
+          "key": "b",
+          "text": "红色"
+        },
+        {
+          "key": "c",
+          "text": "白色"
+        },
+        {
+          "key": "d",
+          "text": "黑色"
+        }
+      ],
+      "answer": 0,
+      "explanation": "向前翻滚时，上面翻到前面，前面翻到底面，下面翻到后面，后面翻到上面。因此新的上面是原来的后面，即蓝色。容易错选红色（把「前面」当成翻上来的一面）或白色（以为上面不变）。",
+      "source": "本站自编 · 立体图形翻滚（相对面追踪）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-112",
+      "dimension": "memory",
+      "subDimension": "短时保持",
+      "difficulty": "basic",
+      "responseType": "memory_choice",
+      "stem": "刚才屏幕上依次出现了四个词，其中第二个词是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "花"
+        },
+        {
+          "key": "b",
+          "text": "鸟"
+        },
+        {
+          "key": "c",
+          "text": "虫"
+        },
+        {
+          "key": "d",
+          "text": "鱼"
+        }
+      ],
+      "answer": 1,
+      "explanation": "出现的顺序为：花（第 1）、鸟（第 2）、虫（第 3）、鱼（第 4），第二个是「鸟」。这类只要求原样保持与提取的任务属于短时记忆；它与需要同时加工信息的工作记忆并不完全等同。",
+      "source": "本站自编 · 序列位置记忆（短时保持任务）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false,
+      "stimulus": "花 鸟 虫 鱼",
+      "stimulusClass": "words",
+      "kind": "短时保持（序列位置）"
+    },
+    {
+      "code": "COG-113",
+      "dimension": "memory",
+      "subDimension": "工作记忆操作（倒序）",
+      "difficulty": "medium",
+      "responseType": "memory_choice",
+      "stem": "刚才屏幕上出现的数字序列，倒序排列是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "19572"
+        },
+        {
+          "key": "b",
+          "text": "19752"
+        },
+        {
+          "key": "c",
+          "text": "15972"
+        },
+        {
+          "key": "d",
+          "text": "27591"
+        }
+      ],
+      "answer": 0,
+      "explanation": "原序列为 2-7-5-9-1，倒序即从最后一个数字读起：1-9-5-7-2。这类任务要求在保持信息的同时进行倒序操作，属于工作记忆任务，而非单纯的短时复现。",
+      "source": "本站自编 · 数字倒序（5 位，工作记忆操作任务）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false,
+      "stimulus": "2 7 5 9 1",
+      "stimulusClass": null,
+      "kind": "工作记忆（保持+倒序操作）"
+    },
+    {
+      "code": "COG-114",
+      "dimension": "memory",
+      "subDimension": "工作记忆操作（重组）",
+      "difficulty": "hard",
+      "responseType": "memory_choice",
+      "stem": "刚才屏幕上出现了四个数字，把它们从大到小排列是：",
+      "options": [
+        {
+          "key": "a",
+          "text": "2，4，6，8"
+        },
+        {
+          "key": "b",
+          "text": "8，4，6，2"
+        },
+        {
+          "key": "c",
+          "text": "8，6，4，2"
+        },
+        {
+          "key": "d",
+          "text": "6，8，4，2"
+        }
+      ],
+      "answer": 2,
+      "explanation": "四个数字为 6、2、8、4，从大到小排列为 8、6、4、2。保持信息并按规则重新排序，属于信息重组类工作记忆任务；干扰项「2，4，6，8」是反向（从小到大）的排列结果。",
+      "source": "本站自编 · 数字重组（工作记忆操作任务）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false,
+      "stimulus": "6 2 8 4",
+      "stimulusClass": null,
+      "kind": "工作记忆（保持+重组）"
+    },
+    {
+      "code": "COG-115",
+      "dimension": "pattern",
+      "subDimension": null,
+      "difficulty": "basic",
+      "responseType": "single_choice",
+      "stem": "找规律，选出问号处的图形：\n● ○ ● ○ ● ○ ● ○ ？",
+      "options": [
+        {
+          "key": "a",
+          "text": "●"
+        },
+        {
+          "key": "b",
+          "text": "▲"
+        },
+        {
+          "key": "c",
+          "text": "□"
+        },
+        {
+          "key": "d",
+          "text": "○"
+        }
+      ],
+      "answer": 3,
+      "explanation": "黑色实心圆与空心圆交替出现：●、○、●、○……问号处应为 ○。",
+      "source": "本站自编 · 序列关系（交替规律）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-116",
+      "dimension": "pattern",
+      "subDimension": null,
+      "difficulty": "medium",
+      "responseType": "single_choice",
+      "stem": "如下图所示，找规律，选出问号处的图形：\n△ ○ △ △ ○ △ △ △ ？",
+      "options": [
+        {
+          "key": "a",
+          "text": "○"
+        },
+        {
+          "key": "b",
+          "text": "△"
+        },
+        {
+          "key": "c",
+          "text": "□"
+        },
+        {
+          "key": "d",
+          "text": "◇"
+        }
+      ],
+      "answer": 0,
+      "explanation": "圆圈把序列分成三组，三角形个数依次为 1、2、3 个：△ ○ △△ ○ △△△，问号处是下一组前的分隔圆圈，应为 ○。只看「交替出现」会误选三角形，需要数出每组的数量递增。",
+      "source": "本站自编 · 序列关系（数量递增）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false,
+      "svg": {
+        "type": "sequence",
+        "items": [
+          "triangle",
+          "circle",
+          "triangle",
+          "triangle",
+          "circle",
+          "triangle",
+          "triangle",
+          "triangle",
+          "?"
+        ]
+      }
+    },
+    {
+      "code": "COG-117",
+      "dimension": "pattern",
+      "subDimension": null,
+      "difficulty": "hard",
+      "responseType": "single_choice",
+      "stem": "找规律，选出问号处的一项：\nA1，B2，D4，H8，？",
+      "options": [
+        {
+          "key": "a",
+          "text": "Q16"
+        },
+        {
+          "key": "b",
+          "text": "P16"
+        },
+        {
+          "key": "c",
+          "text": "P32"
+        },
+        {
+          "key": "d",
+          "text": "O16"
+        }
+      ],
+      "answer": 1,
+      "explanation": "两条规律同时成立：字母在字母表中的序号依次为 1、2、4、8（每次翻倍），下一个是第 16 个字母 P；数字同样每次翻倍，1、2、4、8，下一个是 16。故问号处为 P16。只看字母或只看数字都无法唯一确定答案。",
+      "source": "本站自编 · 多重规律（字母与数字双规则）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-118",
+      "dimension": "solve",
+      "subDimension": null,
+      "difficulty": "basic",
+      "responseType": "single_choice",
+      "stem": "一辆汽车 3 小时行驶了 180 千米。\n这辆汽车平均每小时行驶多少千米？",
+      "options": [
+        {
+          "key": "a",
+          "text": "50 千米/时"
+        },
+        {
+          "key": "b",
+          "text": "70 千米/时"
+        },
+        {
+          "key": "c",
+          "text": "60 千米/时"
+        },
+        {
+          "key": "d",
+          "text": "90 千米/时"
+        }
+      ],
+      "answer": 2,
+      "explanation": "平均速度 = 总路程 ÷ 总时间 = 180÷3=60 千米/时。",
+      "source": "本站自编 · 速度计算",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-119",
+      "dimension": "solve",
+      "subDimension": null,
+      "difficulty": "medium",
+      "responseType": "single_choice",
+      "stem": "一本书一共 240 页，小明第一天看了全书的 1/4，第二天看了 60 页。\n还剩多少页没有看？",
+      "options": [
+        {
+          "key": "a",
+          "text": "150 页"
+        },
+        {
+          "key": "b",
+          "text": "120 页"
+        },
+        {
+          "key": "c",
+          "text": "180 页"
+        },
+        {
+          "key": "d",
+          "text": "60 页"
+        }
+      ],
+      "answer": 1,
+      "explanation": "第一天看了 240×1/4=60 页；两天共看了 60+60=120 页，还剩 240−120=120 页。需要先把「全书的 1/4」换算成具体页数，再分步相减。",
+      "source": "本站自编 · 阅读计划（多步计算）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
+      "classic": false
+    },
+    {
+      "code": "COG-120",
+      "dimension": "solve",
+      "subDimension": null,
+      "difficulty": "hard",
+      "responseType": "single_choice",
+      "stem": "一个水池，单开进水管 6 小时可以注满，单开出水管 8 小时可以放空。\n如果同时打开进水管和出水管，几小时可以注满水池？",
+      "options": [
+        {
+          "key": "a",
+          "text": "12 小时"
+        },
+        {
+          "key": "b",
+          "text": "14 小时"
+        },
+        {
+          "key": "c",
+          "text": "48 小时"
+        },
+        {
+          "key": "d",
+          "text": "24 小时"
+        }
+      ],
+      "answer": 3,
+      "explanation": "进水管每小时注满 1/6，出水管每小时放掉 1/8，同时打开每小时净增 1/6−1/8=1/24，需要 1÷1/24=24 小时。易错点是把两个时间直接相加（14 小时）或把速率相加：出水是在「抵消」进水，不是帮忙。",
+      "source": "本站自编 · 工程问题（进出水）",
+      "designBasis": "",
+      "reviewStatus": "v2_added",
       "classic": false
     }
   ],

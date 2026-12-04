@@ -5,7 +5,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "MindScope · 心智视界 V2.0",
-  description: "科学测评平台：10 套心理测评，匿名作答，确定性计分，不编造信效度与常模。",
+  description: "科学测评平台：13 套心理测评，匿名作答，确定性计分，不编造信效度与常模。",
 };
 
 // Applied before first paint so the saved theme never flashes.

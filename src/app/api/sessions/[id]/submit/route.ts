@@ -157,6 +157,22 @@ function headlineFor(slug: string, score: Record<string, unknown>): string {
         ? `答对 ${correct} / ${total} 题`
         : "批判性思维测评已完成";
     }
+    case "phq9":
+    case "gad7": {
+      const pts = score.pointsTotal as number | undefined;
+      const max = score.pointsMax as number | undefined;
+      const band = score.band as string | undefined;
+      return typeof pts === "number" && typeof max === "number"
+        ? `筛查总分 ${pts} / ${max} 分${band ? `（${band}）` : ""}`
+        : "筛查已完成";
+    }
+    case "pss": {
+      const pts = score.pointsTotal as number | undefined;
+      const max = score.pointsMax as number | undefined;
+      return typeof pts === "number" && typeof max === "number"
+        ? `总分 ${pts} / ${max} 分`
+        : "压力感受自评已完成";
+    }
     default:
       return "测评已完成";
   }

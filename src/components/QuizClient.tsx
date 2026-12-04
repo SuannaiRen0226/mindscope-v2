@@ -18,10 +18,6 @@ const LIKERT_LABELS = ["非常不符合", "比较不符合", "不确定", "比�
 interface PublicQuestion {
   code: string;
   index: number;
-  dimension: string;
-  dimensionName: string;
-  subDimension: string | null;
-  difficulty: string | null;
   responseType: string;
   stem: string;
   likertText?: string;
@@ -405,11 +401,6 @@ export default function QuizClient({ sessionId }: { sessionId: string }) {
             <span className="badge">
               第 {index + 1} / {total} 题
             </span>
-            <span className="badge badge-violet">{q.dimensionName}</span>
-            {q.subDimension && <span className="badge">{q.subDimension}</span>}
-            {q.difficulty && (
-              <span className="badge">{q.difficulty === "basic" ? "基础" : q.difficulty === "medium" ? "中等" : "较难"}</span>
-            )}
           </div>
 
           {presenterActive ? (

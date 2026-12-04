@@ -57,16 +57,19 @@ export function shuffledKeys(questionCode: string, seedStr: string, keys: string
 }
 
 const EXPECTED: Record<string, { total: number; perDimension: Record<string, number> }> = {
-  cognitive: { total: 96, perDimension: { logic: 12, abstract: 12, number: 12, verbal: 12, spatial: 12, memory: 12, pattern: 12, solve: 12 } },
+  cognitive: { total: 120, perDimension: { logic: 15, abstract: 15, number: 15, verbal: 15, spatial: 15, memory: 15, pattern: 15, solve: 15 } },
   bigfive: { total: 50, perDimension: { O: 10, C: 10, E: 10, A: 10, N: 10 } },
-  mbti: { total: 36, perDimension: { EI: 9, SN: 9, TF: 9, JP: 9 } },
-  eq: { total: 34, perDimension: { perceive: 4, facilitate: 4, understand: 4, manage: 4, aware: 3, sunderstand: 3, sregulate: 3, recovery: 3, perspective: 3, resonance: 3 } },
+  mbti: { total: 48, perDimension: { EI: 12, SN: 12, TF: 12, JP: 12 } },
+  eq: { total: 42, perDimension: { perceive: 6, facilitate: 6, understand: 6, manage: 6, aware: 3, sunderstand: 3, sregulate: 3, recovery: 3, perspective: 3, resonance: 3 } },
   self: { total: 48, perDimension: { stress: 12, selfc: 12, inter: 12, think: 12 } },
   hexaco: { total: 24, perDimension: { H: 4, Em: 4, X: 4, A: 4, C: 4, O: 4 } },
   riasec: { total: 30, perDimension: { R: 5, I: 5, A: 5, S: 5, E: 5, C: 5 } },
   values: { total: 21, perDimension: { autonomy: 3, achieve: 3, security: 3, care: 3, fair: 3, openness: 3, tradition: 3 } },
   critical: { total: 24, perDimension: { argue: 3, evidence: 3, causal: 3, prob: 3, stat: 3, bias: 3, cond: 3, decision: 3 } },
   learning: { total: 24, perDimension: { plan: 3, monitor: 3, check: 3, reflect: 3, recall: 3, selfreg: 3, goal: 3, integrate: 3 } },
+  phq9: { total: 9, perDimension: { depression: 9 } },
+  gad7: { total: 7, perDimension: { anxiety: 7 } },
+  pss: { total: 10, perDimension: { stress: 10 } },
 };
 
 function countBy<T>(items: T[], key: (x: T) => string): Record<string, number> {
@@ -102,16 +105,16 @@ export function lintBanks(banks: BankTest[]): LintReport {
     }
     checks.push(`${t}: dimension distribution OK`);
 
-    // cognitive difficulty balance 4/4/4 per dimension
+    // cognitive difficulty balance 5/5/5 per dimension (Stage 6: 120 items)
     if (t === "cognitive") {
       for (const dim of Object.keys(exp.perDimension)) {
         const sub = bank.questions.filter((q) => q.dimension === dim);
         const dc = countBy(sub, (q) => q.difficulty ?? "null");
         for (const d of ["basic", "medium", "hard"]) {
-          if ((dc[d] ?? 0) !== 4) err(t, "diff-balance", `Dimension ${dim}: difficulty ${d} expected 4, found ${dc[d] ?? 0}`);
+          if ((dc[d] ?? 0) !== 5) err(t, "diff-balance", `Dimension ${dim}: difficulty ${d} expected 5, found ${dc[d] ?? 0}`);
         }
       }
-      checks.push("cognitive: difficulty 4/4/4 per dimension OK");
+      checks.push("cognitive: difficulty 5/5/5 per dimension OK");
       const svgSpatial = bank.questions.filter((q) => q.dimension === "spatial" && q.svg).length;
       const svgPattern = bank.questions.filter((q) => q.dimension === "pattern" && q.svg).length;
       if (svgSpatial < 6) err(t, "svg-coverage", `Spatial SVG coverage ${svgSpatial}/12 < 6 (50%)`);

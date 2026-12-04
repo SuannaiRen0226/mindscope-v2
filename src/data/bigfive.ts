@@ -7,7 +7,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const BIGFIVE_BANK: BankTest = {
   "slug": "bigfive",
-  "category": "人格测评与探索",
+  "category": "人格与兴趣",
   "v12Category": "人格测评",
   "name": "大五人格测评",
   "enName": "Big Five Personality · IPIP Big-Five Factor Markers",

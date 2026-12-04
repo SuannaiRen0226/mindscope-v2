@@ -4,7 +4,7 @@ import type { BankTest } from "../psychometrics/types";
 
 export const VALUES_BANK: BankTest = {
   "slug": "values",
-  "category": "职业兴趣与价值观",
+  "category": "人格与兴趣",
   "v12Category": "职业兴趣与价值观",
   "name": "个人价值观探索",
   "enName": "Personal Values Exploration · 探索性",

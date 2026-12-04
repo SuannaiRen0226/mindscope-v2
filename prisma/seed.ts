@@ -50,19 +50,30 @@ function scoringKeyFor(q: BankQuestion): Record<string, unknown> {
   return { reverseScored: q.reverseScored ?? false };
 }
 
+// Stage 6: public-domain screening scales keep their own attribution;
+// everything else self-written stays "本站自编".
+const AUTHORIZATION: Record<string, string> = {
+  bigfive: "IPIP 公开题库（public domain）",
+  phq9: "PHQ-9 公开量表（Kroenke 等，2001）",
+  gad7: "GAD-7 公开量表（Spitzer 等，2006）",
+  pss: "PSS-10 公开量表（Cohen 等，1983）",
+};
 // Stage 4: each bank seeds its own versionCode (bank.version). A bank whose
 // stem/scoring changed clones a new version (cognitive v2.0.1); the old
 // PUBLISHED version is ARCHIVED (status only — its questions, scoring key
 // and reports are never edited), so old reports are never silently re-scored.
-const VERSION_CHANGELOG: Record<string, string> = {
-  cognitive:
-    "V2.0 Stage 4: COG-074 题干删除自相矛盾的括号说明、COG-034/036/083 补齐子构念标注；答案与评分键未变（见 CHANGELOG_STAGE4.md）。",
+const VERSION_CHANGELOG: Record<string, string> = {  cognitive:
+    "V2.0 Stage 6: 题库 96 → 120 题（每维度 +3，难度分布 5/5/5）；试卷仍为 48/64/80 三卷，抽题逻辑未变（见 CHANGELOG_STAGE6.md）。",
   bigfive:
     "V2.0 Stage 5: 回填 IPIP-50 英文原文（enStem，源自 V1.2 _B5 注释）；中文译写与评分键未变（见 CHANGELOG_STAGE5.md）。",
+  mbti:
+    "V2.0 Stage 6: 更名「MBTI 16 型偏好探索」（原名不含 MBTI，搜索不到）；题库 36 → 48 题（四维度各 +3）；评分规则未变（见 CHANGELOG_STAGE6.md）。",
+  eq:
+    "V2.0 Stage 6: 情境任务四分支各 +2 题（4 → 6），题库 34 → 42 题；三部分独立计分、不合总分的规则未变（见 CHANGELOG_STAGE6.md）。",
 };
 
 async function main() {
-  console.log("MindScope seed: per-bank versions (cognitive v2.0.1, bigfive v2.0.1, others v2.0.0)");
+  console.log("MindScope seed: per-bank versions (cognitive v2.0.2, bigfive v2.0.1, mbti v2.0.1, eq v2.0.1, others v2.0.0)");
   for (const bank of ALL_BANKS) {
     const targetVersion = bank.version ?? "v2.0.0";
     const test = await db.test.upsert({
@@ -181,7 +192,7 @@ async function main() {
           validity: bp.analysis,
           translationVerified: false,
           norms: "暂无经过验证的数据",
-          authorization: bank.slug === "bigfive" ? "IPIP 公开题库（public domain）" : "本站自编",
+          authorization: AUTHORIZATION[bank.slug] ?? "本站自编",
           blueprintJson: bp as unknown as object,
           youthNotes: bp.youth,
         },

@@ -104,6 +104,23 @@ export function normalizeScore(
     rows = [...branches, ...selfReport, ...empathyRows].filter(
       (r): r is NormalizedRow => r !== null,
     );
+  } else if (testSlug === "phq9" || testSlug === "gad7" || testSlug === "pss") {
+    const pts = num(score.pointsTotal);
+    const max = num(score.pointsMax);
+    const band = str(score.band);
+    rows = [
+      {
+        name: "筛查总分",
+        metricLabel: `总分（0–${max ?? "?"})`,
+        value: pts,
+        display:
+          pts === null
+            ? "未作答"
+            : band
+              ? `${pts} / ${max} 分（${band}）`
+              : `${pts} / ${max} 分`,
+      },
+    ];
   } else if (testSlug === "self") {
     rows = arr(score.themes).flatMap((t) => {
       const themeName = str(t.name);

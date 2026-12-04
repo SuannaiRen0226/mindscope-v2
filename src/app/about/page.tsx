@@ -8,7 +8,7 @@ export default function AboutPage() {
     <div className="fade-in">
       <h1 style={{ fontSize: 24, fontWeight: 800, margin: "4px 0 4px" }}>关于 MindScope</h1>
       <p style={{ fontSize: 14, lineHeight: 1.8, margin: "0 0 16px" }}>
-        MindScope（心智视界）是一个面向自我探索的心理测评平台，提供 10 套测评，全部匿名作答、无需登录。
+        MindScope（心智视界）是一个面向自我探索的心理测评平台，提供 13 套测评，全部匿名作答、无需登录。
         计分是确定性的：同一份作答在任何时候算出同一份结果；AI 只解读已经冻结的分数，不重新算分。
       </p>
 
@@ -62,7 +62,7 @@ export default function AboutPage() {
           以下内容尚未完成，平台不会用它们背书任何结论：
         </p>
         <ul style={{ fontSize: 14, lineHeight: 1.9, margin: 0, paddingLeft: 20 }}>
-          <li>全部 10 套测评的实测信度（Cronbach&rsquo;s Alpha）与效度：实测样本不足 30 人时不计算、不展示。</li>
+          <li>全部 13 套测评的实测信度（Cronbach&rsquo;s Alpha）与效度：实测样本不足 30 人时不计算、不展示。</li>
           <li>中国青少年常模与百分位：目前不存在经过验证的常模，不提供百分位排名。</li>
           <li>AI 深度解读：当前环境未配置真实模型，实际运行为本地确定性规则解读；模型解读的准确性未经实测验证。</li>
           <li>大五人格英文原文：源文件注释中未保留，未迁移；当前题库为简体中文非标准化译写。</li>

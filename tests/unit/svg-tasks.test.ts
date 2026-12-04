@@ -78,21 +78,21 @@ describe("compass bearings", () => {
 });
 
 describe("SVG coverage — spatial / pattern (bank ground truth)", () => {
-  it("spatial is 12/12 SVG, pattern stays 6/12 (number/letter sequences are text by design)", () => {
+  it("spatial is 14/15 SVG, pattern stays 7/15 (number/letter sequences are text by design)", () => {
     const spatial = COGNITIVE_BANK.questions.filter((q) => q.dimension === "spatial");
     const pattern = COGNITIVE_BANK.questions.filter((q) => q.dimension === "pattern");
-    expect(spatial).toHaveLength(12);
-    expect(spatial.filter((q) => q.svg)).toHaveLength(12);
-    expect(pattern).toHaveLength(12);
-    expect(pattern.filter((q) => q.svg)).toHaveLength(6);
+    expect(spatial).toHaveLength(15);
+    expect(spatial.filter((q) => q.svg)).toHaveLength(14);
+    expect(pattern).toHaveLength(15);
+    expect(pattern.filter((q) => q.svg)).toHaveLength(7);
   });
 
-  it("spatial + pattern combined coverage is >= 50% (Stage 2 bar: 18/24 = 75%)", () => {
+  it("spatial + pattern combined coverage is >= 50% (Stage 6 bar: 21/30 = 70%)", () => {
     const both = COGNITIVE_BANK.questions.filter(
       (q) => q.dimension === "spatial" || q.dimension === "pattern",
     );
     const withSvg = both.filter((q) => q.svg).length;
-    expect(withSvg).toBe(18);
+    expect(withSvg).toBe(21);
     expect(withSvg / both.length).toBeGreaterThanOrEqual(0.5);
   });
 
