@@ -5,7 +5,7 @@
   "description": "MindScope V2.0 — full-stack psychometric assessment platform (Stage 1 scaffold).",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx prisma/seed.ts && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
