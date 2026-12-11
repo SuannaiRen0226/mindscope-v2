@@ -1,80 +1,79 @@
-// MindScope V2.0 — about page (Stage 4).
-// Platform principles, scope boundaries, minors note, and the honest
-// list of what has NOT yet been verified. Static content: no DB reads.
 import Link from "next/link";
+import { FileCheck2, Lock, ShieldCheck, UserCheck } from "lucide-react";
+import { APP_EDITION_NOTE, APP_RELEASE_LABEL } from "@/lib/version";
 
 export default function AboutPage() {
   return (
-    <div className="fade-in">
-      <h1 style={{ fontSize: 24, fontWeight: 800, margin: "4px 0 4px" }}>关于 MindScope</h1>
-      <p style={{ fontSize: 14, lineHeight: 1.8, margin: "0 0 16px" }}>
-        MindScope（心智视界）是一个面向自我探索的心理测评平台，提供 13 套测评，全部匿名作答、无需登录。
-        计分是确定性的：同一份作答在任何时候算出同一份结果；AI 只解读已经冻结的分数，不重新算分。
-      </p>
-
-      <section className="card" style={{ padding: 18, marginBottom: 16 }}>
-        <h2 style={{ fontSize: 17, fontWeight: 700, margin: "0 0 8px" }}>平台原则</h2>
-        <ul style={{ fontSize: 14, lineHeight: 1.9, margin: 0, paddingLeft: 20 }}>
-          <li>
-            <strong>科学性优先于营销效果</strong>：没有验证数据的信度、效度、常模与百分位一律标注「暂无经过验证的数据」，不编造。
-          </li>
-          <li>
-            <strong>不做临床诊断</strong>：所有测评均为自我探索工具，不能用于心理疾病的筛查、诊断或治疗建议；如有心理困扰，请寻求专业机构帮助。
-          </li>
-          <li>
-            <strong>认知结果不换算正式 IQ</strong>：认知测评只报告各维度正确率，不折算智商分数，不提供人群排名。
-          </li>
-          <li>
-            <strong>MBTI 为非官方探索模块</strong>：与 MBTI® 官方量表无关，结果只描述本次作答的偏好倾向，不作人格定论。
-          </li>
-          <li>
-            <strong>匿名优先</strong>：不登录也可以完成全部测评；登录仅用于查看历史报告与纵向对比。
-          </li>
-          <li>
-            <strong>数据最小化</strong>：不收集真实姓名与出生日期；脱敏研究贡献默认关闭，需主动勾选；账号可一键硬删除全部个人数据。
-          </li>
-        </ul>
-      </section>
-
-      <section className="card" style={{ padding: 18, marginBottom: 16 }}>
-        <h2 style={{ fontSize: 17, fontWeight: 700, margin: "0 0 8px" }}>适用边界</h2>
-        <ul style={{ fontSize: 14, lineHeight: 1.9, margin: 0, paddingLeft: 20 }}>
-          <li>单次测评不能用于临床诊断、教育分流或招聘淘汰。</li>
-          <li>自陈量表的结果会受作答状态、题目取样与测量误差影响；同一量表内不同维度的比较只在相同计分单位下有意义。</li>
-          <li>纵向对比只并排展示原始分，未作显著性检验；分数变化不代表真实能力或人格发生了变化。</li>
-          <li>AI 深度解读与本地规则解读都只是对本次分数的整理与解释，不增加新的结论；AI 服务不可用时自动降级为规则解读并透明标注。</li>
-          <li>不同试卷版本未经等值验证，原始分不可跨版本直接比较。</li>
-        </ul>
-      </section>
-
-      <section className="card" style={{ padding: 18, marginBottom: 16 }}>
-        <h2 style={{ fontSize: 17, fontWeight: 700, margin: "0 0 8px" }}>未成年人说明</h2>
-        <ul style={{ fontSize: 14, lineHeight: 1.9, margin: 0, paddingLeft: 20 }}>
-          <li>注册时只需提供年龄段，不收集出生日期与真实姓名。</li>
-          <li>未满 14 岁注册需要监护人知情同意，且默认不参与任何脱敏研究数据收集（服务端强制禁用）。</li>
-          <li>14–17 岁用户在成人样本量表（大五人格、HEXACO、MBTI）上会看到青少年审慎解读提示：本测评主要基于成人样本开发，结果请审慎解读，不要与成人常模直接比较。</li>
-        </ul>
-      </section>
-
-      <section className="card" style={{ padding: 18, marginBottom: 16 }}>
-        <h2 style={{ fontSize: 17, fontWeight: 700, margin: "0 0 8px" }}>尚未完成实测验证的清单</h2>
-        <p style={{ fontSize: 14, lineHeight: 1.8, margin: "0 0 8px" }}>
-          以下内容尚未完成，平台不会用它们背书任何结论：
+    <div className="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6">
+      <header className="border-b border-slate-200 pb-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-mist-100 px-2.5 py-0.5 text-xs font-medium text-navy-700">
+            MindScope {APP_RELEASE_LABEL}
+          </span>
+          <span className="text-xs text-slate-500">{APP_EDITION_NOTE}</span>
+        </div>
+        <h1 className="mt-3 text-2xl font-bold text-navy-900 sm:text-3xl">
+          关于 MindScope 与隐私伦理规范
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          MindScope（心智视界）致力于用透明的心理学模型与确定性软件工程，为用户提供克制、诚实且重视个人隐私的自我认知工具。
         </p>
-        <ul style={{ fontSize: 14, lineHeight: 1.9, margin: 0, paddingLeft: 20 }}>
-          <li>全部 13 套测评的实测信度（Cronbach&rsquo;s Alpha）与效度：实测样本不足 30 人时不计算、不展示。</li>
-          <li>中国青少年常模与百分位：目前不存在经过验证的常模，不提供百分位排名。</li>
-          <li>AI 深度解读：当前环境未配置真实模型，实际运行为本地确定性规则解读；模型解读的准确性未经实测验证。</li>
-          <li>大五人格英文原文：源文件注释中未保留，未迁移；当前题库为简体中文非标准化译写。</li>
-          <li>批判性思维 24 题逐题文献来源：逐题核对后未找到，标注为「无逐题文献来源」。</li>
-          <li>EQ 与学习策略自陈题：目前无反向题（量表结构现状，未改写凑数）。</li>
-          <li>管理后台（阶段五）：题库版本管理、脱敏研究数据查看等尚未实现。</li>
-        </ul>
+      </header>
+
+      <section className="grid gap-5 sm:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex items-center gap-2 text-base font-semibold text-navy-900">
+            <ShieldCheck className="h-5 w-5 text-mist-500" />
+            1. 科学真实与非诊断原则
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-slate-600">
+            平台严禁把自研认知测试转换为“标准 IQ 分”或伪造全球百分位，严禁将双轨情商问卷标榜为商业标准 EQ 分，也不得把非官方 16 型人格探索或 PHQ-9 / GAD-7 / PSS-10 筛查量表当成临床诊断依据。所有真实完成样本量不足 N=30 的心理测量学统计均严格锁定不输出，未验证项一律标注「暂无经过验证的数据」。
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex items-center gap-2 text-base font-semibold text-navy-900">
+            <FileCheck2 className="h-5 w-5 text-mist-500" />
+            2. 评分与 AI 解耦机制
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-slate-600">
+            所有维度的客观正误统计、确定性种子选项洗牌、Likert/PSS 反向计分转换、MBTI 连续偏好分布与筛查总分全部由确定性服务器端算法完成；外部 AI 报告输出须通过结构化 Schema 与后置安全护栏双重复检（拦截虚构 IQ/百分位/临床确诊断言），超时或未通过护栏时自动降级为确定性规则报告引擎。
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex items-center gap-2 text-base font-semibold text-navy-900">
+            <Lock className="h-5 w-5 text-mist-500" />
+            3. 数据存储、保存期限与删除权
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-slate-600">
+            • <strong>匿名作答支持</strong>：无需注册即可完成测评，签名匿名令牌保存在浏览器 HttpOnly Cookie 中。
+            <br />• <strong>数据最小化</strong>：服务器运行日志绝不打印原始选项或个人文本，API 密钥严格隔离在服务端。
+            <br />• <strong>保存期限</strong>：标准模式下历史记录保留以便用户跨期对比变化；精简模式下可自行管理清理周期，且您随时可在
+            <Link href="/profile" className="text-navy-700 underline">
+              个人中心
+            </Link>
+            删除单条记录或一键清空全部数据（级联清除会话、作答明细、结果与 AI 报告）。
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex items-center gap-2 text-base font-semibold text-navy-900">
+            <UserCheck className="h-5 w-5 text-mist-500" />
+            4. 《个人信息保护法》与未成年人保护
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-slate-600">
+            依据中国大陆《个人信息保护法》及未成年人网络保护原则，所有测评在开始前均设明示知情同意环节。对于未满 14 周岁的受测者，系统要求勾选专门的监护人陪同知情同意确认分支并留存同意版本记录，未确认前禁止创建测评会话。
+          </p>
+        </div>
       </section>
 
-      <p style={{ fontSize: 14 }}>
-        <Link href="/tests">进入测试中心</Link> · <Link href="/evidence">查看科学依据</Link>
-      </p>
+      <section className="rounded-2xl border border-amber-200 bg-amber-50/50 p-6 text-xs leading-relaxed text-amber-950">
+        <p className="font-semibold">心理健康紧急求助提醒</p>
+        <p className="mt-1.5">
+          本平台测评仅面向日常自我认知与心理科普反思。如果您或身边亲友正经历持续的情绪危机、强烈痛苦、自伤念头或明显社会功能受损，请第一时间联系当地三甲医院心理科/精神卫生中心或拨打 24 小时心理危机援助热线（全国统一心理援助热线：12356）。
+        </p>
+      </section>
     </div>
   );
 }

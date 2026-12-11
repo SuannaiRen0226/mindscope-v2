@@ -1,50 +1,45 @@
 {
-  "name": "mindscope-v2",
-  "version": "2.0.0",
+  "name": "mindscope",
+  "version": "2.2.0",
   "private": true,
-  "description": "MindScope V2.0 — full-stack psychometric assessment platform (Stage 1 scaffold).",
+  "description": "MindScope（心智视界）v2.1.0 心理测评与个人认知分析平台",
   "scripts": {
     "dev": "next dev",
-    "build": "tsx prisma/seed.ts && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio",
     "lint:bank": "tsx scripts/lint-bank.ts",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
-    "test:e2e:stage5": "bash scripts/run-stage5-e2e.sh"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx src/db/seed-cli.ts"
   },
   "dependencies": {
-    "@prisma/client": "^6.1.0",
+    "@electric-sql/pglite": "^0.2.17",
     "clsx": "^2.1.1",
-    "next": "^15.1.0",
-    "next-auth": "^5.0.0-beta.32",
+    "drizzle-orm": "^0.41.0",
+    "lucide-react": "^0.475.0",
+    "next": "^15.3.0",
+    "pg": "^8.14.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "recharts": "^2.15.0",
-    "tailwind-merge": "^2.5.0",
-    "zod": "^3.23.8"
+    "react-is": "^19.0.0",
+    "recharts": "^2.15.3",
+    "tailwind-merge": "^3.0.2",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "autoprefixer": "^10.4.0",
-    "eslint": "^9.0.0",
-    "eslint-config-next": "^15.1.0",
-    "postcss": "^8.4.0",
-    "prisma": "^6.1.0",
-    "tailwindcss": "^3.4.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.7.0",
-    "vitest": "^2.1.0"
+    "@tailwindcss/postcss": "^4.0.14",
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "drizzle-kit": "^0.30.6",
+    "eslint": "^9.22.0",
+    "eslint-config-next": "^15.3.0",
+    "tailwindcss": "^4.0.14",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
   }
 }

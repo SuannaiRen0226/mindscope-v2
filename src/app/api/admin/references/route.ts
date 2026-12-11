@@ -1,41 +1,100 @@
-// MindScope V2.0 — research reference management (Stage 5). ADMIN only.
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAdminApi, checkCsrf, csrfForbidden, audit } from "@/lib/admin";
-import { db } from "@/lib/db";
+import { eq } from "drizzle-orm";
+import { getDb } from "@/db";
+import * as schema from "@/db/schema";
+import { requireAdmin } from "@/lib/auth";
+import { writeAdminAuditLog } from "@/lib/admin-versioning";
 
-export const dynamic = "force-dynamic";
-
-export async function GET(req: Request) {
-  const gate = await requireAdminApi();
-  if (!gate.ok) return gate.response;
-  const versionId = new URL(req.url).searchParams.get("versionId");
-  if (!versionId) return NextResponse.json({ error: "缺少 versionId" }, { status: 400 });
-  const rows = await db.researchReference.findMany({ where: { testVersionId: versionId }, orderBy: { year: "desc" } });
-  return NextResponse.json({ references: rows });
-}
-
-const refSchema = z.object({
-  testVersionId: z.string().min(1),
-  title: z.string().min(1).max(1000),
-  authors: z.string().max(1000).default(""),
-  year: z.number().int().nullable().optional(),
-  doi: z.string().max(200).nullable().optional(),
-  url: z.string().max(1000).nullable().optional(),
-  sample: z.string().max(1000).default(""),
-  ageRange: z.string().max(200).default(""),
-  conclusion: z.string().max(5000).default(""),
-  scope: z.string().max(1000).default(""),
+const createRefSchema = z.object({
+  testId: z.string().min(1),
+  citation: z.string().min(6),
+  authors: z.string().min(2),
+  year: z.string().min(2),
+  title: z.string().min(2),
+  journalOrPublisher: z.string().min(2),
+  doiOrUrl: z.string().optional().nullable(),
+  relevanceNote: z.string().min(2),
+  verificationStatus: z
+    .enum(["verified_literature", "theory_reference", "pending"])
+    .default("verified_literature"),
 });
 
 export async function POST(req: Request) {
-  const gate = await requireAdminApi();
-  if (!gate.ok) return gate.response;
-  if (!checkCsrf(req)) return csrfForbidden();
-  const body = await req.json().catch(() => null);
-  const parsed = refSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "输入无效" }, { status: 400 });
-  const created = await db.researchReference.create({ data: parsed.data });
-  await audit(gate.admin.id, "REFERENCE_CREATE", "ResearchReference", created.id, `新增文献：${parsed.data.title.slice(0, 60)}`);
-  return NextResponse.json({ ok: true, id: created.id }, { status: 201 });
+  const admin = await requireAdmin();
+  if (!admin) {
+    return NextResponse.json({ error: "需要管理员权限" }, { status: 403 });
+  }
+
+  try {
+    const body = await req.json().catch(() => null);
+    const parsed = createRefSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "文献参数有误" },
+        { status: 400 }
+      );
+    }
+
+    const db = await getDb();
+    const id = `ref_${randomUUID().slice(0, 8)}`;
+    const [created] = await db
+      .insert(schema.researchReferences)
+      .values({
+        id,
+        ...parsed.data,
+        doiOrUrl: parsed.data.doiOrUrl || null,
+      })
+      .returning();
+
+    await writeAdminAuditLog(db, admin, {
+      action: "add_reference",
+      targetType: "research_reference",
+      targetId: id,
+      summary: `为测评(${parsed.data.testId})添加参考文献：${parsed.data.authors} (${parsed.data.year})`,
+      sourceNote: parsed.data.doiOrUrl || "literature_entry",
+    });
+
+    return NextResponse.json({ reference: created }, { status: 201 });
+  } catch {
+    return NextResponse.json({ error: "添加文献失败" }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: Request) {
+  const admin = await requireAdmin();
+  if (!admin) {
+    return NextResponse.json({ error: "需要管理员权限" }, { status: 403 });
+  }
+
+  try {
+    const url = new URL(req.url);
+    const id = url.searchParams.get("id");
+    if (!id) {
+      return NextResponse.json({ error: "缺少文献 id" }, { status: 400 });
+    }
+
+    const db = await getDb();
+    const deleted = await db
+      .delete(schema.researchReferences)
+      .where(eq(schema.researchReferences.id, id))
+      .returning();
+
+    if (!deleted[0]) {
+      return NextResponse.json({ error: "文献不存在" }, { status: 404 });
+    }
+
+    await writeAdminAuditLog(db, admin, {
+      action: "delete_reference",
+      targetType: "research_reference",
+      targetId: id,
+      summary: `移除参考文献：${deleted[0].title}`,
+      sourceNote: "admin_console",
+    });
+
+    return NextResponse.json({ deleted: true });
+  } catch {
+    return NextResponse.json({ error: "删除文献失败" }, { status: 500 });
+  }
 }

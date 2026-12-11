@@ -1,47 +1,70 @@
-// MindScope V2.0 — psychometric evidence management (Stage 5). ADMIN only.
 import { NextResponse } from "next/server";
-import { Prisma } from "@prisma/client";
 import { z } from "zod";
-import { requireAdminApi, checkCsrf, csrfForbidden, audit } from "@/lib/admin";
-import { db } from "@/lib/db";
+import { eq } from "drizzle-orm";
+import { getDb } from "@/db";
+import * as schema from "@/db/schema";
+import { requireAdmin } from "@/lib/auth";
+import { writeAdminAuditLog } from "@/lib/admin-versioning";
 
-export const dynamic = "force-dynamic";
-
-export async function GET(req: Request) {
-  const gate = await requireAdminApi();
-  if (!gate.ok) return gate.response;
-  const versionId = new URL(req.url).searchParams.get("versionId");
-  if (!versionId) return NextResponse.json({ error: "缺少 versionId" }, { status: 400 });
-  const rows = await db.psychometricEvidence.findMany({ where: { testVersionId: versionId } });
-  return NextResponse.json({ evidence: rows });
-}
-
-const evidenceSchema = z.object({
-  testVersionId: z.string().min(1),
-  theoryBasis: z.string().max(8000).default(""),
-  sourceTraceable: z.boolean().optional(),
-  researchBasis: z.string().max(8000).default(""),
-  contentReview: z.string().max(8000).default(""),
-  ageApplicability: z.string().max(8000).default(""),
-  reliability: z.string().max(2000).default("暂无经过验证的数据"),
-  validity: z.string().max(2000).default("暂无经过验证的数据"),
-  translationVerified: z.boolean().optional(),
-  norms: z.string().max(2000).default("暂无经过验证的数据"),
-  authorization: z.string().max(2000).default(""),
-  youthNotes: z.string().max(8000).default(""),
-  blueprintJson: z.record(z.unknown()).optional(),
+const evidencePatchSchema = z.object({
+  testId: z.string().min(1),
+  reliabilityCronbachAlpha: z.string().min(1).optional(),
+  reliabilityMcdonaldsOmega: z.string().min(1).optional(),
+  testRetestReliability: z.string().min(1).optional(),
+  validityContent: z.string().min(1).optional(),
+  validityConstruct: z.string().min(1).optional(),
+  validityConvergent: z.string().min(1).optional(),
+  validityDiscriminant: z.string().min(1).optional(),
+  validityCriterion: z.string().min(1).optional(),
+  normSource: z.string().min(1).optional(),
+  normSampleSize: z.string().min(1).optional(),
+  normSamplingMethod: z.string().min(1).optional(),
+  normAgeRange: z.string().min(1).optional(),
+  normRegionLanguage: z.string().min(1).optional(),
+  normCollectionDate: z.string().min(1).optional(),
+  normVerified: z.boolean().optional(),
+  sourceNote: z.string().optional(),
 });
 
-export async function POST(req: Request) {
-  const gate = await requireAdminApi();
-  if (!gate.ok) return gate.response;
-  if (!checkCsrf(req)) return csrfForbidden();
-  const body = await req.json().catch(() => null);
-  const parsed = evidenceSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "输入无效" }, { status: 400 });
-  const created = await db.psychometricEvidence.create({
-    data: { ...parsed.data, blueprintJson: (parsed.data.blueprintJson ?? {}) as Prisma.InputJsonValue },
-  });
-  await audit(gate.admin.id, "EVIDENCE_CREATE", "PsychometricEvidence", created.id, `新增证据说明（版本 ${parsed.data.testVersionId.slice(0, 8)}）`);
-  return NextResponse.json({ ok: true, id: created.id }, { status: 201 });
+export async function PATCH(req: Request) {
+  const admin = await requireAdmin();
+  if (!admin) {
+    return NextResponse.json({ error: "需要管理员权限" }, { status: 403 });
+  }
+
+  try {
+    const body = await req.json().catch(() => null);
+    const parsed = evidencePatchSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "测量学数据参数有误" }, { status: 400 });
+    }
+
+    const { testId, sourceNote, ...fields } = parsed.data;
+    const db = await getDb();
+
+    const [updated] = await db
+      .update(schema.psychometricEvidence)
+      .set({
+        ...fields,
+        updatedAt: new Date(),
+      })
+      .where(eq(schema.psychometricEvidence.testId, testId))
+      .returning();
+
+    if (!updated) {
+      return NextResponse.json({ error: "未找到该测评的测量学证据记录" }, { status: 404 });
+    }
+
+    await writeAdminAuditLog(db, admin, {
+      action: "update_evidence",
+      targetType: "psychometric_evidence",
+      targetId: testId,
+      summary: `更新测评(${testId})的心理测量学信效度与常模状态`,
+      sourceNote: sourceNote || "admin_evidence_editor",
+    });
+
+    return NextResponse.json({ evidence: updated });
+  } catch {
+    return NextResponse.json({ error: "更新测量学数据失败" }, { status: 500 });
+  }
 }

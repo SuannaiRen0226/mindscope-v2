@@ -1,47 +1,57 @@
-// MindScope V2.0 — Stage 6: three plain-language sections replace the
-// seven fine-grained categories. `Test.category` stores the section name
-// (seed upserts it from the bank data); this module is the single source
-// of truth for section order, intro copy and featured ("热门") placement.
-
-export interface SectionMeta {
+export interface PlatformSectionMeta {
+  id: "thinking" | "personality" | "mood";
   name: string;
   tagline: string;
-  /** Slugs in display order inside the section. */
+  categories: string[];
   order: string[];
 }
 
-export const SECTIONS: SectionMeta[] = [
+export const PLATFORM_SECTIONS: PlatformSectionMeta[] = [
   {
+    id: "thinking",
     name: "思维与认知",
-    tagline: "动脑筋的题目：推理、记忆、判断和学习方法，看看自己擅长哪种思考方式。",
-    order: ["cognitive", "critical", "learning"],
+    tagline:
+      "聚焦逻辑、抽象、数字、语言、空间、工作记忆、模式识别与问题解决 8 维客观表现。",
+    categories: ["cognitive"],
+    order: ["cognitive"],
   },
   {
-    name: "人格与兴趣",
-    tagline: "了解自己：性格倾向、兴趣方向和看重的东西，没有对错之分。",
-    order: ["mbti", "bigfive", "hexaco", "riasec", "values", "self"],
+    id: "personality",
+    name: "人格偏好",
+    tagline:
+      "覆盖 MBTI 连续光谱偏好与主流学术大五人格（IPIP-50），不贴固定标签、不作高低优劣评价。",
+    categories: ["mbti", "personality"],
+    order: ["mbti", "bigfive"],
   },
   {
+    id: "mood",
     name: "情绪与状态",
-    tagline: "最近的心情和压力：情绪理解、抑郁与焦虑筛查、压力感受。筛查不是诊断。",
+    tagline:
+      "覆盖双轨情绪能力评估与国际公开抑郁/焦虑/压力筛查自评；筛查仅作觉察提示，不是临床诊断。",
+    categories: ["emotional", "screening", "psychological"],
     order: ["eq", "phq9", "gad7", "pss"],
   },
 ];
 
-export const SECTION_NAMES = SECTIONS.map((s) => s.name);
+/** 首页热门推荐位顺序（确保热门 MBTI、大五人格、认知与 PHQ-9 直达可见） */
+export const FEATURED_SLUGS = ["mbti", "bigfive", "cognitive", "phq9"];
 
-/** Tests shown in the "热门推荐" row on the home page, in order. */
-export const FEATURED_SLUGS = ["mbti", "phq9", "gad7", "cognitive"];
-
-export function sectionIndex(name: string): number {
-  const i = SECTIONS.findIndex((s) => s.name === name);
-  return i === -1 ? SECTIONS.length : i;
+export function getSectionForCategory(category: string): PlatformSectionMeta {
+  return (
+    PLATFORM_SECTIONS.find((s) => s.categories.includes(category)) ??
+    PLATFORM_SECTIONS[PLATFORM_SECTIONS.length - 1]
+  );
 }
 
-export function sectionOrder(slug: string): number {
-  for (const s of SECTIONS) {
-    const i = s.order.indexOf(slug);
-    if (i !== -1) return i;
+export function getSectionRank(category: string): number {
+  const idx = PLATFORM_SECTIONS.findIndex((s) => s.categories.includes(category));
+  return idx === -1 ? PLATFORM_SECTIONS.length : idx;
+}
+
+export function getSlugRankInSection(slug: string): number {
+  for (const s of PLATFORM_SECTIONS) {
+    const idx = s.order.indexOf(slug);
+    if (idx !== -1) return idx;
   }
   return 999;
 }

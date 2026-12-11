@@ -1,65 +1,59 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import ThemeToggle from "@/components/ThemeToggle";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { getCurrentUser } from "@/lib/auth";
+import { APP_RELEASE_LABEL } from "@/lib/version";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "MindScope · 心智视界 V2.0",
-  description: "科学测评平台：13 套心理测评，匿名作答，确定性计分，不编造信效度与常模。",
+  title: `MindScope（心智视界）${APP_RELEASE_LABEL} — 心理测评与个人认知分析平台`,
+  description:
+    "以心理学理论、心理测量学与确定性计分工程为基础的个人测评与认知分析系统，涵盖思维认知、MBTI 偏好探索、双轨情商与 PHQ-9/GAD-7/PSS-10 情绪压力筛查。",
 };
 
-// Applied before first paint so the saved theme never flashes.
-const THEME_INIT_SCRIPT = `(function(){try{var c=localStorage.getItem("ms-theme")||"system";var d=c==="system"?window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light":c;document.documentElement.setAttribute("data-theme",d);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
+export const dynamic = "force-dynamic";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const THEME_INIT_SCRIPT = `(function(){try{var c=localStorage.getItem("mindscope_theme")||"system";var d=c==="system"?window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light":c;document.documentElement.setAttribute("data-theme",d);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
+
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  let user = null;
+  try {
+    user = await getCurrentUser();
+  } catch {
+    user = null;
+  }
+
   return (
-    <html lang="zh-CN" suppressHydrationWarning>
+    <html lang="zh-CN" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body>
-        <header
-          className="no-print"
-          style={{ borderBottom: "1px solid var(--line)", background: "var(--surface)" }}
-        >
-          <div
-            className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3"
-            style={{ maxWidth: 1080 }}
-          >
-            <Link
-              href="/"
-              style={{ color: "var(--navy)", fontWeight: 800, fontSize: 18, textDecoration: "none" }}
-            >
-              MindScope · 心智视界
-            </Link>
-            <nav aria-label="主导航" className="flex flex-wrap items-center gap-1 text-sm">
-              <Link className="btn" href="/tests" style={{ border: "none", padding: "6px 10px" }}>
-                测试中心
-              </Link>
-              <Link className="btn" href="/evidence" style={{ border: "none", padding: "6px 10px" }}>
-                科学依据
-              </Link>
-              <Link className="btn" href="/account" style={{ border: "none", padding: "6px 10px" }}>
-                个人中心
-              </Link>
-              <Link className="btn" href="/about" style={{ border: "none", padding: "6px 10px" }}>
-                关于
-              </Link>
-            </nav>
-            <div style={{ marginLeft: "auto" }}>
-              <ThemeToggle />
-            </div>
-          </div>
-        </header>
-        <main className="mx-auto w-full px-4 py-6" style={{ maxWidth: 1080 }}>
-          {children}
-        </main>
-        <footer className="no-print mx-auto w-full px-4 pb-8 pt-2" style={{ maxWidth: 1080 }}>
-          <p className="muted" style={{ fontSize: 13, lineHeight: 1.7 }}>
-            MindScope V2.0 · 匿名作答，无需登录；作答仅用于当场计分。未建立常模的测评不展示百分位与 IQ；
-            未经验证的信效度数据一律标注「暂无经过验证的数据」，不编造。
-          </p>
-        </footer>
+      <body className="flex min-h-screen flex-col bg-slate-50 font-sans text-navy-900 antialiased">
+        <Navbar
+          initialUser={
+            user
+              ? {
+                  id: user.id,
+                  email: user.email,
+                  displayName: user.displayName,
+                  role: user.role,
+                }
+              : null
+          }
+        />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

@@ -1,24 +1,51 @@
-// MindScope V2.0 — ESLint flat config (Stage 3 fix).
-// The repo shipped with only `.eslintrc.json` (legacy format), which
-// ESLint 9 refuses to load, so `npm run lint` never actually ran.
-// This file migrates to the ESLint 9 flat config via FlatCompat and the
-// Next.js core-web-vitals rules. No rules are disabled to hide errors.
-import { FlatCompat } from "@eslint/eslintrc";
-import { fileURLToPath } from "url";
-import path from "path";
+import { createRequire } from "node:module";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const require = createRequire(import.meta.url);
+const nextConfigRequire = createRequire(require.resolve("eslint-config-next"));
 
-const compat = new FlatCompat({ baseDirectory: __dirname });
+const nextPlugin = nextConfigRequire("@next/eslint-plugin-next");
+const reactPlugin = nextConfigRequire("eslint-plugin-react");
+const reactHooksPlugin = nextConfigRequire("eslint-plugin-react-hooks");
+const jsxA11yPlugin = nextConfigRequire("eslint-plugin-jsx-a11y");
+const tsPlugin = nextConfigRequire("@typescript-eslint/eslint-plugin");
 
-const config = [
-  ...compat.extends("next/core-web-vitals"),
+const eslintConfig = [
   {
-    // Generated output, not source: build output and Playwright reports
-    // (minified trace bundles) must never be linted as project code.
-    ignores: [".next/**", "node_modules/**", "out/**", "playwright-report/**", "test-results/**"],
+    ignores: [
+      ".next/**",
+      "out/**",
+      "build/**",
+      "data/**",
+      "node_modules/**",
+      "next-env.d.ts",
+    ],
+  },
+  ...tsPlugin.configs["flat/recommended"],
+  nextPlugin.flatConfig.coreWebVitals,
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    plugins: {
+      react: reactPlugin,
+      "react-hooks": reactHooksPlugin,
+      "jsx-a11y": jsxA11yPlugin,
+    },
+    settings: {
+      react: {
+        version: "detect",
+      },
+    },
+    rules: {
+      ...reactHooksPlugin.configs["recommended-latest"].rules,
+      "react/react-in-jsx-scope": "off",
+      "react/prop-types": "off",
+      "jsx-a11y/alt-text": "warn",
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
+    },
   },
 ];
 
-export default config;
+export default eslintConfig;
+

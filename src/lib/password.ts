@@ -1,24 +1,24 @@
-// MindScope V2.0 — password hashing (Stage 4).
-// Node scrypt (N=16384, r=8, p=1), 64-byte derived key, 16-byte random
-// salt. Stored format: `scrypt$<salt-hex>$<hash-hex>`. Pure Node crypto —
-// no extra dependency, no password ever logged or returned.
-import { randomBytes, scrypt as scryptCb, timingSafeEqual } from "crypto";
-import { promisify } from "util";
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 
-const scrypt = promisify(scryptCb);
+const KEY_LENGTH = 64;
 
-export async function hashPassword(password: string): Promise<string> {
-  const salt = randomBytes(16);
-  const key = (await scrypt(password, salt, 64)) as Buffer;
-  return `scrypt$${salt.toString("hex")}$${key.toString("hex")}`;
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString("hex");
+  const derived = scryptSync(password, salt, KEY_LENGTH).toString("hex");
+  return `scrypt:${salt}:${derived}`;
 }
 
-export async function verifyPassword(password: string, stored: string): Promise<boolean> {
-  const parts = stored.split("$");
-  if (parts.length !== 3 || parts[0] !== "scrypt") return false;
-  const salt = Buffer.from(parts[1], "hex");
-  const expected = Buffer.from(parts[2], "hex");
-  const key = (await scrypt(password, salt, 64)) as Buffer;
-  if (key.length !== expected.length) return false;
-  return timingSafeEqual(key, expected);
+export function verifyPassword(password: string, storedHash: string): boolean {
+  const parts = storedHash.split(":");
+  if (parts.length !== 3 || parts[0] !== "scrypt") {
+    return false;
+  }
+  const [, salt, hexKey] = parts;
+  if (!salt || !hexKey) return false;
+  const derived = scryptSync(password, salt, KEY_LENGTH);
+  const storedBuf = Buffer.from(hexKey, "hex");
+  if (derived.length !== storedBuf.length) {
+    return false;
+  }
+  return timingSafeEqual(derived, storedBuf);
 }

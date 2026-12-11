@@ -1,89 +1,212 @@
-// MindScope V2.0 — /api/sessions : create a session, list the guest's
-// unfinished sessions (used by the detail page's form-switch confirm).
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { randomUUID } from "crypto";
 import { z } from "zod";
-import { db } from "@/lib/db";
-import { loadBank, buildSessionItems } from "@/lib/bank";
-import { jsonError, resolveGuestForRead, resolveGuestForWrite, withGuestCookie } from "@/lib/api";
-import { COGNITIVE_FORM_SIZES, type CognitiveFormCode } from "@/psychometrics/scoring";
+import { and, desc, eq } from "drizzle-orm";
+import { getDb } from "@/db";
+import * as schema from "@/db/schema";
+import {
+  ensureAnonId,
+  getActorIdentity,
+  getCurrentUser,
+} from "@/lib/auth";
+import {
+  getSanitizedQuestionsForVersion,
+  getTestDetailBySlug,
+} from "@/lib/queries";
 
-const createSchema = z.object({
-  slug: z.string().min(1),
-  formCode: z.string().optional(),
+const createSessionSchema = z.object({
+  testSlug: z.string().min(1),
+  acceptedPrivacy: z.boolean().optional(),
+  confirmedAgeOrGuardian: z.boolean().optional(),
+  isUnder14: z.boolean().optional(),
+  guardianConsentConfirmed: z.boolean().optional(),
+  resumeExisting: z.boolean().optional(),
+  forceNew: z.boolean().optional(),
 });
 
 export async function POST(req: Request) {
-  const body = await req.json().catch(() => null);
-  const parsed = createSchema.safeParse(body);
-  if (!parsed.success) return jsonError(400, "请求体无效：需要 { slug, formCode? }");
-  const { slug, formCode } = parsed.data;
-  const bank = await loadBank(slug);
-  if (!bank) return jsonError(404, `未找到测评：${slug}`);
-
-  let finalFormCode = `${slug}-standard`;
-  let itemOrder: string[] = bank.questions.map((q) => q.code);
-  if (slug === "cognitive") {
-    const wanted = (formCode ?? "COG-FORM-64") as CognitiveFormCode;
-    if (!(wanted in COGNITIVE_FORM_SIZES)) {
-      return jsonError(400, `无效的认知试卷：${formCode}`);
+  try {
+    const body = await req.json().catch(() => null);
+    const parsed = createSessionSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: "请求参数格式有误" }, { status: 400 });
     }
-    finalFormCode = wanted;
+
+    const input = parsed.data;
+    const db = await getDb();
+    const detail = await getTestDetailBySlug(db, input.testSlug);
+    if (!detail || !detail.activeVersion) {
+      return NextResponse.json({ error: "测评不存在或尚未发布" }, { status: 404 });
+    }
+
+    const user = await getCurrentUser();
+    const anonId = await ensureAnonId();
+    const actor = { user, anonId };
+
+    // 如果请求断点恢复或重新加载进行中的会话
+    if (!input.forceNew) {
+      const existingCond = user
+        ? eq(schema.testSessions.userId, user.id)
+        : eq(schema.testSessions.anonId, anonId);
+
+      const existingSessions = await db
+        .select()
+        .from(schema.testSessions)
+        .where(
+          and(
+            eq(schema.testSessions.testId, detail.test.id),
+            eq(schema.testSessions.versionId, detail.activeVersion.id),
+            eq(schema.testSessions.status, "in_progress"),
+            existingCond
+          )
+        )
+        .orderBy(desc(schema.testSessions.startedAt));
+
+      const existing = existingSessions[0];
+      if (existing && (input.resumeExisting || input.acceptedPrivacy)) {
+        const [questions, savedAnswers] = await Promise.all([
+          getSanitizedQuestionsForVersion(db, existing.versionId, existing.id),
+          db
+            .select({
+              questionId: schema.userAnswers.questionId,
+              selectedOptionId: schema.userAnswers.selectedOptionId,
+              numericValue: schema.userAnswers.numericValue,
+              reactionTimeMs: schema.userAnswers.reactionTimeMs,
+            })
+            .from(schema.userAnswers)
+            .where(eq(schema.userAnswers.sessionId, existing.id)),
+        ]);
+
+        return NextResponse.json({
+          resumed: true,
+          session: existing,
+          test: detail.test,
+          version: detail.activeVersion,
+          dimensions: detail.dimensions,
+          questions,
+          answers: savedAnswers,
+        });
+      }
+    }
+
+    // 极简知情同意留痕（前台一键直达开测，后端依然完整记录合规协议版本）
+    const sessionId = `sess_${randomUUID()}`;
+    const [newSession] = await db
+      .insert(schema.testSessions)
+      .values({
+        id: sessionId,
+        testId: detail.test.id,
+        versionId: detail.activeVersion.id,
+        userId: actor.user?.id ?? null,
+        anonId,
+        status: "in_progress",
+        currentIndex: 0,
+        elapsedSec: 0,
+      })
+      .returning();
+
+    await db.insert(schema.consentRecords).values({
+      id: `consent_${randomUUID()}`,
+      sessionId,
+      userId: actor.user?.id ?? null,
+      anonId,
+      testId: detail.test.id,
+      policyVersion: "pipl-2026-v2",
+      acceptedPrivacy: input.acceptedPrivacy ?? true,
+      confirmedAgeOrGuardian: input.confirmedAgeOrGuardian ?? true,
+      isUnder14: Boolean(input.isUnder14),
+      guardianConsentConfirmed: Boolean(input.guardianConsentConfirmed),
+    });
+
+    const questions = await getSanitizedQuestionsForVersion(
+      db,
+      detail.activeVersion.id,
+      sessionId
+    );
+
+    return NextResponse.json(
+      {
+        resumed: false,
+        session: newSession,
+        test: detail.test,
+        version: detail.activeVersion,
+        dimensions: detail.dimensions,
+        questions,
+        answers: [],
+      },
+      { status: 201 }
+    );
+  } catch {
+    return NextResponse.json(
+      { error: "创建测评会话失败" },
+      { status: 500 }
+    );
   }
-  const { guestId, setCookie } = await resolveGuestForWrite();
-  const sessionId = randomUUID();
-  if (slug === "cognitive") {
-    const built = buildSessionItems(bank, sessionId, finalFormCode);
-    itemOrder = built.itemOrder;
-    finalFormCode = built.formCode;
-  }
-  const version = await db.testVersion.findFirst({
-    where: { test: { slug }, status: "PUBLISHED" },
-    orderBy: { publishedAt: "desc" },
-    select: { id: true },
-  });
-  if (!version) return jsonError(404, `未找到已发布版本：${slug}`);
-  const session = await db.assessmentSession.create({
-    data: {
-      id: sessionId,
-      testVersionId: version.id,
-      formCode: finalFormCode,
-      guestSessionId: guestId,
-      itemOrderJson: itemOrder,
-      optionSeed: sessionId,
-    },
-  });
-  const res = NextResponse.json(
-    { sessionId: session.id, slug, formCode: session.formCode, total: itemOrder.length },
-    { status: 201 },
-  );
-  return withGuestCookie(res, guestId, setCookie);
 }
 
 export async function GET(req: Request) {
-  const guestId = await resolveGuestForRead();
-  if (!guestId) return NextResponse.json({ sessions: [] });
-  const url = new URL(req.url);
-  const slug = url.searchParams.get("slug") ?? undefined;
-  const status = url.searchParams.get("status") ?? "IN_PROGRESS";
-  const sessions = await db.assessmentSession.findMany({
-    where: {
-      guestSessionId: guestId,
-      status: status as "IN_PROGRESS",
-      ...(slug ? { testVersion: { test: { slug } } } : {}),
-    },
-    orderBy: { updatedAt: "desc" },
-    select: { id: true, formCode: true, status: true, createdAt: true, updatedAt: true, testVersion: { select: { test: { select: { slug: true, name: true } } } } },
-  });
-  return NextResponse.json({
-    sessions: sessions.map((s) => ({
-      id: s.id,
-      slug: s.testVersion.test.slug,
-      testName: s.testVersion.test.name,
-      formCode: s.formCode,
-      status: s.status,
-      createdAt: s.createdAt,
-      updatedAt: s.updatedAt,
-    })),
-  });
+  try {
+    const url = new URL(req.url);
+    const testSlug = url.searchParams.get("testSlug");
+    if (!testSlug) {
+      return NextResponse.json({ error: "缺少 testSlug 参数" }, { status: 400 });
+    }
+    const db = await getDb();
+    const detail = await getTestDetailBySlug(db, testSlug);
+    if (!detail || !detail.activeVersion) {
+      return NextResponse.json({ error: "测评不存在" }, { status: 404 });
+    }
+    const actor = await getActorIdentity();
+    if (!actor.user && !actor.anonId) {
+      return NextResponse.json({ session: null });
+    }
+    const cond = actor.user
+      ? eq(schema.testSessions.userId, actor.user.id)
+      : eq(schema.testSessions.anonId, actor.anonId!);
+
+    const sessions = await db
+      .select()
+      .from(schema.testSessions)
+      .where(
+        and(
+          eq(schema.testSessions.testId, detail.test.id),
+          eq(schema.testSessions.versionId, detail.activeVersion.id),
+          eq(schema.testSessions.status, "in_progress"),
+          cond
+        )
+      )
+      .orderBy(desc(schema.testSessions.startedAt));
+
+    const active = sessions[0];
+    if (!active) {
+      return NextResponse.json({ session: null });
+    }
+
+    const [questions, savedAnswers] = await Promise.all([
+      getSanitizedQuestionsForVersion(db, active.versionId),
+      db
+        .select({
+          questionId: schema.userAnswers.questionId,
+          selectedOptionId: schema.userAnswers.selectedOptionId,
+          numericValue: schema.userAnswers.numericValue,
+          reactionTimeMs: schema.userAnswers.reactionTimeMs,
+        })
+        .from(schema.userAnswers)
+        .where(eq(schema.userAnswers.sessionId, active.id)),
+    ]);
+
+    return NextResponse.json({
+      session: active,
+      test: detail.test,
+      version: detail.activeVersion,
+      dimensions: detail.dimensions,
+      questions,
+      answers: savedAnswers,
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "读取会话草稿失败" },
+      { status: 500 }
+    );
+  }
 }

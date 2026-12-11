@@ -1,9 +1,7 @@
-// MindScope V2.0 — theme toggle (Stage 3): light / dark / follow system.
-// The choice is stored in localStorage (`ms-theme`); an inline script in
-// layout.tsx applies it before first paint to avoid a flash.
 "use client";
 
 import { useEffect, useState } from "react";
+import { Monitor, Moon, Sun } from "lucide-react";
 
 type ThemeChoice = "light" | "dark" | "system";
 
@@ -13,7 +11,7 @@ const LABELS: Record<ThemeChoice, string> = {
   system: "跟随系统",
 };
 
-export function applyTheme(choice: ThemeChoice) {
+export function applyThemeChoice(choice: ThemeChoice) {
   const root = document.documentElement;
   const resolved =
     choice === "system"
@@ -24,38 +22,50 @@ export function applyTheme(choice: ThemeChoice) {
   root.setAttribute("data-theme", resolved);
 }
 
-export default function ThemeToggle() {
+export function ThemeToggle() {
   const [choice, setChoice] = useState<ThemeChoice>("system");
 
   useEffect(() => {
-    const stored = (localStorage.getItem("ms-theme") as ThemeChoice | null) ?? "system";
-    setChoice(stored);
-    applyTheme(stored);
+    const saved =
+      (localStorage.getItem("mindscope_theme") as ThemeChoice | null) ||
+      "system";
+    setChoice(saved);
+    applyThemeChoice(saved);
+
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
-      if ((localStorage.getItem("ms-theme") ?? "system") === "system") applyTheme("system");
+      if ((localStorage.getItem("mindscope_theme") || "system") === "system") {
+        applyThemeChoice("system");
+      }
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const cycle = () => {
+  function cycleTheme() {
     const next: ThemeChoice =
       choice === "light" ? "dark" : choice === "dark" ? "system" : "light";
     setChoice(next);
-    localStorage.setItem("ms-theme", next);
-    applyTheme(next);
-  };
+    try {
+      localStorage.setItem("mindscope_theme", next);
+    } catch {
+      // ignore storage errors
+    }
+    applyThemeChoice(next);
+  }
+
+  const Icon = choice === "light" ? Sun : choice === "dark" ? Moon : Monitor;
 
   return (
     <button
       type="button"
-      className="btn no-print"
-      onClick={cycle}
-      aria-label={`切换主题，当前：${LABELS[choice]}，点击切换`}
-      title={`主题：${LABELS[choice]}（点击切换）`}
+      onClick={cycleTheme}
+      title={`界面主题：${LABELS[choice]}（点击切换浅色/深色/跟随系统）`}
+      aria-label={`切换主题，当前为${LABELS[choice]}`}
+      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-mist-50 hover:text-navy-900"
     >
-      主题 · {LABELS[choice]}
+      <Icon className="h-3.5 w-3.5 text-mist-500" />
+      <span className="hidden xl:inline">{LABELS[choice]}</span>
     </button>
   );
 }
