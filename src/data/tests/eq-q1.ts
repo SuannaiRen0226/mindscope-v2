@@ -1,0 +1,223 @@
+import type { SeedQuestion } from "./types";
+
+export const eqObjectiveQuestions: SeedQuestion[] = [
+  // emotion_perception (1-3)
+  {
+    dimensionCode: "emotion_perception",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "线上协作会议中，平时发言积极的同事陈某今天全程语速极快、反复打断确认截止时间，并在镜头前频繁叹气，但文字里仍回复“都可以，按大家意见”。以下哪项情绪信号识别最准确？",
+    theoreticalNote: "识别语言与非语言信号（言行不一致线索）背后的潜在压力与焦躁情绪。",
+    explanation: "当口头礼貌附和与非语言线索（语速加快、叹气、反复确认期限）冲突时，非语言副语言特征往往更能反映即时焦虑或失控感。B 项先确认潜藏焦虑而非仅采信字面顺从；A 项忽略压力信号；C 项直接归因为推诿会加剧对抗。",
+    options: [
+      { label: "A", text: "既然他文字说“都可以”，说明他完全同意方案且心情平稳", value: 0, isCorrect: false },
+      { label: "B", text: "他表面配合但可能正承受较大进度压力或隐性焦躁，需在会后单独核实核心顾虑", value: 3, isCorrect: true },
+      { label: "C", text: "他明显对团队项目态度敷衍，想故意拖延流程", value: 0, isCorrect: false },
+      { label: "D", text: "他可能只是对线上会议软件操作不熟悉，观察两天再说", value: 2, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "emotion_perception",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "你向一位近期刚遭遇求职失利的朋友分享自己收到的录用消息后，对方笑着回了一句“真好啊，不像我这么倒霉”，随即快速把话题转去讨论天气。此刻对方的情绪组合最接近：",
+    theoreticalNote: "识别社交场合的混合情绪（替你高兴与自我挫败并存）。",
+    explanation: "“笑着祝贺+自嘲+快速切话题”是典型混合情绪：既保有关心朋友的善意，也同时被自我比较刺痛。C 项能体察双重感受而不强行追问；B 项仅略觉疏离（次低）；D 项误判为嫉妒敌意；A 项停留表面文字。",
+    options: [
+      { label: "A", text: "纯粹替你感到兴奋，已经完全走出之前的失利阴影", value: 1, isCorrect: false },
+      { label: "B", text: "一时不知如何接话，礼貌性地转移一下注意力", value: 2, isCorrect: false },
+      { label: "C", text: "既有为你高兴的成分，也夹杂着自尊受挫与暂时的失落回避，宜温和收住不再展开细节", value: 3, isCorrect: true },
+      { label: "D", text: "对你的成功抱有明显嫉妒和敌意，需要保持距离", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "emotion_perception",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "你在准备一项重要汇报前突然发现自己肩膀紧绷、胃部发沉，看任何同事走近都会下意识皱眉想回避。最恰当的自我情绪识别反应是：",
+    theoreticalNote: "躯体化唤醒信号与早期情绪觉察（Self-Perception）。",
+    explanation: "肌肉紧绷、胃部不适与社交耐受度下降属于焦虑唤醒的早期生理线索。D 项准确将躯体信号辨识为紧张应激前兆，从而为调节争取窗口。",
+    options: [
+      { label: "A", text: "忽视这些身体反应，告诉自己这些感受跟情绪毫无关系", value: 1, isCorrect: false },
+      { label: "B", text: "意识到自己可能有点急躁，暂时把工位挡板拉高继续背稿", value: 2, isCorrect: false },
+      { label: "C", text: "判断自己能力不足，干脆考虑临时推迟汇报", value: 0, isCorrect: false },
+      { label: "D", text: "觉察到这是高压前的预期焦虑躯体信号，先做 2 分钟深呼吸与任务优先级梳理", value: 3, isCorrect: true },
+    ],
+  },
+
+  // emotion_understanding (4-6)
+  {
+    dimensionCode: "emotion_understanding",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "下属小周平时认真稳重，但今天因一个微小的格式问题被你在群里点名提醒后，突然发来一段长消息质问“为什么总是挑我的毛病”，语气十分激烈。最符合情绪动力学规律的理解是：",
+    theoreticalNote: "识别表层愤怒背后的脆弱情绪（羞耻感、委屈与积累压力）。",
+    explanation: "当一贯稳重的人因小触发点产生不成比例的激烈反应时，往往是累积疲惫、公开批评带来的羞耻感或觉得付出不被看见在起作用。A 项直指表层情绪背后的核心成因；C 项将其简化为性格挑衅容易激化冲突。",
+    options: [
+      { label: "A", text: "公开指正触及了他的自尊或积累的委屈感，激烈防卫背后更可能是挫败与渴望被认可", value: 3, isCorrect: true },
+      { label: "B", text: "他近期可能太累导致脾气变大，先缓一缓不回复，过会儿大概自己就忘了", value: 2, isCorrect: false },
+      { label: "C", text: "他故意借题发挥挑战你的权威，必须立刻在群里强硬立规矩", value: 0, isCorrect: false },
+      { label: "D", text: "只要再给他讲一遍格式规范有多重要，他立刻就能明白并消气", value: 1, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "emotion_understanding",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "你原本期望很高的提案被评审会否决。起初你只觉得大脑空白、无所谓，但到了晚上回到家却开始坐立难安，甚至对家人问“晚饭吃什么”莫名发火。这种变化反映了：",
+    theoreticalNote: "情绪延迟释放与情绪迁移（Displaced Emotion）机制理解。",
+    explanation: "高强度冲击下个体常先出现短暂麻木/隔离，离开高压场合后压抑情绪回涌，若未命名便容易向安全亲近的家人迁移爆发。B 项最准确解释此演变过程。",
+    options: [
+      { label: "A", text: "白天的事情其实你早忘了，发火纯粹是家人提问时机不好", value: 1, isCorrect: false },
+      { label: "B", text: "白天只是短暂麻木防御，晚上对低风险的家人释放了未处理的挫败与失落", value: 3, isCorrect: true },
+      { label: "C", text: "说明你根本不适合从事需要汇报的工作，应当彻底转行", value: 0, isCorrect: false },
+      { label: "D", text: "白天工作太忙耗尽耐心，回家只是情绪疲惫的普通体现", value: 2, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "emotion_understanding",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "团队即将迎来长达两周的高强度冲刺，项目经理发现部分成员既因奖金激励表现亢奋，又因担心出错频繁反复核对低级细节。下列对这一情绪状态趋势的判断最贴切：",
+    theoreticalNote: "理解高唤醒积极情绪与焦虑交织时的认知窄化趋势。",
+    explanation: "兴奋混杂担忧会产生高唤醒负荷，长期持续易诱发注意力窄化与决策疲劳，提前设置阶段性复盘与容错机制比单纯继续打鸡血更有效（D 项）。",
+    options: [
+      { label: "A", text: "反复核对说明大家对目标很上心，目前状态总体正面，正常推进即可", value: 2, isCorrect: false },
+      { label: "B", text: "这是成员互相不信任的表现，应取消核对流程加快速度", value: 1, isCorrect: false },
+      { label: "C", text: "用更多危机警告刺激他们保持最高警觉，效率会持续翻倍", value: 0, isCorrect: false },
+      { label: "D", text: "高唤醒叠加出错焦虑易加速认知耗竭，应明确分段缓冲点与容错界限来防止后期崩盘", value: 3, isCorrect: true },
+    ],
+  },
+
+  // emotion_regulation (7-9)
+  {
+    dimensionCode: "emotion_regulation",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "跨部门邮件往来中，对方抄送了双方领导并指责你方“刻意卡住接口联调”。看到邮件瞬间你气血上涌，其实核心卡点在对方文档缺失。以下哪种调节与应对策略最优？",
+    theoreticalNote: "急性愤怒下的“反应延迟 + 认知重评 + 事实重构”调节策略（Gross 情绪调节模型）。",
+    explanation: "高压挑衅下即刻反击往往在措辞上落入情绪陷阱；先暂停冷却生理唤醒，再转为客观时间线和待补清单回复既维护事实又不失体面（B 项）。",
+    options: [
+      { label: "A", text: "私下找本组同事吐槽发泄半小时，再去按常规措辞回邮件", value: 2, isCorrect: false },
+      { label: "B", text: "先离开电脑冷静 10 分钟平复心率，随后仅围绕时间节点与缺失文档清单客观回复并附协同计划", value: 3, isCorrect: true },
+      { label: "C", text: "趁情绪在顶点时立刻全部回复，逐句反讽对方不看文档还恶人先告状", value: 0, isCorrect: false },
+      { label: "D", text: "为了避免冲突立刻主动道歉揽责，哪怕明明是对方的文档问题", value: 1, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "emotion_regulation",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "连续两周加班后结果仍不如预期，你感到极度沮丧、脑海里不断循环“我真是把一切都搞砸了”。以下哪项情绪调节方式最符合实证有效的认知重评与自我关怀？",
+    theoreticalNote: "识别灾难化反刍思维并运用认知重评（Cognitive Reappraisal）解绑自我价值。",
+    explanation: "反刍会放大无助感并耗竭执行力；区分“单次项目结果未达标”与“个人整体价值否定”，先允许生理休息再复盘可控变量是最具韧性的调节方案（C 项）。",
+    options: [
+      { label: "A", text: "强迫自己通宵再重写一遍，直到情绪消失才睡觉", value: 1, isCorrect: false },
+      { label: "B", text: "找朋友吃顿大餐转移注意力，先不去想项目究竟哪里出了问题", value: 2, isCorrect: false },
+      { label: "C", text: "识别出这是疲劳期的过度概括想法，先保证今晚睡眠修复，明天用客观清单区分可控改进项与外部限制", value: 3, isCorrect: true },
+      { label: "D", text: "反复在脑中回放每个失误瞬间，提醒自己以后绝不能再犯任何错", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "emotion_regulation",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "在一次公开发言中你一时卡壳忘词，台下几个人小声交流让你瞬间脸红心跳加速。若要快速稳住后半段表达，最有效的调节动作是：",
+    theoreticalNote: "急性窘迫下的注意焦点重分配与接纳调节。",
+    explanation: "卡壳后过度监控“别人是不是在笑我”会占用宝贵工作记忆；公开接纳短暂停顿、看一眼提纲并放慢语速能迅速夺回认知控制权（A 项）。",
+    options: [
+      { label: "A", text: "坦然停顿两秒说“让我核对一下刚才的数据页”，借看提纲呼一口气再稳步接着讲", value: 3, isCorrect: true },
+      { label: "B", text: "加快语速跳过卡壳部分，哪怕逻辑衔接断层也硬讲完", value: 1, isCorrect: false },
+      { label: "C", text: "强行假装完全没卡壳并反复用“嗯、对”填充空白，一边自责刚才太丢人", value: 0, isCorrect: false },
+      { label: "D", text: "暂时停顿喝一口水，低头默默看稿调整一下呼吸再继续", value: 2, isCorrect: false },
+    ],
+  },
+
+  // emotion_utilization (10-12)
+  {
+    dimensionCode: "emotion_utilization",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "一项大型方案的筹备正进入枯燥的数据核对阶段，今天你恰巧因为清晨的轻微失误而处于略微谨慎、严肃低唤醒的情绪里，而队友心情则非常亢奋乐观。若要顺应各自情绪特征分配当天分工，最合理的是：",
+    theoreticalNote: "依据情绪-认知适配原理（Mood-Task Fit）分配工作任务。",
+    explanation: "轻微谨慎低唤醒情绪有助于收窄注意焦点、减少漏判细节，适合核对边界与查漏补缺；开放积极的情绪有助于发散与对外鼓舞沟通（B 项）。",
+    options: [
+      { label: "A", text: "让亢奋乐观的队友负责逐行复核枯燥财务数据，你去做创意破冰汇报", value: 1, isCorrect: false },
+      { label: "B", text: "顺势由偏谨慎警觉的你负责合同细节与数据核查，让精力充沛乐观的队友主导方案发散与对外协调", value: 3, isCorrect: true },
+      { label: "C", text: "先花一上午强迫自己听笑话变开心，没变开心前暂停所有工作", value: 0, isCorrect: false },
+      { label: "D", text: "忽略情绪状态差异，直接按原名单抽签分配任务", value: 2, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "emotion_utilization",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "你对新负责的一块陌生领域既感到新奇兴奋，又隐隐担心自己经验不够。如何最有效地把这种“混杂紧迫感与好奇心”的情绪转化为行动力？",
+    theoreticalNote: "将适度焦虑与兴趣动机转化为探索性专注（情绪功能性利用）。",
+    explanation: "把担忧拆解成“先搞定哪三个关键盲区”的微目标，既保留警惕防止盲目乐观，又借新奇兴奋推动初期学习（D 项）。",
+    options: [
+      { label: "A", text: "告诉自己不要担心，只管乐观上阵冲就行", value: 1, isCorrect: false },
+      { label: "B", text: "先看两天基础教程缓解点紧张感，暂时不碰具体难题", value: 2, isCorrect: false },
+      { label: "C", text: "等到所有不安情绪彻底消失并充满绝对把握后再启动第一步", value: 0, isCorrect: false },
+      { label: "D", text: "将担忧转化为“排查知识盲区清单”的动力，借好奇心先完成一个 20 分钟小实验验证理解", value: 3, isCorrect: true },
+    ],
+  },
+  {
+    dimensionCode: "emotion_utilization",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "长假后复工第一天，许多人都觉得提不起劲、面对待办列表产生畏难情绪。下列哪种安排最符合情绪节奏运用规律？",
+    theoreticalNote: "利用“低启动门槛正反馈”重塑情绪唤醒与胜任感。",
+    explanation: "低能量期强行攻克高难度庞杂任务易迅速挫败；先完成 1–2 个明确的小交付积累“进展感”，能有效拉升正面情绪并过渡至深度工作（C 项）。",
+    options: [
+      { label: "A", text: "一早直接死磕最复杂棘手的跨季度长方案，逼自己快速进入状态", value: 0, isCorrect: false },
+      { label: "B", text: "先刷一上午行业资讯，等下午自然恢复斗志再打开任务单", value: 1, isCorrect: false },
+      { label: "C", text: "先挑两件 15 分钟内可收尾的清晰小任务获得启动正反馈，再切换至核心深度任务", value: 3, isCorrect: true },
+      { label: "D", text: "按常规清单顺序从上往下依次处理，并尽量放慢一点节奏", value: 2, isCorrect: false },
+    ],
+  },
+
+  // empathy (13-15)
+  {
+    dimensionCode: "empathy",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "挚友打来电话哭诉：“今天答辩被导师批得一无是处，我是不是根本不适合读研，好想退学。”此刻你先回应哪句话最能体现有效共情而非居高临下地教导？",
+    theoreticalNote: "先情感承接与观点采择（Validation），再适时进入问题梳理（Davis 共情模型）。",
+    explanation: "情绪峰值期，立刻说教（“你别这么脆弱”）或急于给建议会让人觉得不被理解；先承认其委屈与冲击，确认安全陪伴，待平静后再一同评估处境（A 项）。",
+    options: [
+      { label: "A", text: "“听起来今天被否定的打击真的很大，忙了那么久却得到这种反馈一定很委屈，我在这儿听你说说。”", value: 3, isCorrect: true },
+      { label: "B", text: "“先别哭了，导师骂人都是为你好，赶紧把修改意见记下来才是正事。”", value: 0, isCorrect: false },
+      { label: "C", text: "“你也别太往心里去，大家读研多少都会挨批，睡一觉明天就好了。”", value: 2, isCorrect: false },
+      { label: "D", text: "“那你确实得认真反思一下自己答辩准备得是不是太差了。”", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "empathy",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "新来的实习生每次被指出错误就极度慌张甚至眼圈发红，导致团队其他人不知如何沟通。作为带教导师，既保持共情又不牺牲工作标准的做法是：",
+    theoreticalNote: "高共情与清晰人际边界感（Empathy with Boundaries）的平衡。",
+    explanation: "有效共情不等于替对方承担错误或取消反馈，而是先创造安全对话空间、就事论事分离“具体工作修订”与“个人价值否定”（B 项）。",
+    options: [
+      { label: "A", text: "为了不让他难过，以后他的错误干脆自己悄悄帮他改掉不提", value: 1, isCorrect: false },
+      { label: "B", text: "私下温和询问他紧张的顾虑，明确表示“修改细节是为了帮你尽快上手而不是否定你”，并约定清晰复核清单", value: 3, isCorrect: true },
+      { label: "C", text: "告诉他职场不相信眼泪，以后受不了就直接换组", value: 0, isCorrect: false },
+      { label: "D", text: "减少分配需要修改的重点任务，只给他安排不会出错的打杂事务", value: 2, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "empathy",
+    questionType: "situational_choice",
+    assessmentMode: "objective_task",
+    prompt: "一位熟人经常在深夜给你发长达十多分钟的抱怨语音倾倒负面情绪，且从不采纳任何建议，已经明显消耗了你自己的睡眠与精力。健康且具边界感的共情应对是：",
+    theoreticalNote: "防止共情耗竭（Compassion Fatigue）与情绪边界维护。",
+    explanation: "共情并非无限度充当他人情绪垃圾桶；表达对对方处境的理解后，明确沟通自己的精力界限和可支持时段（D 项），对双方长期关系更可持续。",
+    options: [
+      { label: "A", text: "担心伤了对方面子，每天硬撑到凌晨两三点陪聊完再睡", value: 1, isCorrect: false },
+      { label: "B", text: "不回复也不解释，直接拉黑或冷暴力断绝往来", value: 0, isCorrect: false },
+      { label: "C", text: "偶尔用“加油”“抱抱”敷衍几句，但不明确告知自己需要早休", value: 2, isCorrect: false },
+      { label: "D", text: "温和表达“我理解你最近确实很不容易，但我工作日晚上 11 点后需要休息保障状态，明天午休可以简短聊聊，或建议也试试专业倾诉渠道”", value: 3, isCorrect: true },
+    ],
+  },
+];

@@ -1,0 +1,648 @@
+import type { SeedQuestion } from "./types";
+
+/**
+ * MindScope v2.2 认知能力扩充题库（+32 题，与 q1/q2 合并后总计 64 题）。
+ * 严格保持 8 大维度均衡：每维 +1 basic / +2 medium / +1 hard，合计每维 8 题（2/4/2）。
+ */
+export const cognitiveQuestionsPart3: SeedQuestion[] = [
+  // logical (+4)
+  {
+    dimensionCode: "logical",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "basic",
+    prompt: "已知：所有的 A 都是 B，所有的 B 都是 C。下列哪项一定正确？",
+    theoreticalNote: "三段论集合包含传递性推理。",
+    explanation:
+      "A 完全包含于 B，B 完全包含于 C，因此 A 必然包含于 C（传递性）。反过来 C 的范围可能大于 A，故其余选项不必然成立。",
+    options: [
+      { label: "A", text: "所有的 A 都是 C", value: 1, isCorrect: true },
+      { label: "B", text: "所有的 C 都是 A", value: 0, isCorrect: false },
+      { label: "C", text: "有些 C 不是 A", value: 0, isCorrect: false },
+      { label: "D", text: "无法得出任何结论", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "logical",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "规定：“只有年满 18 周岁，才能考取驾照。”已知小王已经考取了驾照。下列哪项一定成立？",
+    theoreticalNote: "必要条件转换推理（只有 P 才 Q 等价于 Q → P）。",
+    explanation:
+      "“只有 P 才 Q”表明 P 是 Q 的必要条件：考取驾照 → 已年满 18 周岁。但年满 18 周岁不保证考取驾照（还需通过考试），故 B 不成立。",
+    options: [
+      { label: "A", text: "小王已年满 18 周岁", value: 1, isCorrect: true },
+      { label: "B", text: "年满 18 周岁的人都能考取驾照", value: 0, isCorrect: false },
+      { label: "C", text: "小王平时经常开车", value: 0, isCorrect: false },
+      { label: "D", text: "小王是今年才考取的驾照", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "logical",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "已知：① 所有进入决赛的选手都通过了半决赛；② 所有通过半决赛的选手都来自各代表队；③ 小陈不属于任何代表队。下列哪项一定正确？",
+    theoreticalNote: "多步条件链否定后件推理。",
+    explanation:
+      "由①②可知决赛选手必为代表队成员；由③小陈不是代表队成员，否定后件推知小陈没有进入决赛。",
+    options: [
+      { label: "A", text: "小陈没有进入决赛", value: 1, isCorrect: true },
+      { label: "B", text: "小陈参加了半决赛", value: 0, isCorrect: false },
+      { label: "C", text: "代表队成员都能进入决赛", value: 0, isCorrect: false },
+      { label: "D", text: "小陈没有参加过任何比赛", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "logical",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "hard",
+    prompt: "已知三个命题：① 如果 A 成立，那么 B 成立；② 如果 B 成立，那么 C 成立；③ 现在确认 C 不成立。下列哪项一定正确？",
+    theoreticalNote: "多阶逆否推理链（¬C → ¬B → ¬A）。",
+    explanation:
+      "由②及 C 不成立，否定后件得 B 不成立；再由①及 B 不成立，得 A 不成立。",
+    options: [
+      { label: "A", text: "A 不成立", value: 1, isCorrect: true },
+      { label: "B", text: "A 成立", value: 0, isCorrect: false },
+      { label: "C", text: "B 可能成立也可能不成立，与题意无关", value: 0, isCorrect: false },
+      { label: "D", text: "C 不成立与 A、B 无关", value: 0, isCorrect: false },
+    ],
+  },
+
+  // abstract (+4: 2 matrix_3x3 SVG + 2 关系抽象)
+  {
+    dimensionCode: "abstract",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "basic",
+    prompt: "观察下方 3×3 图形矩阵的行列变化规则，选出最适合填入空缺处（？）的图形。",
+    stimulus: {
+      kind: "matrix_3x3",
+      caption: "关注每行的形状填充样式与每列的元素个数递增规律",
+      cells: [
+        { shape: "diamond", fill: "outline", count: 1, size: "sm" },
+        { shape: "diamond", fill: "outline", count: 2, size: "sm" },
+        { shape: "diamond", fill: "outline", count: 3, size: "sm" },
+        { shape: "cross", fill: "striped", count: 1, size: "sm" },
+        { shape: "cross", fill: "striped", count: 2, size: "sm" },
+        { shape: "cross", fill: "striped", count: 3, size: "sm" },
+        { shape: "square", fill: "solid", count: 1, size: "sm" },
+        { shape: "square", fill: "solid", count: 2, size: "sm" },
+        { shape: "blank" },
+      ],
+      optionVisuals: {
+        A: { shape: "square", fill: "solid", count: 3, size: "sm" },
+        B: { shape: "square", fill: "outline", count: 3, size: "sm" },
+        C: { shape: "diamond", fill: "solid", count: 3, size: "sm" },
+        D: { shape: "square", fill: "solid", count: 2, size: "sm" },
+      },
+    },
+    theoreticalNote: "二维矩阵（行形状填充恒定 × 列数量递增）归纳。",
+    explanation:
+      "第三行均为实心正方形，第 1–3 列数量依次为 1、2、3，因此右下角缺失图形应为 3 个实心正方形（A 项）。",
+    options: [
+      { label: "A", text: "3 个实心正方形", value: 1, isCorrect: true },
+      { label: "B", text: "3 个空心正方形", value: 0, isCorrect: false },
+      { label: "C", text: "3 个实心菱形", value: 0, isCorrect: false },
+      { label: "D", text: "2 个实心正方形", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "abstract",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "观察下方 3×3 矩阵的拉丁方分布规律，推算缺失格（？）应放入哪个图形。",
+    stimulus: {
+      kind: "matrix_3x3",
+      caption: "每行同时遍历三种形状与三种填充样式，每列固定元素个数",
+      cells: [
+        { shape: "triangle", fill: "outline", count: 1, size: "sm" },
+        { shape: "cross", fill: "striped", count: 2, size: "sm" },
+        { shape: "diamond", fill: "solid", count: 3, size: "sm" },
+        { shape: "cross", fill: "striped", count: 1, size: "sm" },
+        { shape: "diamond", fill: "solid", count: 2, size: "sm" },
+        { shape: "triangle", fill: "outline", count: 3, size: "sm" },
+        { shape: "diamond", fill: "solid", count: 1, size: "sm" },
+        { shape: "triangle", fill: "outline", count: 2, size: "sm" },
+        { shape: "blank" },
+      ],
+      optionVisuals: {
+        A: { shape: "cross", fill: "solid", count: 3, size: "sm" },
+        B: { shape: "cross", fill: "striped", count: 3, size: "sm" },
+        C: { shape: "triangle", fill: "striped", count: 3, size: "sm" },
+        D: { shape: "cross", fill: "striped", count: 2, size: "sm" },
+      },
+    },
+    theoreticalNote: "三维属性绑定拉丁方规则归纳。",
+    explanation:
+      "本矩阵中“三角形+空心”、“十字+斜纹”、“菱形+实心”为绑定组合，第 3 行缺“十字+斜纹”，第 3 列元素数均为 3，故为 3 个斜纹十字（B 项）。",
+    options: [
+      { label: "A", text: "3 个实心十字", value: 0, isCorrect: false },
+      { label: "B", text: "3 个斜纹十字", value: 1, isCorrect: true },
+      { label: "C", text: "3 个斜纹三角形", value: 0, isCorrect: false },
+      { label: "D", text: "2 个斜纹十字", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "abstract",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "关系映射推理：“温度计”与“温度”的关系，与“秤”和下列哪项的关系最接近？",
+    theoreticalNote: "工具—测量物理量功能关系迁移。",
+    explanation:
+      "温度计是测量温度的工具，秤是测量重量的工具，同为“测量工具—被测对象”关系。",
+    options: [
+      { label: "A", text: "重量", value: 1, isCorrect: true },
+      { label: "B", text: "菜市场", value: 0, isCorrect: false },
+      { label: "C", text: "指针", value: 0, isCorrect: false },
+      { label: "D", text: "厨房", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "abstract",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "hard",
+    prompt: "观察三组词的分类规律：\n第一组：苹果、香蕉、葡萄\n第二组：白菜、萝卜、土豆\n第三组：鸡、鸭、？\n“？”处填入哪一项，才能使第三组与前两组保持完全一致的上位概念层级？",
+    theoreticalNote: "概念层次分类一致性抽象归纳。",
+    explanation:
+      "第一组均为水果，第二组均为蔬菜，第三组中的鸡、鸭同属常见家禽，因此应填入同样属于家禽的“鹅”，而非范围过宽或异类的动物。",
+    options: [
+      { label: "A", text: "鹅", value: 1, isCorrect: true },
+      { label: "B", text: "老虎", value: 0, isCorrect: false },
+      { label: "C", text: "金鱼", value: 0, isCorrect: false },
+      { label: "D", text: "家禽", value: 0, isCorrect: false },
+    ],
+  },
+
+  // numerical (+4)
+  {
+    dimensionCode: "numerical",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "basic",
+    prompt: "找规律，选出问号处的数字：1，1，2，3，5，8，？",
+    theoreticalNote: "斐波那契递推数列。",
+    explanation: "从第三项起每项等于前两项之和：5 + 8 = 13。",
+    options: [
+      { label: "A", text: "11", value: 0, isCorrect: false },
+      { label: "B", text: "12", value: 0, isCorrect: false },
+      { label: "C", text: "13", value: 1, isCorrect: true },
+      { label: "D", text: "15", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "numerical",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "找规律，选出问号处的数字：1，2，6，24，120，？",
+    theoreticalNote: "阶乘递推倍数序列。",
+    explanation: "相邻两项倍数依次为 ×2、×3、×4、×5，下一步 ×6：120 × 6 = 720。",
+    options: [
+      { label: "A", text: "560", value: 0, isCorrect: false },
+      { label: "B", text: "600", value: 0, isCorrect: false },
+      { label: "C", text: "720", value: 1, isCorrect: true },
+      { label: "D", text: "840", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "numerical",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "某商品先降价 20%，过了一段时间又在现价基础上调涨 20%。最终价格与原价相比：",
+    theoreticalNote: "动态基准百分比复合计算（避免对称错觉）。",
+    explanation:
+      "设原价为 100：降价 20% 后为 80，再涨价 20% 是在 80 基础上加 16，得 96，比原价低 4%。",
+    options: [
+      { label: "A", text: "不变", value: 0, isCorrect: false },
+      { label: "B", text: "高了 4%", value: 0, isCorrect: false },
+      { label: "C", text: "低了 4%", value: 1, isCorrect: true },
+      { label: "D", text: "低了 2%", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "numerical",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "hard",
+    prompt: "找规律，选出问号处的数字：3，7，16，35，74，？",
+    theoreticalNote: "线性倍增叠加递增偏移量递推。",
+    explanation:
+      "后项 = 前项 × 2 + k（k 依次为 1, 2, 3, 4, 5）：35×2+4=74，下一项为 74×2+5 = 153。",
+    options: [
+      { label: "A", text: "148", value: 0, isCorrect: false },
+      { label: "B", text: "150", value: 0, isCorrect: false },
+      { label: "C", text: "153", value: 1, isCorrect: true },
+      { label: "D", text: "155", value: 0, isCorrect: false },
+    ],
+  },
+
+  // verbal (+4)
+  {
+    dimensionCode: "verbal",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "basic",
+    prompt: "下列词语中，与“审慎”意思最接近的是：",
+    theoreticalNote: "核心词汇语义辨析（晶体理解 Gc）。",
+    explanation:
+      "“审慎”指周密而谨慎；“严格审查”仅字形相近，“神秘莫测”与“独自一人”语义无关。",
+    options: [
+      { label: "A", text: "谨慎小心", value: 1, isCorrect: true },
+      { label: "B", text: "严格审查", value: 0, isCorrect: false },
+      { label: "C", text: "神秘莫测", value: 0, isCorrect: false },
+      { label: "D", text: "独自一人", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "verbal",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "一项调查发现，经常阅读长文本的人在阅读理解测试中的平均得分高于主要阅读碎片化内容的人，但研究者指出这不能证明“读长文本直接导致理解力更强”。研究者的保留态度最可能基于什么考虑？",
+    theoreticalNote: "混淆变量识别与相关性/因果性区分。",
+    explanation:
+      "观察性研究只能揭示相关性，两组人在阅读习惯之外本就可能存在背景或动机差异，不能直接断定单一因果。",
+    options: [
+      { label: "A", text: "长文本的购买成本通常更高", value: 0, isCorrect: false },
+      { label: "B", text: "两组人在教育背景或阅读动机等变量上可能本就存在差异，相关不等于因果", value: 1, isCorrect: true },
+      { label: "C", text: "阅读理解测试的题目数量偏少", value: 0, isCorrect: false },
+      { label: "D", text: "碎片化阅读同样可以获取新闻资讯", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "verbal",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "有人认为“长时间使用某类应用必然导致成绩下滑”。但一项追踪调查显示，许多学生是在成绩已经开始下降之后，才明显增加了使用时长。这段话主要使用了哪种论证反驳方式？",
+    theoreticalNote: "论证结构识别——因果倒置反驳。",
+    explanation:
+      "追踪时间序列提示可能是“成绩下滑 → 逃避/沉迷”，即因果方向可能与原主张正好相反。",
+    options: [
+      { label: "A", text: "列举极端个别反例", value: 0, isCorrect: false },
+      { label: "B", text: "指出因果方向可能正好相反", value: 1, isCorrect: true },
+      { label: "C", text: "质疑调查问卷回收率过低", value: 0, isCorrect: false },
+      { label: "D", text: "把话题转移到电子设备的其他益处", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "verbal",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "hard",
+    prompt: "句子：“除非完成实名核验并缴费，否则无法参加本次资格考试。”下列哪项与该句的逻辑含义完全等值？",
+    theoreticalNote: "复合条件句语义等价转换（除非 P，否则不 Q ≡ Q → P）。",
+    explanation:
+      "“完成核验并缴费”是“参加考试”的必要条件。只要确认某人参加了考试，就能推知其必然已完成核验并缴费。",
+    options: [
+      { label: "A", text: "只要完成核验并缴费，就一定能通过考试", value: 0, isCorrect: false },
+      { label: "B", text: "如果某人参加了本次资格考试，说明他已完成实名核验并缴费", value: 1, isCorrect: true },
+      { label: "C", text: "没有缴费的人以前也一定参加过同类考试", value: 0, isCorrect: false },
+      { label: "D", text: "完成缴费是决定考试能否及格的充分条件", value: 0, isCorrect: false },
+    ],
+  },
+
+  // spatial (+4: 严格采用手性非对称模板 F/P/L 的 rotation_2d SVG)
+  {
+    dimensionCode: "spatial",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "basic",
+    prompt: "观察上方目标图形（F 形模板）。若将其在平面内**逆时针旋转 90°**（等价于顺时针 270°，不允许翻面或镜像），得到的图形是哪一项？",
+    stimulus: {
+      kind: "rotation_2d",
+      caption: "目标模板图形（0° 基准朝向）",
+      targetShape: "F",
+      targetRotation: 0,
+      targetMirrored: false,
+      optionVisuals: {
+        A: { shape: "F", rotation: 270, mirrored: false },
+        B: { shape: "F", rotation: 90, mirrored: false },
+        C: { shape: "F", rotation: 270, mirrored: true },
+        D: { shape: "F", rotation: 180, mirrored: false },
+      },
+    },
+    theoreticalNote: "二维刚体逆时针旋转心智表征。",
+    explanation:
+      "F 形模板原开口向右；逆时针旋转 90° 后，原竖杆处于下方水平位置、两横臂向上指且朝左开端（A 项）。C 项包含了镜像翻转。",
+    options: [
+      { label: "A", text: "逆时针旋转 90°（270° 无翻转）", value: 1, isCorrect: true },
+      { label: "B", text: "顺时针旋转 90°", value: 0, isCorrect: false },
+      { label: "C", text: "旋转并发生镜像翻转", value: 0, isCorrect: false },
+      { label: "D", text: "旋转 180°", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "spatial",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "下方四个图形中，哪一个**必须通过翻面镜像**（无法仅靠平面内旋转）才能与上方目标图形 P 重合？",
+    stimulus: {
+      kind: "rotation_2d",
+      caption: "提示：注意半圆环相对主竖杆是在顺时针还是逆时针侧",
+      targetShape: "P",
+      targetRotation: 180,
+      targetMirrored: false,
+      optionVisuals: {
+        A: { shape: "P", rotation: 0, mirrored: false },
+        B: { shape: "P", rotation: 90, mirrored: false },
+        C: { shape: "P", rotation: 90, mirrored: true },
+        D: { shape: "P", rotation: 270, mirrored: false },
+      },
+    },
+    theoreticalNote: "手性镜像辨别任务（180° 倒置起点）。",
+    explanation:
+      "A、B、D 均可通过平面旋转与 180° 基准 P 重合，唯有 C 项发生了镜像翻面，手性相反。",
+    options: [
+      { label: "A", text: "图 A（纯旋转至 0°）", value: 0, isCorrect: false },
+      { label: "B", text: "图 B（纯旋转至 90°）", value: 0, isCorrect: false },
+      { label: "C", text: "图 C（发生镜像翻转）", value: 1, isCorrect: true },
+      { label: "D", text: "图 D（纯旋转至 270°）", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "spatial",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "将上方已处于 270° 朝向的目标图形 L 先顺时针旋转 180°，再逆时针旋转 90°（全程不翻面），最终得到的朝向是哪一项？",
+    stimulus: {
+      kind: "rotation_2d",
+      caption: "初始目标模板处于 270° 姿态",
+      targetShape: "L",
+      targetRotation: 270,
+      targetMirrored: false,
+      optionVisuals: {
+        A: { shape: "L", rotation: 0, mirrored: false },
+        B: { shape: "L", rotation: 90, mirrored: false },
+        C: { shape: "L", rotation: 0, mirrored: true },
+        D: { shape: "L", rotation: 180, mirrored: false },
+      },
+    },
+    theoreticalNote: "多步叠加角位移空间追踪。",
+    explanation:
+      "顺时针 180° 再逆时针 90°，净变化为顺时针 +90°；270° + 90° = 360°（即 0° 正立无镜像，A 项）。",
+    options: [
+      { label: "A", text: "净旋转后回到 0°（无镜像）", value: 1, isCorrect: true },
+      { label: "B", text: "净旋转后呈 90°", value: 0, isCorrect: false },
+      { label: "C", text: "回到 0° 但发生镜像", value: 0, isCorrect: false },
+      { label: "D", text: "净旋转后呈 180°", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "spatial",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "hard",
+    prompt: "注意上方目标模板（一个**已经镜像翻转**的 F 形图案）。若在此基础上将其在平面内**顺时针旋转 90°**（不再二次翻面），得到的图形是哪一项？",
+    stimulus: {
+      kind: "rotation_2d",
+      caption: "注意观察基准模板的横臂向左（已镜像状态）",
+      targetShape: "F",
+      targetRotation: 0,
+      targetMirrored: true,
+      optionVisuals: {
+        A: { shape: "F", rotation: 90, mirrored: true },
+        B: { shape: "F", rotation: 90, mirrored: false },
+        C: { shape: "F", rotation: 270, mirrored: true },
+        D: { shape: "F", rotation: 180, mirrored: false },
+      },
+    },
+    theoreticalNote: "非标准手性基线下的平面旋转心智表征（高干扰抑制）。",
+    explanation:
+      "基准图形已是镜像手性（横臂向左），平面内顺时针旋转 90° 不改变其手性，竖杆转至顶部水平位置且两横臂朝下左端（A 项）；B 项错误恢复为非镜像，C 项相当于逆时针旋转 90°。",
+    options: [
+      { label: "A", text: "图 A（保持镜像手性并顺时针旋转 90°）", value: 1, isCorrect: true },
+      { label: "B", text: "图 B（未保持镜像手性）", value: 0, isCorrect: false },
+      { label: "C", text: "图 C（方向逆转 270°）", value: 0, isCorrect: false },
+      { label: "D", text: "图 D（非镜像 180°）", value: 0, isCorrect: false },
+    ],
+  },
+
+  // working_memory (+4: 全部使用 memory_sequence 倒计时交互)
+  {
+    dimensionCode: "working_memory",
+    questionType: "memory_sequence",
+    assessmentMode: "objective_task",
+    difficulty: "basic",
+    timeLimitSec: 6,
+    prompt: "请记住上方限时展示的 4 位数字序列（6 秒后隐藏）。隐藏后，请按**倒序（从右到左）**选出正确排列。",
+    stimulus: {
+      kind: "memory_sequence",
+      caption: "短时数字倒序任务（6 秒后隐藏）",
+      items: ["7", "3", "9", "2"],
+      displayMs: 6000,
+    },
+    theoreticalNote: "基础数字倒背广度任务。",
+    explanation: "原序列为 7 - 3 - 9 - 2，从右向左倒序排列即为 2 - 9 - 3 - 7。",
+    options: [
+      { label: "A", text: "2 - 9 - 3 - 7", value: 1, isCorrect: true },
+      { label: "B", text: "2 - 9 - 7 - 3", value: 0, isCorrect: false },
+      { label: "C", text: "2 - 3 - 9 - 7", value: 0, isCorrect: false },
+      { label: "D", text: "7 - 3 - 9 - 2", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "working_memory",
+    questionType: "memory_sequence",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    timeLimitSec: 6,
+    prompt: "请记住上方限时展示的 5 位数字序列（6 秒后隐藏）。隐藏后，请按**倒序（从右到左）**选出正确排列。",
+    stimulus: {
+      kind: "memory_sequence",
+      caption: "5 位数字倒序工作记忆任务（6 秒后隐藏）",
+      items: ["4", "8", "1", "6", "3"],
+      displayMs: 6000,
+    },
+    theoreticalNote: "5 位数字逆向回忆容量任务。",
+    explanation: "原序列为 4 - 8 - 1 - 6 - 3，倒序排列为 3 - 6 - 1 - 8 - 4。",
+    options: [
+      { label: "A", text: "3 - 6 - 1 - 8 - 4", value: 1, isCorrect: true },
+      { label: "B", text: "3 - 1 - 6 - 8 - 4", value: 0, isCorrect: false },
+      { label: "C", text: "3 - 6 - 8 - 1 - 4", value: 0, isCorrect: false },
+      { label: "D", text: "4 - 8 - 1 - 6 - 3", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "working_memory",
+    questionType: "memory_sequence",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    timeLimitSec: 6,
+    prompt: "请记住上方限时展示的 4 个大写字母（6 秒后隐藏）。隐藏后，请把它们按**字母表升序（A → Z）**重新排列。",
+    stimulus: {
+      kind: "memory_sequence",
+      caption: "字母记忆与顺序重排任务（6 秒后隐藏）",
+      items: ["K", "M", "D", "R"],
+      displayMs: 6000,
+    },
+    theoreticalNote: "工作记忆信息保持与字母表顺序重编码任务。",
+    explanation: "四个字母为 K、M、D、R，按字母表 A→Z 顺序排列为 D - K - M - R。",
+    options: [
+      { label: "A", text: "D - K - M - R", value: 1, isCorrect: true },
+      { label: "B", text: "K - D - M - R", value: 0, isCorrect: false },
+      { label: "C", text: "D - M - K - R", value: 0, isCorrect: false },
+      { label: "D", text: "R - M - K - D", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "working_memory",
+    questionType: "memory_sequence",
+    assessmentMode: "objective_task",
+    difficulty: "hard",
+    timeLimitSec: 6,
+    prompt: "请记住上方限时展示的 5 个数字（6 秒后隐藏）。隐藏后，在心中把**每个数字都加 2**，并选出处理后的**从大到小**排列结果。",
+    stimulus: {
+      kind: "memory_sequence",
+      caption: "在线计算与排序双任务工作记忆（6 秒后隐藏）",
+      items: ["5", "9", "4", "7", "2"],
+      displayMs: 6000,
+    },
+    theoreticalNote: "双任务工作记忆加工负荷（保持 + 算术变换 + 降序重排）。",
+    explanation: "原序列 5, 9, 4, 7, 2 各自加 2 后得到 7, 11, 6, 9, 4；按从大到小排序即为 11 - 9 - 7 - 6 - 4。",
+    options: [
+      { label: "A", text: "11 - 9 - 7 - 6 - 4", value: 1, isCorrect: true },
+      { label: "B", text: "11 - 7 - 9 - 6 - 4", value: 0, isCorrect: false },
+      { label: "C", text: "9 - 7 - 5 - 4 - 2", value: 0, isCorrect: false },
+      { label: "D", text: "11 - 9 - 6 - 7 - 4", value: 0, isCorrect: false },
+    ],
+  },
+
+  // pattern (+4)
+  {
+    dimensionCode: "pattern",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "basic",
+    prompt: "观察交错序列规律，选出问号处的数字：1，10，2，20，3，30，？",
+    theoreticalNote: "双列交错模式识别。",
+    explanation:
+      "奇数位依次为 1、2、3 递增，偶数位依次为 10、20、30；第 7 位是奇数位，故应为 4。",
+    options: [
+      { label: "A", text: "4", value: 1, isCorrect: true },
+      { label: "B", text: "40", value: 0, isCorrect: false },
+      { label: "C", text: "5", value: 0, isCorrect: false },
+      { label: "D", text: "35", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "pattern",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "找规律，选出问号处的字母：A，C，F，J，O，？",
+    theoreticalNote: "字母间隔递增映射规律。",
+    explanation:
+      "相邻字母在字母表中的位次差依次为 +2、+3、+4、+5（1→3→6→10→15），下一步 +6 得第 21 位字母 U。",
+    options: [
+      { label: "A", text: "T", value: 0, isCorrect: false },
+      { label: "B", text: "U", value: 1, isCorrect: true },
+      { label: "C", text: "V", value: 0, isCorrect: false },
+      { label: "D", text: "S", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "pattern",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "找规律，选出问号处的字母：A，Z，B，Y，C，X，D，？",
+    theoreticalNote: "首尾双向交错字母序列识别。",
+    explanation:
+      "奇数位为正序 A、B、C、D，偶数位为逆序 Z、Y、X；第 8 位为偶数位，接在 X 之后的逆序字母是 W。",
+    options: [
+      { label: "A", text: "E", value: 0, isCorrect: false },
+      { label: "B", text: "V", value: 0, isCorrect: false },
+      { label: "C", text: "W", value: 1, isCorrect: true },
+      { label: "D", text: "U", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "pattern",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "hard",
+    prompt: "找规律，选出问号处的数字：3，6，5，10，9，18，17，？",
+    theoreticalNote: "双算子交替迭代模式（×2，−1 交替）。",
+    explanation:
+      "变换操作交替执行：3×2=6，6−1=5，5×2=10，10−1=9，9×2=18，18−1=17，下一步 ×2 得 34。",
+    options: [
+      { label: "A", text: "33", value: 0, isCorrect: false },
+      { label: "B", text: "34", value: 1, isCorrect: true },
+      { label: "C", text: "35", value: 0, isCorrect: false },
+      { label: "D", text: "36", value: 0, isCorrect: false },
+    ],
+  },
+
+  // problem_solving (+4)
+  {
+    dimensionCode: "problem_solving",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "basic",
+    prompt: "文具店里，铅笔每支 3 元，笔记本每本 5 元。小林买了铅笔和笔记本共 7 件，一共花了 29 元。他买了几本笔记本？",
+    theoreticalNote: "二元一次线性约束求解。",
+    explanation: "设笔记本 x 本：5x + 3(7 − x) = 29 → 2x = 8 → x = 4 本。",
+    options: [
+      { label: "A", text: "2 本", value: 0, isCorrect: false },
+      { label: "B", text: "3 本", value: 0, isCorrect: false },
+      { label: "C", text: "4 本", value: 1, isCorrect: true },
+      { label: "D", text: "5 本", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "problem_solving",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "父亲现在的年龄是儿子的 4 倍。10 年后，父亲的年龄是儿子的 2.5 倍。儿子现在几岁？",
+    theoreticalNote: "跨时间点比例方程建模。",
+    explanation: "设儿子现在 s 岁：4s + 10 = 2.5(s + 10) → 1.5s = 15 → s = 10 岁。",
+    options: [
+      { label: "A", text: "8 岁", value: 0, isCorrect: false },
+      { label: "B", text: "10 岁", value: 1, isCorrect: true },
+      { label: "C", text: "12 岁", value: 0, isCorrect: false },
+      { label: "D", text: "15 岁", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "problem_solving",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "medium",
+    prompt: "笼子里有鸡和兔一共 12 只，数出脚一共有 34 只。兔有几只？",
+    theoreticalNote: "经典线性约束置换法解题。",
+    explanation: "假设全是鸡共 24 只脚，多出的 10 只脚每只兔贡献 2 只，故兔有 10 / 2 = 5 只。",
+    options: [
+      { label: "A", text: "4 只", value: 0, isCorrect: false },
+      { label: "B", text: "5 只", value: 1, isCorrect: true },
+      { label: "C", text: "6 只", value: 0, isCorrect: false },
+      { label: "D", text: "7 只", value: 0, isCorrect: false },
+    ],
+  },
+  {
+    dimensionCode: "problem_solving",
+    questionType: "cognitive_mcq",
+    assessmentMode: "objective_task",
+    difficulty: "hard",
+    prompt: "一项工程，甲单独完成需要 6 天，乙单独完成需要 8 天。两人合作 2 天后，完成了整项工程的几分之几？",
+    theoreticalNote: "速率累加模型转化求解。",
+    explanation:
+      "甲每天完成 1/6，乙每天完成 1/8，合作每天完成 1/6 + 1/8 = 7/24；2 天完成 2 × 7/24 = 7/12。",
+    options: [
+      { label: "A", text: "5/12", value: 0, isCorrect: false },
+      { label: "B", text: "7/12", value: 1, isCorrect: true },
+      { label: "C", text: "1/2", value: 0, isCorrect: false },
+      { label: "D", text: "2/3", value: 0, isCorrect: false },
+    ],
+  },
+];
