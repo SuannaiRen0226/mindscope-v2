@@ -23,11 +23,24 @@ const g = globalThis as unknown as GlobalDbState;
 async function createDbConnection(): Promise<AppDatabase> {
   if (g.__mindscopeDb) return g.__mindscopeDb;
 
-  const databaseUrl = process.env.DATABASE_URL?.trim();
+  const databaseUrl =
+    process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim();
   if (databaseUrl) {
-    const pool = new Pool({ connectionString: databaseUrl });
+    const pool = new Pool({
+      connectionString: databaseUrl,
+      max: 5,
+      idleTimeoutMillis: 20_000,
+      connectionTimeoutMillis: 15_000,
+    });
     const db = drizzlePg(pool, { schema });
-    await pool.query(SCHEMA_BOOTSTRAP_SQL);
+    const client = await pool.connect();
+    try {
+      await client.query("SELECT pg_advisory_lock(88202601)");
+      await client.query(SCHEMA_BOOTSTRAP_SQL);
+    } finally {
+      await client.query("SELECT pg_advisory_unlock(88202601)").catch(() => {});
+      client.release();
+    }
     g.__mindscopePgClient = pool;
     g.__mindscopeDb = db;
     return db;

@@ -29,6 +29,7 @@ export interface ActorIdentity {
 function getSecret(): string {
   return (
     process.env.AUTH_SECRET?.trim() ||
+    process.env.NEXTAUTH_SECRET?.trim() ||
     "mindscope-dev-fallback-secret-replace-in-prod"
   );
 }
