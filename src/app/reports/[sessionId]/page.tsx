@@ -148,6 +148,20 @@ export default async function ReportDetailPage({
         </div>
       </div>
 
+      {!actor.user && (
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-mist-200 bg-mist-50/70 px-4 py-3 text-xs text-slate-700">
+          <span>
+            您当前处于匿名访客模式：登录后可将本份报告永久归档至个人账户，并纳入跨测评综合评分与多期变化追踪。
+          </span>
+          <Link
+            href="/profile"
+            className="shrink-0 font-semibold text-navy-700 hover:text-navy-900 hover:underline"
+          >
+            前往登录 / 个人综合画像 →
+          </Link>
+        </div>
+      )}
+
       {/* PHQ-9 第 9 题自伤/轻生意念高优先级危机援助强提示 */}
       {isScreening && screening?.selfHarmFlag && (
         <section className="rounded-2xl border-2 border-red-300 bg-red-50 p-6 text-red-950">

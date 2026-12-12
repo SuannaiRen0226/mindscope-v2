@@ -84,6 +84,13 @@ export default async function HomePage() {
                 <BookOpen className="h-4 w-4 text-mist-500" />
                 查阅科学依据库
               </Link>
+              <Link
+                href="/profile"
+                className="inline-flex items-center gap-2 rounded-lg border border-mist-200 bg-mist-50 px-5 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:bg-mist-100"
+              >
+                {actor.user ? "查看我的综合画像" : "登录保存 / 综合画像"}
+                <ArrowRight className="h-4 w-4 text-mist-500" />
+              </Link>
             </div>
           </div>
         </div>

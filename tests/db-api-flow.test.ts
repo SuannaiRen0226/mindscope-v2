@@ -11,6 +11,7 @@ import { seedDatabase } from "@/db/seed";
 import { computeAssessmentScore } from "@/lib/scoring";
 import { generateAssessmentReportAnalysis } from "@/lib/ai/provider";
 import { cloneActiveVersionForEdit } from "@/lib/admin-versioning";
+import { bindAnonRecordsToUser } from "@/lib/auth";
 
 describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递增）", () => {
   let tmpDir: string;
@@ -252,11 +253,12 @@ describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递
     });
     expect(phq9Ai.sections.overview).toContain("12356");
 
-    // 5. 验证用户反馈写入与唯一 sessionId 幂等更新
+    // 5. 验证用户反馈写入与唯一 sessionId 幂等更新，以及匿名绑定用户同步 userFeedbacks
     await db.insert(schema.testSessions).values({
       id: "sess_feedback_flow_1",
       testId: eqTestRow.id,
       versionId: eqVer.id,
+      anonId: "anon_bind_flow_1",
       status: "completed",
       currentIndex: 40,
       elapsedSec: 180,
@@ -266,6 +268,7 @@ describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递
       id: "fb_flow_1",
       sessionId: "sess_feedback_flow_1",
       testSlug: "eq",
+      anonId: "anon_bind_flow_1",
       accuracyRating: 4,
       lengthRating: "just_right",
       experienceRating: 5,
@@ -290,6 +293,7 @@ describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递
           comment: "更新后的反馈",
         },
       });
+    await bindAnonRecordsToUser(db, "anon_bind_flow_1", adminRow.id);
     const fbRows = await db
       .select()
       .from(schema.userFeedbacks)
@@ -297,6 +301,7 @@ describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递
     expect(fbRows).toHaveLength(1);
     expect(fbRows[0].accuracyRating).toBe(5);
     expect(fbRows[0].lengthRating).toBe("too_short");
+    expect(fbRows[0].userId).toBe(adminRow.id);
 
     // 6. 验证官方系统种子检测到题量变化时自动无损升级至 v2（保留 v1 历史）
     const [pssTestBefore] = await db

@@ -3,7 +3,9 @@ import { ArrowRight, FileBarChart2 } from "lucide-react";
 import { getDb } from "@/db";
 import { getActorIdentity } from "@/lib/auth";
 import { listActorReports } from "@/lib/queries";
+import { computeCompositeEvaluation } from "@/lib/scoring/composite";
 import { CATEGORY_LABELS, formatDateTime } from "@/lib/utils";
+import { CompositeProfileCard } from "@/components/CompositeProfileCard";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 
 export const dynamic = "force-dynamic";
@@ -12,28 +14,34 @@ export default async function ReportsListPage() {
   const db = await getDb();
   const actor = await getActorIdentity();
   const reports = await listActorReports(db, actor);
+  const compositeEvaluation = computeCompositeEvaluation(reports);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <div className="mb-8 border-b border-slate-200 pb-6">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-12 sm:px-6">
+      <div className="border-b border-slate-200 pb-6">
         <h1 className="text-2xl font-bold text-navy-900 sm:text-3xl">
-          我的测评报告
+          我的测评报告与综合评分
         </h1>
         <p className="mt-2 text-sm text-slate-600">
           {actor.user
-            ? `当前已登录账号：${actor.user.displayName}（以下为您的历史评估报告，仅限本人查看）`
-            : "当前处于匿名访客模式，报告与当前浏览器签名匿名会话绑定；登录后可永久合并保存，也可在个人中心随时彻底删除。"}
+            ? `当前已登录账号：${actor.user.displayName}（以下为您的个人跨测评综合评价与全部历史报告）`
+            : "当前处于匿名访客模式，报告与当前浏览器签名匿名会话绑定；登录后可永久合并保存并同步个人综合评分。"}
         </p>
       </div>
 
+      <CompositeProfileCard
+        evaluation={compositeEvaluation}
+        showLoginHint={!actor.user}
+      />
+
       {reports.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <FileBarChart2 className="mx-auto h-8 w-8 text-slate-400" />
           <h2 className="mt-3 text-base font-semibold text-navy-900">
-            暂无已完成的测评报告
+            暂无已完成的单次报告记录
           </h2>
           <p className="mt-1.5 text-sm text-slate-500">
-            前往测试中心完成任一专业评估后，即可在此查看多维图表与深度分析报告。
+            从上方任意待测卡片或测试中心完成评估后，完整单次报告与综合评分会实时更新。
           </p>
           <Link
             href="/tests"
@@ -45,6 +53,9 @@ export default async function ReportsListPage() {
         </div>
       ) : (
         <div className="space-y-4">
+          <h2 className="text-base font-semibold text-navy-900">
+            全部单次测评历史记录（{reports.length} 份）
+          </h2>
           {reports.map((item) => {
             const summaryBadge = item.rawSummary.screening
               ? `筛查总分 ${item.rawSummary.screening.totalScore}/${item.rawSummary.screening.maxScore}`

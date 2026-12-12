@@ -194,4 +194,9 @@ export async function bindAnonRecordsToUser(
     .update(schema.userFavorites)
     .set({ userId })
     .where(eq(schema.userFavorites.anonId, anonId));
+
+  await db
+    .update(schema.userFeedbacks)
+    .set({ userId })
+    .where(eq(schema.userFeedbacks.anonId, anonId));
 }

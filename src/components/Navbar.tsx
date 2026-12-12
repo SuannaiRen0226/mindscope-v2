@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Compass, Menu, ShieldCheck, User, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Compass, LogIn, LogOut, Menu, ShieldCheck, User, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AuthModal, type AuthModalUser } from "./AuthModal";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface NavbarUser {
@@ -29,7 +30,26 @@ const NAV_LINKS = [
 
 export function Navbar({ initialUser }: NavbarProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [user, setUser] = useState<NavbarUser | null>(initialUser);
+
+  useEffect(() => {
+    setUser(initialUser);
+  }, [initialUser]);
+
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUser(null);
+    setMobileOpen(false);
+    router.refresh();
+  }
+
+  function handleAuthSuccess(loggedInUser: AuthModalUser) {
+    setUser(loggedInUser);
+    setMobileOpen(false);
+  }
 
   const isTakeRoute = pathname.endsWith("/take");
 
@@ -83,7 +103,7 @@ export function Navbar({ initialUser }: NavbarProps) {
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <ThemeToggle />
-          {initialUser?.role === "admin" && (
+          {user?.role === "admin" && (
             <Link
               href="/admin"
               className={cn(
@@ -97,15 +117,35 @@ export function Navbar({ initialUser }: NavbarProps) {
               后台管理
             </Link>
           )}
-          <Link
-            href="/profile"
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-navy-900 transition-colors hover:bg-mist-50"
-          >
-            <User className="h-3.5 w-3.5 shrink-0 text-mist-500" />
-            <span className="max-w-[130px] truncate">
-              {initialUser ? initialUser.displayName : "匿名访客 / 登录"}
-            </span>
-          </Link>
+          {user ? (
+            <div className="flex items-center gap-1.5">
+              <Link
+                href="/profile"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-navy-900 transition-colors hover:bg-mist-50"
+              >
+                <User className="h-3.5 w-3.5 shrink-0 text-mist-500" />
+                <span className="max-w-[120px] truncate">{user.displayName}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="退出当前账号"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-mist-50 hover:text-navy-900"
+              >
+                <LogOut className="h-3.5 w-3.5 shrink-0" />
+                退出
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-navy-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-navy-700"
+            >
+              <LogIn className="h-3.5 w-3.5 shrink-0" />
+              登录 / 注册
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -145,7 +185,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                 </Link>
               );
             })}
-            {initialUser?.role === "admin" && (
+            {user?.role === "admin" && (
               <Link
                 href="/admin"
                 onClick={() => setMobileOpen(false)}
@@ -154,9 +194,49 @@ export function Navbar({ initialUser }: NavbarProps) {
                 后台管理
               </Link>
             )}
+            <div className="mt-2 border-t border-slate-100 pt-2">
+              {user ? (
+                <div className="flex items-center justify-between gap-2 px-1">
+                  <Link
+                    href="/profile"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-900"
+                  >
+                    <User className="h-4 w-4 text-mist-500" />
+                    {user.displayName}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    退出
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setAuthModalOpen(true);
+                  }}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-navy-900 px-3 py-2 text-sm font-medium text-white"
+                >
+                  <LogIn className="h-4 w-4" />
+                  登录 / 注册账号
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
+
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        onSuccess={handleAuthSuccess}
+      />
     </header>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
@@ -9,12 +9,15 @@ import {
   Bookmark,
   LogIn,
   LogOut,
+  Pencil,
   Shield,
   Trash2,
   UserPlus,
 } from "lucide-react";
 import type { DimensionScoreItem, RawSummaryData } from "@/types/assessment";
+import { computeCompositeEvaluation } from "@/lib/scoring/composite";
 import { formatDateTime } from "@/lib/utils";
+import { CompositeProfileCard } from "./CompositeProfileCard";
 import { HistoryComparisonChart } from "./ReportCharts";
 
 export interface ProfileReportItem {
@@ -78,6 +81,31 @@ export function ProfileClient({
   const [confirmClearAll, setConfirmClearAll] = useState(false);
   const [clearingAll, setClearingAll] = useState(false);
 
+  // 轻量昵称修改
+  const [editingName, setEditingName] = useState(false);
+  const [nameDraft, setNameDraft] = useState(initialUser?.displayName ?? "");
+  const [savingName, setSavingName] = useState(false);
+
+  useEffect(() => {
+    setUser(initialUser);
+    setNameDraft(initialUser?.displayName ?? "");
+    setAllowAnonStats(initialUser?.privacySettings.allowAnonymizedStats ?? true);
+    setRetentionMode(initialUser?.privacySettings.retentionMode ?? "standard");
+  }, [initialUser]);
+
+  useEffect(() => {
+    setReports(initialReports);
+  }, [initialReports]);
+
+  useEffect(() => {
+    setFavorites(favoriteTests);
+  }, [favoriteTests]);
+
+  const compositeEvaluation = useMemo(
+    () => computeCompositeEvaluation(reports),
+    [reports]
+  );
+
   async function handleAuthSubmit(e: React.FormEvent) {
     e.preventDefault();
     setAuthError(null);
@@ -123,7 +151,37 @@ export function ProfileClient({
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
     setUser(null);
+    setEditingName(false);
     router.refresh();
+    const profRes = await fetch("/api/profile");
+    if (profRes.ok) {
+      const profData = (await profRes.json()) as {
+        reports: ProfileReportItem[];
+      };
+      setReports(profData.reports);
+    }
+  }
+
+  async function saveDisplayName(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = nameDraft.trim();
+    if (!trimmed || savingName) return;
+    setSavingName(true);
+    try {
+      const res = await fetch("/api/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ displayName: trimmed }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { user: typeof initialUser };
+        if (data.user) setUser(data.user);
+        setEditingName(false);
+        router.refresh();
+      }
+    } finally {
+      setSavingName(false);
+    }
   }
 
   async function savePrivacySettings() {
@@ -222,14 +280,59 @@ export function ProfileClient({
         {user ? (
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-semibold text-navy-900">
-                  {user.displayName}
-                </h2>
-                <span className="rounded-full bg-mist-100 px-2.5 py-0.5 text-xs font-medium text-navy-700">
-                  {user.role === "admin" ? "管理员" : "已注册用户"}
-                </span>
-              </div>
+              {editingName ? (
+                <form
+                  onSubmit={saveDisplayName}
+                  className="flex flex-wrap items-center gap-2"
+                >
+                  <input
+                    type="text"
+                    required
+                    maxLength={40}
+                    value={nameDraft}
+                    onChange={(e) => setNameDraft(e.target.value)}
+                    className="rounded-lg border border-slate-200 px-2.5 py-1 text-sm text-navy-900 focus:border-navy-700 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingName}
+                    className="rounded-md bg-navy-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-navy-700 disabled:opacity-60"
+                  >
+                    {savingName ? "保存中..." : "保存"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingName(false);
+                      setNameDraft(user.displayName);
+                    }}
+                    className="rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600"
+                  >
+                    取消
+                  </button>
+                </form>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <h2 className="text-lg font-semibold text-navy-900">
+                    {user.displayName}
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNameDraft(user.displayName);
+                      setEditingName(true);
+                    }}
+                    title="修改显示昵称"
+                    className="inline-flex items-center gap-1 rounded border border-slate-200 px-2 py-0.5 text-[11px] text-slate-500 hover:bg-mist-50 hover:text-navy-900"
+                  >
+                    <Pencil className="h-3 w-3" />
+                    改名
+                  </button>
+                  <span className="rounded-full bg-mist-100 px-2.5 py-0.5 text-xs font-medium text-navy-700">
+                    {user.role === "admin" ? "管理员" : "已注册用户"}
+                  </span>
+                </div>
+              )}
               <p className="mt-1 text-xs text-slate-500">{user.email}</p>
             </div>
 
@@ -367,6 +470,9 @@ export function ProfileClient({
         )}
       </section>
 
+      {/* 跨测评综合评分与个人每项评价 */}
+      <CompositeProfileCard evaluation={compositeEvaluation} />
+
       {/* 历史变化对比折线图 */}
       {trendCharts.length > 0 && (
         <section className="space-y-4">
@@ -418,11 +524,13 @@ export function ProfileClient({
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
                     {formatDateTime(r.createdAt)} ·{" "}
-                    {r.rawSummary.mbtiCode
-                      ? `参考代码 ${r.rawSummary.mbtiCode}`
-                      : r.rawSummary.overallAccuracyPercent !== undefined
-                        ? `客观正确率 ${r.rawSummary.overallAccuracyPercent}%`
-                        : `综合均分 ${r.rawSummary.overallPercent ?? 0} 分`}
+                    {r.rawSummary.screening
+                      ? `筛查总分 ${r.rawSummary.screening.totalScore}/${r.rawSummary.screening.maxScore} 分`
+                      : r.rawSummary.mbtiCode
+                        ? `参考代码 ${r.rawSummary.mbtiCode}`
+                        : r.rawSummary.overallAccuracyPercent !== undefined
+                          ? `客观正确率 ${r.rawSummary.overallAccuracyPercent}%`
+                          : `综合均分 ${r.rawSummary.overallPercent ?? 0} 分`}
                   </p>
                 </div>
 
