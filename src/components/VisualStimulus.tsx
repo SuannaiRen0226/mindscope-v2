@@ -303,7 +303,7 @@ function ZoomableStimulusBox({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="stimulus-light-surface relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+            className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between gap-2">
               <p className="text-xs font-semibold text-slate-700">

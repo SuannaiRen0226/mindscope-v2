@@ -4,6 +4,19 @@
 
 ---
 
+## [v2.2.2] - 2026-12-13（深浅双主题全域修复 · Hero 双栏板块速览 · 图表暗色响应式优化）
+
+### 修复与优化（Fixed / Improved）
+- **根治深色/跟随系统主题下局部“白底/低对比”缺陷（`src/app/globals.css`、`src/lib/utils.ts`）**：
+  - 重构全局 CSS 变量体系（`--bg-page`、`--hero-bg`、`--chart-*`）：解决此前开启 `html[data-theme="dark"]` 时首页 Hero 硬编码亮白渐变（`from-mist-50 via-white to-slate-50`）导致「白底浅白字」的问题；
+  - 新增语义徽章类 `.badge-tier-standardized / research / exploration / exploratory / reflective` 替代 `EVIDENCE_TIER_META` 原硬编码 hex 类，确保 5 级科学依据徽章在浅/深双色下对比清晰柔和；
+  - 补齐 `bg-slate-50/60`、`bg-red-50/50`、`bg-emerald-50`、`bg-amber-50`、`bg-accent-purpleSoft*`、`hover:bg-*` 及原生表单控件（`input`、`select`、`textarea`）在暗色模式下的完整覆写；保留 `.stimulus-light-surface` 专供认知几何图形黑线高对比呈现。
+- **首页层次与交互视图打磨（`src/app/layout.tsx`、`src/app/page.tsx`、`src/components/ReportCharts.tsx`、`src/components/VisualStimulus.tsx`、`src/components/CompositeProfileCard.tsx`）**：
+  - 浅色画布微调为 `--bg-page: #f1f5f9` 与纯白卡片及底部原则区形成清晰轮廓分层；首页 Hero 升级为 12 列双栏，右侧展示「三大主题板块 · 7 套 / 286 题」锚点速览卡片；
+  - `ReportCharts.tsx` 全面接入 `var(--chart-*)` 变量支持暗色坐标轴/网格/Tooltip 切换；修复 `VisualStimulus` 放大弹窗外层误用白底遮罩及 `CompositeProfileCard` 在 `0/7` 空态下的空壳留白框问题。
+
+---
+
 ## [v2.2.1] - 2026-12-13（7 套 286 题扩充 · 全局登录与综合评价 · 云端批量入库优化）
 
 ### 新增与增强（Added / Enhanced）

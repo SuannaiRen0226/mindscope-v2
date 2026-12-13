@@ -39,7 +39,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-slate-50 font-sans text-navy-900 antialiased">
+      <body className="flex min-h-screen flex-col font-sans text-navy-900 antialiased">
         <Navbar
           initialUser={
             user

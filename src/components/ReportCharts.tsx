@@ -30,6 +30,14 @@ function useClientMounted(): boolean {
   return mounted;
 }
 
+const TOOLTIP_STYLE = {
+  backgroundColor: "var(--chart-tooltip-bg)",
+  borderColor: "var(--chart-tooltip-border)",
+  borderRadius: "10px",
+  fontSize: "12px",
+  color: "var(--text-main)",
+};
+
 export function DimensionRadarChart({
   dimensions,
 }: {
@@ -46,25 +54,26 @@ export function DimensionRadarChart({
       {mounted ? (
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={data} outerRadius="72%">
-            <PolarGrid stroke="#CBD5E1" />
+            <PolarGrid stroke="var(--chart-grid)" />
             <PolarAngleAxis
               dataKey="name"
-              tick={{ fill: "#1E293B", fontSize: 12 }}
+              tick={{ fill: "var(--chart-text)", fontSize: 12 }}
             />
             <PolarRadiusAxis
               angle={90}
               domain={[0, 100]}
-              tick={{ fill: "#64748B", fontSize: 10 }}
+              tick={{ fill: "var(--chart-tick)", fontSize: 10 }}
             />
             <Radar
               name="内部维度尺度"
               dataKey="score"
-              stroke="#1E3A5F"
-              fill="#3B6E8C"
+              stroke="var(--chart-bar-primary)"
+              fill="var(--chart-bar-secondary)"
               fillOpacity={0.28}
               strokeWidth={2}
             />
             <Tooltip
+              contentStyle={TOOLTIP_STYLE}
               formatter={(value: number) => [`${value} / 100`, "内部维度尺度（非常模百分位）"]}
             />
           </RadarChart>
@@ -94,18 +103,28 @@ export function DimensionBarChart({
       {mounted ? (
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ left: 16, right: 20 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-            <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+            <XAxis
+              type="number"
+              domain={[0, 100]}
+              tick={{ fill: "var(--chart-tick)", fontSize: 11 }}
+            />
             <YAxis
               type="category"
               dataKey="name"
               width={78}
-              tick={{ fill: "#0F172A", fontSize: 12 }}
+              tick={{ fill: "var(--chart-text)", fontSize: 12 }}
             />
             <Tooltip
+              contentStyle={TOOLTIP_STYLE}
               formatter={(value: number) => [`${value} 分`, "内部维度尺度"]}
             />
-            <Bar dataKey="score" fill="#1E3A5F" radius={[0, 6, 6, 0]} barSize={18} />
+            <Bar
+              dataKey="score"
+              fill="var(--chart-bar-primary)"
+              radius={[0, 6, 6, 0]}
+              barSize={18}
+            />
           </BarChart>
         </ResponsiveContainer>
       ) : (
@@ -134,11 +153,25 @@ export function CognitiveDifficultyChart({
       {mounted ? (
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 10, right: 16, bottom: 5, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-            <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#0F172A" }} />
-            <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-            <Tooltip formatter={(val: number) => [`${val}%`, "梯度准确率"]} />
-            <Bar dataKey="准确率" fill="#3B6E8C" radius={[6, 6, 0, 0]} barSize={40} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+            <XAxis
+              dataKey="name"
+              tick={{ fontSize: 12, fill: "var(--chart-text)" }}
+            />
+            <YAxis
+              domain={[0, 100]}
+              tick={{ fontSize: 11, fill: "var(--chart-tick)" }}
+            />
+            <Tooltip
+              contentStyle={TOOLTIP_STYLE}
+              formatter={(val: number) => [`${val}%`, "梯度准确率"]}
+            />
+            <Bar
+              dataKey="准确率"
+              fill="var(--chart-bar-secondary)"
+              radius={[6, 6, 0, 0]}
+              barSize={40}
+            />
           </BarChart>
         </ResponsiveContainer>
       ) : (
@@ -167,13 +200,27 @@ export function EqComparisonChart({
       {mounted ? (
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-            <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#0F172A" }} />
-            <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-            <Tooltip />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
-            <Bar dataKey="客观情境任务" fill="#0F172A" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="主观自评折算" fill="#3B6E8C" radius={[4, 4, 0, 0]} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+            <XAxis
+              dataKey="name"
+              tick={{ fontSize: 12, fill: "var(--chart-text)" }}
+            />
+            <YAxis
+              domain={[0, 100]}
+              tick={{ fontSize: 11, fill: "var(--chart-tick)" }}
+            />
+            <Tooltip contentStyle={TOOLTIP_STYLE} />
+            <Legend wrapperStyle={{ fontSize: 12, color: "var(--chart-text)" }} />
+            <Bar
+              dataKey="客观情境任务"
+              fill="var(--chart-bar-primary)"
+              radius={[4, 4, 0, 0]}
+            />
+            <Bar
+              dataKey="主观自评折算"
+              fill="var(--chart-bar-secondary)"
+              radius={[4, 4, 0, 0]}
+            />
           </BarChart>
         </ResponsiveContainer>
       ) : (
@@ -284,11 +331,17 @@ export function HistoryComparisonChart({
         {mounted ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={seriesData} margin={{ top: 8, right: 16, left: 0, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="dateLabel" tick={{ fontSize: 11 }} />
-              <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-              <Tooltip />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+              <XAxis
+                dataKey="dateLabel"
+                tick={{ fontSize: 11, fill: "var(--chart-tick)" }}
+              />
+              <YAxis
+                domain={[0, 100]}
+                tick={{ fontSize: 11, fill: "var(--chart-tick)" }}
+              />
+              <Tooltip contentStyle={TOOLTIP_STYLE} />
+              <Legend wrapperStyle={{ fontSize: 12, color: "var(--chart-text)" }} />
               {seriesKeys.map((s) => (
                 <Line
                   key={s.key}

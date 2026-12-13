@@ -1,4 +1,4 @@
-export const APP_VERSION = "2.2.1";
+export const APP_VERSION = "2.2.2";
 export const APP_NAME = "MindScope";
 export const APP_ZH_NAME = "心智视界";
 export const APP_RELEASE_LABEL = `v${APP_VERSION}`;

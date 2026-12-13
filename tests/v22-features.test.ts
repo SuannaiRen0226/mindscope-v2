@@ -47,9 +47,9 @@ function buildScoringInputs(def: SeedTestDefinition) {
   return { dimensions, questions };
 }
 
-describe("MindScope v2.2.1 大五人格 IPIP-50、MBTI 中间极与全局一致性", () => {
-  it("全局版本号为 2.2.1 且题库总计 7 套 286 题", () => {
-    expect(APP_VERSION).toBe("2.2.1");
+describe("MindScope v2.2.2 大五人格 IPIP-50、MBTI 中间极与全局一致性", () => {
+  it("全局版本号为 2.2.2 且题库总计 7 套 286 题", () => {
+    expect(APP_VERSION).toBe("2.2.2");
     expect(SEED_TESTS).toHaveLength(7);
     const total = SEED_TESTS.reduce((acc, t) => acc + t.questions.length, 0);
     expect(total).toBe(286);

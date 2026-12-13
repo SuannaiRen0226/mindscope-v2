@@ -145,32 +145,42 @@ export function CompositeProfileCard({
           </div>
         )}
 
-        {/* 综合优势与注意事项 */}
-        <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 md:grid-cols-2">
-          <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold text-navy-900">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-              综合优势与特征亮点
-            </h3>
-            <ul className="space-y-1.5 text-xs leading-relaxed text-slate-600">
-              {overallEvaluation.strengths.map((s, idx) => (
-                <li key={idx}>• {s}</li>
-              ))}
-            </ul>
-          </div>
+        {/* 综合优势与注意事项（仅当存在已完成测评时渲染，避免 0/7 空态渲染空壳框） */}
+        {completedCount > 0 && (
+          <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 md:grid-cols-2">
+            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-navy-900">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                综合优势与特征亮点
+              </h3>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-slate-600">
+                {overallEvaluation.strengths.length > 0 ? (
+                  overallEvaluation.strengths.map((s, idx) => (
+                    <li key={idx}>• {s}</li>
+                  ))
+                ) : (
+                  <li>• 已完成项目记录已存档，继续补全跨板块测评后可提炼更多对照亮点。</li>
+                )}
+              </ul>
+            </div>
 
-          <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold text-navy-900">
-              <AlertCircle className="h-4 w-4 text-amber-600" />
-              关注重点与平衡建议
-            </h3>
-            <ul className="space-y-1.5 text-xs leading-relaxed text-slate-600">
-              {overallEvaluation.watchouts.map((w, idx) => (
-                <li key={idx}>• {w}</li>
-              ))}
-            </ul>
+            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-navy-900">
+                <AlertCircle className="h-4 w-4 text-amber-600" />
+                关注重点与平衡建议
+              </h3>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-slate-600">
+                {overallEvaluation.watchouts.length > 0 ? (
+                  overallEvaluation.watchouts.map((w, idx) => (
+                    <li key={idx}>• {w}</li>
+                  ))
+                ) : (
+                  <li>• 已测项目暂未提示明显压力失衡或高风险信号，建议维持规律节律并定期复测。</li>
+                )}
+              </ul>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* 建议继续补测 */}
         {overallEvaluation.nextRecommendations.length > 0 && (

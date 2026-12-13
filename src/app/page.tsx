@@ -49,48 +49,94 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-mist-50 via-white to-slate-50">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-mist-200 bg-mist-100 px-3 py-1 text-xs font-medium text-navy-700">
-              <ShieldCheck className="h-3.5 w-3.5 text-mist-500" />
-              MindScope {APP_RELEASE_LABEL} · 确定性计分与洗牌 · 透明标注测量边界
-            </span>
-            <h1 className="mt-5 text-3xl font-bold tracking-tight text-navy-900 sm:text-5xl">
-              Discover Your Mind.
-              <br />
-              Understand Yourself.
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-slate-600 sm:text-xl">
-              通过透明的心理测评，探索思维认知、人格偏好与情绪状态。
-            </p>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-500">
-              当前内置 {tests.length} 套精选测评（共 {totalQuestions}{" "}
-              题），划分为「思维与认知」「人格偏好」「情绪与状态」三大板块。匿名可用、断点续答、答题零维度剧透；全部得分由确定性算法计算，不编造常模与信效度，筛查工具仅作觉察参考、不是临床诊断。
-            </p>
+      <section className="hero-surface border-b border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-mist-200 bg-mist-100 px-3 py-1 text-xs font-medium text-navy-700">
+                <ShieldCheck className="h-3.5 w-3.5 text-mist-500" />
+                MindScope {APP_RELEASE_LABEL} · 确定性计分与洗牌 · 透明标注测量边界
+              </span>
+              <h1 className="mt-4 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-[2.6rem] lg:leading-tight">
+                探索认知、人格与情绪的科学坐标
+              </h1>
+              <p className="mt-1.5 text-sm font-medium tracking-wide text-mist-600">
+                Discover Your Mind. Understand Yourself.
+              </p>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                内置 {tests.length} 套精选测评（共 {totalQuestions}{" "}
+                题），划分「思维与认知」「人格偏好」「情绪与状态」三大板块。匿名可用、断点续答、答题零维度剧透；全部得分由确定性算法计算，不编造常模与信效度，筛查工具仅作觉察参考、不是临床诊断。
+              </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/tests"
-                className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-navy-700"
-              >
-                进入测试中心
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/science"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:bg-mist-50"
-              >
-                <BookOpen className="h-4 w-4 text-mist-500" />
-                查阅科学依据库
-              </Link>
-              <Link
-                href="/profile"
-                className="inline-flex items-center gap-2 rounded-lg border border-mist-200 bg-mist-50 px-5 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:bg-mist-100"
-              >
-                {actor.user ? "查看我的综合画像" : "登录保存 / 综合画像"}
-                <ArrowRight className="h-4 w-4 text-mist-500" />
-              </Link>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/tests"
+                  className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-navy-700"
+                >
+                  进入测试中心
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/science"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:bg-mist-50"
+                >
+                  <BookOpen className="h-4 w-4 text-mist-500" />
+                  查阅科学依据库
+                </Link>
+                <Link
+                  href="/profile"
+                  className="inline-flex items-center gap-2 rounded-lg border border-mist-200 bg-mist-50 px-5 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:bg-mist-100"
+                >
+                  {actor.user ? "查看我的综合画像" : "登录保存 / 综合画像"}
+                  <ArrowRight className="h-4 w-4 text-mist-500" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+                  <span className="text-xs font-semibold text-navy-900">
+                    三大主题板块 · {tests.length} 套 / {totalQuestions} 题
+                  </span>
+                  <Link
+                    href="/tests"
+                    className="text-xs font-medium text-navy-700 hover:text-navy-900"
+                  >
+                    全部测评 →
+                  </Link>
+                </div>
+                <div className="space-y-2.5">
+                  {PLATFORM_SECTIONS.map((sec) => {
+                    const secTests = tests.filter(
+                      (t) => getSectionForCategory(t.category).id === sec.id
+                    );
+                    const secQCount = secTests.reduce(
+                      (acc, t) => acc + t.questionCount,
+                      0
+                    );
+                    return (
+                      <a
+                        key={sec.id}
+                        href={`#section-${sec.id}`}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 transition-colors hover:border-mist-300 hover:bg-mist-50"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-navy-900">
+                            {sec.name}
+                          </p>
+                          <p className="mt-0.5 truncate text-xs text-slate-500">
+                            {secTests.map((t) => t.title).join(" · ")}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-md bg-white px-2.5 py-1 text-xs font-medium text-navy-700 shadow-2xs">
+                          {secTests.length} 套 · {secQCount} 题
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -185,7 +231,11 @@ export default async function HomePage() {
           if (sectionTests.length === 0) return null;
 
           return (
-            <div key={section.id}>
+            <div
+              key={section.id}
+              id={`section-${section.id}`}
+              className="scroll-mt-20"
+            >
               <div className="mb-4">
                 <h2 className="text-lg font-semibold text-navy-900 sm:text-xl">
                   {section.name}
@@ -275,7 +325,7 @@ export default async function HomePage() {
       </section>
 
       {/* 科学原则与数据伦理 */}
-      <section className="border-t border-slate-200 bg-white">
+      <section className="border-t border-slate-200 bg-slate-50/70">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="text-xl font-semibold text-navy-900">
@@ -287,7 +337,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-mist-50/50 p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
               <p className="text-sm font-semibold text-navy-900">
                 不伪造常模与信效度
               </p>
@@ -295,7 +345,7 @@ export default async function HomePage() {
                 真实样本不足 30 人（N&lt;30）一律锁定不输出统计数值；未验证量表如实标注「暂无经过验证的数据」，绝不展示虚假 IQ 与全球百分位。
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-mist-50/50 p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
               <p className="text-sm font-semibold text-navy-900">
                 确定性计分与 AI 护栏
               </p>
@@ -303,7 +353,7 @@ export default async function HomePage() {
                 确定性选项洗牌消除位置偏差；计分完全由服务端代码计算，外部 AI 输出须通过 Schema 与安全后置护栏双重校验，异常时无缝降级。
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-mist-50/50 p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
               <p className="text-sm font-semibold text-navy-900">
                 筛查非诊断与危机关怀
               </p>
@@ -311,7 +361,7 @@ export default async function HomePage() {
                 PHQ-9 / GAD-7 / PSS-10 明确标示非临床诊断；PSS-10 严守无公认分界原则；PHQ-9 第 9 题触发即时 12356 危机援助提示。
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-mist-50/50 p-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
               <div className="flex items-center gap-1.5 text-sm font-semibold text-navy-900">
                 <Lock className="h-3.5 w-3.5 text-mist-500" />
                 匿名可用与一键清除
