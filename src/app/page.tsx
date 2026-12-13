@@ -106,7 +106,7 @@ export default async function HomePage() {
                 核心与热门测评
               </h2>
               <p className="mt-1 text-sm text-slate-600">
-                高频直达入口：覆盖 MBTI 连续偏好、8 维认知任务、双轨情绪能力与 PHQ-9 情绪筛查。
+                高频直达入口：覆盖 MBTI 连续偏好、大五人格（IPIP-50）、8 维认知任务与 PHQ-9 情绪筛查。
               </p>
             </div>
             <Link

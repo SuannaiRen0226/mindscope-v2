@@ -8,7 +8,7 @@ export const mbtiMetadata: Omit<SeedTestDefinition, "questions"> = {
   evidenceTier: "unofficial_exploration",
   evidenceBadgeText: "非官方探索 · 16 型偏好",
   description:
-    "参考荣格心理类型理论与当代特质心理学对二分法类型论的反思所设计的 60 题情境偏好问卷，通过 E/I、S/N、T/F、J/P 四组连续分布光谱呈现您的日常能量朝向、信息采集与决策习惯。",
+    "参考荣格心理类型理论与当代特质心理学对二分法类型论的反思所设计的 80 题情境偏好问卷，通过 E/I、S/N、T/F、J/P 四组连续分布光谱呈现您的日常能量朝向、信息采集与决策习惯。",
   purpose:
     "以连续百分比光谱而非“非此即彼的刻板四字母标签”帮助理解自身偏好倾向，并在接近中间均衡区间时坦诚提示不确定性，避免自我设限。",
   theoreticalBasis:
@@ -17,7 +17,7 @@ export const mbtiMetadata: Omit<SeedTestDefinition, "questions"> = {
     "1. 本工具为 MindScope 团队独立编写的非官方探索问卷，并非官方版权 MBTI® 量表，亦不能作为职业准入、人才选拔或临床诊断依据。\n2. 实证心理学研究表明，多数人在四组维度上的得分更接近单峰连续正态分布而非绝对双峰分群；当某维度落在 45%–55% 中间地带时，重测可能出现类型字母切换。\n3. 人格偏好不代表能力高低或道德优劣，且会随角色要求与人生阶段灵活调适。",
   privacySummary:
     "支持匿名作答；所有偏好选择题均不代表优劣评价，服务器仅保存选项编号与统计维度分，您可随时在个人中心删除记录。",
-  estimatedMinutes: 15,
+  estimatedMinutes: 20,
   targetAge: "通用人群",
   targetAudience: "希望客观了解自身信息偏好、决策风格与行动节奏且重视科学边界的探索者",
   sortOrder: 3,
@@ -40,7 +40,7 @@ export const mbtiMetadata: Omit<SeedTestDefinition, "questions"> = {
     targetAge: "14+ 岁",
     targetPopulation: "一般公众个人风格探索与团队沟通风格理解（禁用于招聘淘汰或临床评估）",
     scoringMethodSummary:
-      "每组维度包含 15 道生活/工作情境偏好题（含四级梯度倾向题与带“看情况”中间项的三选一情境题，中间项两极各计 0.5 权重），输出 0%–100% 连续分布百分比，处于 45%–55% 时标记高不确定性。",
+      "每组维度包含 20 道生活/工作情境偏好题（含四级梯度倾向题与带“看情况/视场景”中间项的三选一情境题，中间项两极各计 0.5 权重），输出 0%–100% 连续分布百分比，处于 45%–55% 时标记高不确定性。",
     reliabilityCronbachAlpha: "暂无经过验证的数据（中文情境题库内部一致性待实证检验）",
     reliabilityMcdonaldsOmega: "暂无经过验证的数据",
     testRetestReliability: "暂无经过验证的数据（学术文献提示经典二分法类型在间隔数周至数月后存在较高比例字母变动，故本平台优先报告连续百分比）",

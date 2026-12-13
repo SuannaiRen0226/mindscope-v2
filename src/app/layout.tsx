@@ -15,7 +15,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: `MindScope（心智视界）${APP_RELEASE_LABEL} — 心理测评与个人认知分析平台`,
   description:
-    "以心理学理论、心理测量学与确定性计分工程为基础的个人测评与认知分析系统，涵盖思维认知、MBTI 偏好探索、双轨情商与 PHQ-9/GAD-7/PSS-10 情绪压力筛查。",
+    "以心理学理论、心理测量学与确定性计分工程为基础的个人测评与认知分析系统，涵盖思维认知、MBTI 偏好探索、大五人格（IPIP-50）、双轨情商与 PHQ-9/GAD-7/PSS-10 情绪压力筛查。",
 };
 
 export const dynamic = "force-dynamic";

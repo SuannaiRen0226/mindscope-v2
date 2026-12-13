@@ -1,10 +1,10 @@
-# MindScope（心智视界）v2.2.0
+# MindScope（心智视界）v2.2.1
 
-面向个人自我探索的科学心理测评与认知分析平台（融合精炼版）。聚焦**思维与认知**、**人格偏好**、**情绪与状态**三大主题板块，内置 **7 套精选测评（共 240 题）**，提供一键极简开测、智能自动切题、确定性洗牌与计分、多维可视化与分享摘要、AI 安全护栏、用户反馈闭环及教研后台实证统计/导出能力。
+面向个人自我探索的科学心理测评与认知分析平台（融合精炼版）。聚焦**思维与认知**、**人格偏好**、**情绪与状态**三大主题板块，内置 **7 套精选测评（共 286 题）**，提供全局随时登录与匿名记录合并、跨测评每项评分与综合评价、一键极简开测、智能自动切题、确定性洗牌与计分、多维可视化与分享摘要、AI 安全护栏、用户反馈闭环及教研后台实证统计/导出能力。
 
 ---
 
-## 一、v2.2.0 融合架构特性
+## 一、v2.2.1 融合架构特性
 
 本版本以本地 **Next.js 15.3 + React 19 + Tailwind CSS v4 + Drizzle ORM + PGlite / PostgreSQL** 零外部依赖双模底座为主干，在 v2.1.0 融合架构基础上完成题库全面加量、交互优化与研究反馈闭环：
 
@@ -25,18 +25,19 @@
    - 去除冗长勾选与刚性年龄阻断，一键极简开测并遵循《个人信息保护法》留存默认隐私记录；个人中心支持单条删除与一键彻底清空全部个人数据（含反馈记录）。
 5. **报告分享、用户反馈闭环与无损版本升级**：
    - 新增多形态结果 **分享摘要卡片**（一键复制纯文本）与报告底部 `.no-print` **3 秒反馈卡**；教研后台支持查看反馈统计及导出纯去标识化 JSON / UTF-8 BOM CSV 数据包。
-   - 当种子题库扩充（如 v1 升至 v2）或后台修改题目/计分规则时自动递增生成新 `testVersion`，历史已生成的测评结果始终绑定作答当时的版本。
+   - **全局登录弹窗与跨测评综合评分**：顶栏支持随时登录/注册/退出并合并匿名作答及反馈历史；个人中心与报告页顶部实时汇聚 7 套测评的独立评分与等权综合评价。
+   - 当种子题库扩充（如 v1 升至 v3）或后台修改题目/计分规则时自动递增生成新 `testVersion`，历史已生成的测评结果始终绑定作答当时的版本。
 
 ---
 
-## 二、三大板块与 7 套精选测评（共 240 题）
+## 二、三大板块与 7 套精选测评（共 286 题）
 
 | 板块 | 测评名称（Slug） | 题量 | 维度 / 结构 | 科学证据等级 | 核心理论与文献出处 |
 |---|---|---|---|---|---|
-| 思维与认知 | 多维认知能力评估（`cognitive`） | 64 题 | 8 维度（每维 2 基础 / 4 中等 / 2 高难，含 SVG 矩阵/手性旋转/工作记忆倒计时） | 探索性自研评估（非正式 IQ） | Cattell-Horn-Carroll (CHC) 模型（McGrew, 2009）；Raven 渐进矩阵（Raven, 2000）；Baddeley 工作记忆模型（Baddeley, 2000）；Wason 选择任务（Wason, 1968） |
-| 人格偏好 | MBTI 16 型人格偏好探索（`mbti`） | 60 题 | 4 组连续偏好轴（E/I、S/N、T/F、J/P，含中立“视情况”双极均分档及 45%–55% 不确定区提示） | 非官方探索工具（非临床诊断） | C.G. Jung 心理类型原型（Jung, 1921/1971）；McCrae & Costa (1989)；Pittenger (2005) |
+| 思维与认知 | 多维认知能力评估（`cognitive`） | 80 题 | 8 维度（每维 2 基础 / 5 中等 / 3 高难，含 SVG 矩阵/手性旋转/工作记忆倒计时） | 探索性自研评估（非正式 IQ） | Cattell-Horn-Carroll (CHC) 模型（McGrew, 2009）；Raven 渐进矩阵（Raven, 2000）；Baddeley 工作记忆模型（Baddeley, 2000）；Wason 选择任务（Wason, 1968） |
+| 人格偏好 | MBTI 16 型人格偏好探索（`mbti`） | 80 题 | 4 组连续偏好轴（E/I、S/N、T/F、J/P，每轴 20 题含中立“视情况”双极均分档及 45%–55% 不确定区提示） | 非官方探索工具（非临床诊断） | C.G. Jung 心理类型原型（Jung, 1921/1971）；McCrae & Costa (1989)；Pittenger (2005) |
 | 人格偏好 | 大五人格特质评估 IPIP-50（`bigfive`） | 50 题 | 5 维度连续特质谱（O/C/E/A/N，每维 10 题含正反向计分，5 点 Likert 量表） | 公开研究量表（中文待本土化验证） | Goldberg (1992/1999) IPIP-50 国际人格题库；Costa & McCrae (1992) 五因素模型 |
-| 情绪与状态 | 情商与情绪能力评估（`eq`） | 40 题 | 5 维度（20 道客观 SJT + 20 道含反向计分 Likert 自评，单独对照主客观差值） | 探索性自研评估（主客观双轨） | Salovey & Mayer (1990)；Mayer, Salovey & Caruso (2004/2008)；Gross (1998)；Davis (1983) |
+| 情绪与状态 | 情商与情绪能力评估（`eq`） | 50 题 | 5 维度（25 道客观 SJT + 25 道含反向计分 Likert 自评，单独对照主客观差值） | 探索性自研评估（主客观双轨） | Salovey & Mayer (1990)；Mayer, Salovey & Caruso (2004/2008)；Gross (1998)；Davis (1983) |
 | 情绪与状态 | 抑郁情绪筛查（`phq9`） | 9 题 | 单维 0–27 分（过去两周，文献分界 5/10/15/20，第 9 题安全监测） | 公开研究量表（中文待本土化验证） | Kroenke, Spitzer & Williams (2001), *JGIM* |
 | 情绪与状态 | 焦虑情绪筛查（`gad7`） | 7 题 | 单维 0–21 分（过去两周，文献分界 5/10/15） | 公开研究量表（中文待本土化验证） | Spitzer, Kroenke, Williams & Löwe (2006), *Archives of Internal Medicine* |
 | 情绪与状态 | 压力感受自评（`pss`） | 10 题 | 单维 0–40 分（过去一月，第 4/5/7/8 题反向计分，无公认分界仅报总分） | 公开研究量表（中文待本土化验证） | Cohen, Kamarck & Mermelstein (1983)；Cohen & Williamson (1988) |
@@ -60,19 +61,19 @@
 │   │   ├── admin/               # 教研后台管理与 N≥30 实证统计看板 (/admin)
 │   │   ├── about/               # 隐私条款与伦理规范 (/about)
 │   │   └── page.tsx             # 平台首页：热门直达 + 三大主题板块 (/)
-│   ├── components/              # Navbar, Footer, ThemeToggle, VisualStimulus, TakeAssessmentClient, ReportShareCard, ReportFeedbackCard 等
-│   ├── data/tests/              # 7 套测评题库（cognitive 64 / mbti 60 / bigfive 50 / eq 40 / phq9 9 / gad7 7 / pss 10，共 240 题）
+│   ├── components/              # Navbar, AuthModal, CompositeProfileCard, VisualStimulus, TakeAssessmentClient, ReportShareCard, ReportFeedbackCard 等
+│   ├── data/tests/              # 7 套测评题库（cognitive 80 / mbti 80 / bigfive 50 / eq 50 / phq9 9 / gad7 7 / pss 10，共 286 题）
 │   ├── db/
 │   │   ├── schema.ts            # Drizzle ORM 16 张表结构定义（含 user_feedbacks）
 │   │   ├── bootstrap.ts         # 幂等建表 SQL
 │   │   ├── index.ts             # PGlite / PostgreSQL 自动适配连接池与增量补种
 │   │   └── seed.ts / seed-cli.ts# 幂等初始化种子数据
 │   └── lib/
-│       ├── scoring/             # 确定性计分引擎（cognitive / eq / mbti / screening）
+│       ├── scoring/             # 确定性计分引擎（cognitive / eq + bigfive / mbti / screening / composite）
 │       ├── psychometrics/       # 确定性种子洗牌 (shuffle.ts) 与 N≥30 实证统计引擎 (stats.ts)
 │       ├── ai/                  # OpenAI 兼容封装、Zod 校验、后置安全护栏、限流与 8 段式规则降级
 │       ├── sections.ts          # 三大主题板块与首页热门排序单一数据源
-│       ├── version.ts           # 全局平台版本常量（v2.2.0）
+│       ├── version.ts           # 全局平台版本常量（v2.2.1）
 │       ├── auth.ts / password.ts# scrypt 密码哈希与 HMAC-SHA256 Cookie 鉴权
 │       ├── queries.ts           # 只读查询、答题零剧透脱敏与实时样本统计
 │       └── admin-versioning.ts  # 题库/计分更新自动版本递增工具
@@ -80,7 +81,8 @@
 │   ├── scoring.test.ts          # 核心计分引擎单元测试
 │   ├── db-api-flow.test.ts      # PGlite 全链路集成测试（含 7 套初始化、无损升级、反馈写入、PHQ-9 预警）
 │   ├── v21-features.test.ts     # v2.1 筛查、洗牌、AI 护栏、限流与 N≥30 统计单元测试
-│   └── v22-features.test.ts     # v2.2 大五人格 IPIP-50、MBTI 中间极与全局一致性测试
+│   ├── v22-features.test.ts     # v2.2 大五人格 IPIP-50、MBTI 中间极与全局一致性测试
+│   └── composite-profile.test.ts# 跨测评每项评分与综合评价引擎单元测试
 ├── CHANGELOG.md                 # 版本更新日志
 └── README.md                    # 项目总览与使用说明
 ```
@@ -140,7 +142,7 @@ ADMIN_PASSWORD=MindScopeAdmin2026!
 # 1. 安装依赖
 pnpm install
 
-# 2. 初始化建表并写入 7 套测评（240 题）及默认管理员（支持旧库无损增量补种与升级）
+# 2. 初始化建表并写入 7 套测评（286 题）及默认管理员（支持旧库无损增量补种与升级）
 pnpm db:seed
 
 # 3. 运行题库静态质量门禁、类型检查、ESLint、单元测试与生产构建

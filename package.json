@@ -1,6 +1,6 @@
 {
   "name": "mindscope",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "description": "MindScope（心智视界）v2.1.0 心理测评与个人认知分析平台",
   "scripts": {

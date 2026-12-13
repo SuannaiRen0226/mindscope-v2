@@ -9,10 +9,10 @@ interface LintIssue {
 }
 
 const EXPECTED_COUNTS: Record<string, number> = {
-  cognitive: 64,
-  mbti: 60,
+  cognitive: 80,
+  mbti: 80,
   bigfive: 50,
-  eq: 40,
+  eq: 50,
   phq9: 9,
   gad7: 7,
   pss: 10,
@@ -128,14 +128,14 @@ function runBankLint() {
       }
     });
 
-    // 认知 8 维度难度分布核查（每维 2 basic / 4 medium / 2 hard）
+    // 认知 8 维度难度分布核查（每维 2 basic / 5 medium / 3 hard）
     if (slug === "cognitive") {
       for (const dim of test.dimensions) {
         const dimQs = test.questions.filter((q) => q.dimensionCode === dim.code);
         const basic = dimQs.filter((q) => q.difficulty === "basic").length;
         const medium = dimQs.filter((q) => q.difficulty === "medium").length;
         const hard = dimQs.filter((q) => q.difficulty === "hard").length;
-        if (basic !== 2 || medium !== 4 || hard !== 2) {
+        if (basic !== 2 || medium !== 5 || hard !== 3) {
           err(
             slug,
             "difficulty-balance",
@@ -143,7 +143,7 @@ function runBankLint() {
           );
         }
       }
-      checks.push("cognitive: 8 维度难度梯度 2/4/2 OK");
+      checks.push("cognitive: 8 维度难度梯度 2/5/3 OK");
     }
 
     // PSS-10 反向题结构校验（第 4/5/7/8 题为反向计分）

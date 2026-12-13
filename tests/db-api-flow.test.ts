@@ -34,7 +34,7 @@ describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递
   it("幂等初始化、Big Five/EQ/MBTI/PHQ-9 计算、无损版本升级与用户反馈全链路", async () => {
     const res1 = await seedDatabase(db);
     expect(res1.seededTests).toBe(7);
-    expect(res1.seededQuestions).toBe(240);
+    expect(res1.seededQuestions).toBe(286);
 
     const res2 = await seedDatabase(db);
     expect(res2.seededTests).toBe(0);
@@ -140,15 +140,11 @@ describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递
         const count = perAxis[q.dimensionCode] ?? 0;
         perAxis[q.dimensionCode] = count + 1;
         const qOpts = mbtiOpts.filter((o) => o.questionId === q.id);
-        const middleOpt = qOpts.find((o) => o.pole === "middle");
-        const picked =
-          count >= 14 && middleOpt
-            ? middleOpt
-            : qOpts.find(
-                (o) =>
-                  o.pole === (count < 7 ? q.dimensionCode[0] : q.dimensionCode[1]) &&
-                  o.value === 2
-              )!;
+        const picked = qOpts.find(
+          (o) =>
+            o.pole === (count < 10 ? q.dimensionCode[0] : q.dimensionCode[1]) &&
+            o.value === 2
+        )!;
         return { questionId: q.id, selectedOptionId: picked.id };
       }),
       totalElapsedSec: 300,
@@ -180,7 +176,7 @@ describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递
     );
 
     expect(cloned.newVersionNumber).toBe(2);
-    expect(cloned.questionIdMap.size).toBe(40);
+    expect(cloned.questionIdMap.size).toBe(50);
 
     const [updatedEqTest] = await db
       .select()
@@ -188,12 +184,12 @@ describe("数据库全链路集成验证（Seed + 双轨计分 + 后台版本递
       .where(eq(schema.tests.id, eqTestRow.id));
     expect(updatedEqTest.activeVersionId).toBe(cloned.newVersionId);
 
-    // 原 v1 题库仍然完好保留 40 题
+    // 原 v1 题库仍然完好保留 50 题
     const v1Questions = await db
       .select()
       .from(schema.questions)
       .where(eq(schema.questions.versionId, eqVer.id));
-    expect(v1Questions).toHaveLength(40);
+    expect(v1Questions).toHaveLength(50);
 
     // 4. 验证 PHQ-9 筛查计分与第 9 题危机求助标记（12356 提示）
     const [phq9Row] = await db

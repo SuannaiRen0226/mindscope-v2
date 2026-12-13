@@ -47,12 +47,12 @@ function buildScoringInputs(def: SeedTestDefinition) {
   return { dimensions, questions };
 }
 
-describe("MindScope v2.2.0 大五人格 IPIP-50、MBTI 中间极与全局一致性", () => {
-  it("全局版本号为 2.2.0 且题库总计 7 套 240 题", () => {
-    expect(APP_VERSION).toBe("2.2.0");
+describe("MindScope v2.2.1 大五人格 IPIP-50、MBTI 中间极与全局一致性", () => {
+  it("全局版本号为 2.2.1 且题库总计 7 套 286 题", () => {
+    expect(APP_VERSION).toBe("2.2.1");
     expect(SEED_TESTS).toHaveLength(7);
     const total = SEED_TESTS.reduce((acc, t) => acc + t.questions.length, 0);
-    expect(total).toBe(240);
+    expect(total).toBe(286);
   });
 
   it("Big Five IPIP-50 正反向计分与确定性报告通过护栏且无主客观差值字段", () => {
@@ -104,7 +104,7 @@ describe("MindScope v2.2.0 大五人格 IPIP-50、MBTI 中间极与全局一致�
     const middleQs = questions.filter((q) =>
       q.options.some((o) => o.pole === "middle")
     );
-    expect(middleQs).toHaveLength(20);
+    expect(middleQs).toHaveLength(40);
 
     const answers: ScoringAnswerInput[] = middleQs.map((q) => ({
       questionId: q.id,

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { asc, eq, inArray } from "drizzle-orm";
+import { asc, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
 import { canAccessRecord, getActorIdentity } from "@/lib/auth";
@@ -63,30 +63,35 @@ export async function POST(
       }
     }
 
-    // 同步客户端随提交附带的增量作答兜底
+    // 同步客户端随提交附带的增量作答兜底（单次批量 upsert，避免多题并发阻塞 Vercel Serverless）
     const payloadAnswers = parsed.data.answers ?? [];
     if (payloadAnswers.length > 0) {
+      const deduped = new Map<string, (typeof payloadAnswers)[number]>();
       for (const item of payloadAnswers) {
-        await db
-          .insert(schema.userAnswers)
-          .values({
-            id: `ans_${randomUUID()}`,
-            sessionId,
-            questionId: item.questionId,
-            selectedOptionId: item.selectedOptionId,
-            numericValue: item.numericValue ?? null,
-            reactionTimeMs: item.reactionTimeMs ?? null,
-          })
-          .onConflictDoUpdate({
-            target: [schema.userAnswers.sessionId, schema.userAnswers.questionId],
-            set: {
-              selectedOptionId: item.selectedOptionId,
-              numericValue: item.numericValue ?? null,
-              reactionTimeMs: item.reactionTimeMs ?? null,
-              answeredAt: new Date(),
-            },
-          });
+        deduped.set(item.questionId, item);
       }
+      const now = new Date();
+      const batch = Array.from(deduped.values()).map((item) => ({
+        id: `ans_${randomUUID()}`,
+        sessionId,
+        questionId: item.questionId,
+        selectedOptionId: item.selectedOptionId,
+        numericValue: item.numericValue ?? null,
+        reactionTimeMs: item.reactionTimeMs ?? null,
+        answeredAt: now,
+      }));
+      await db
+        .insert(schema.userAnswers)
+        .values(batch)
+        .onConflictDoUpdate({
+          target: [schema.userAnswers.sessionId, schema.userAnswers.questionId],
+          set: {
+            selectedOptionId: sql`excluded.selected_option_id`,
+            numericValue: sql`excluded.numeric_value`,
+            reactionTimeMs: sql`excluded.reaction_time_ms`,
+            answeredAt: now,
+          },
+        });
     }
 
     const [tests, versions, dimensions, questionRows, savedAnswers] =

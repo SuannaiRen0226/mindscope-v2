@@ -27,69 +27,81 @@ async function insertVersionPayload(
     })
     .onConflictDoNothing();
 
-  for (let dIdx = 0; dIdx < def.dimensions.length; dIdx++) {
-    const dim = def.dimensions[dIdx];
+  const dimRows = def.dimensions.map((dim, dIdx) => ({
+    id: `dim_${def.slug}_v${versionNumber}_${dim.code}`,
+    versionId,
+    code: dim.code,
+    name: dim.name,
+    shortName: dim.shortName,
+    description: dim.description,
+    interpretationLow: dim.interpretationLow,
+    interpretationMid: dim.interpretationMid,
+    interpretationHigh: dim.interpretationHigh,
+    poleLeft: dim.poleLeft ?? null,
+    poleRight: dim.poleRight ?? null,
+    sortOrder: dIdx + 1,
+  }));
+  if (dimRows.length > 0) {
     await db
       .insert(schema.testDimensions)
-      .values({
-        id: `dim_${def.slug}_v${versionNumber}_${dim.code}`,
-        versionId,
-        code: dim.code,
-        name: dim.name,
-        shortName: dim.shortName,
-        description: dim.description,
-        interpretationLow: dim.interpretationLow,
-        interpretationMid: dim.interpretationMid,
-        interpretationHigh: dim.interpretationHigh,
-        poleLeft: dim.poleLeft ?? null,
-        poleRight: dim.poleRight ?? null,
-        sortOrder: dIdx + 1,
-      })
+      .values(dimRows)
       .onConflictDoNothing();
   }
+
+  const questionRows: Array<typeof schema.questions.$inferInsert> = [];
+  const optionRows: Array<typeof schema.questionOptions.$inferInsert> = [];
 
   for (let qIdx = 0; qIdx < def.questions.length; qIdx++) {
     const q = def.questions[qIdx];
     const qNum = String(qIdx + 1).padStart(2, "0");
     const questionId = `q_${def.slug}_v${versionNumber}_${qNum}`;
 
-    await db
-      .insert(schema.questions)
-      .values({
-        id: questionId,
-        versionId,
-        dimensionCode: q.dimensionCode,
-        secondaryDimensionCode: q.secondaryDimensionCode ?? null,
-        questionType: q.questionType,
-        assessmentMode: q.assessmentMode,
-        prompt: q.prompt,
-        stimulus: q.stimulus ?? null,
-        difficulty: q.difficulty ?? null,
-        reverseScored: q.reverseScored ?? false,
-        timeLimitSec: q.timeLimitSec ?? null,
-        theoreticalNote: q.theoreticalNote ?? null,
-        explanation: q.explanation ?? null,
-        weight: q.weight ?? 1,
-        sortOrder: qIdx + 1,
-      })
-      .onConflictDoNothing();
+    questionRows.push({
+      id: questionId,
+      versionId,
+      dimensionCode: q.dimensionCode,
+      secondaryDimensionCode: q.secondaryDimensionCode ?? null,
+      questionType: q.questionType,
+      assessmentMode: q.assessmentMode,
+      prompt: q.prompt,
+      stimulus: q.stimulus ?? null,
+      difficulty: q.difficulty ?? null,
+      reverseScored: q.reverseScored ?? false,
+      timeLimitSec: q.timeLimitSec ?? null,
+      theoreticalNote: q.theoreticalNote ?? null,
+      explanation: q.explanation ?? null,
+      weight: q.weight ?? 1,
+      sortOrder: qIdx + 1,
+    });
 
     for (let oIdx = 0; oIdx < q.options.length; oIdx++) {
       const opt = q.options[oIdx];
-      await db
-        .insert(schema.questionOptions)
-        .values({
-          id: `opt_${def.slug}_v${versionNumber}_${qNum}_${opt.label}`,
-          questionId,
-          label: opt.label,
-          text: opt.text,
-          value: opt.value,
-          pole: opt.pole ?? null,
-          isCorrect: opt.isCorrect ?? false,
-          sortOrder: oIdx + 1,
-        })
-        .onConflictDoNothing();
+      optionRows.push({
+        id: `opt_${def.slug}_v${versionNumber}_${qNum}_${opt.label}`,
+        questionId,
+        label: opt.label,
+        text: opt.text,
+        value: opt.value,
+        pole: opt.pole ?? null,
+        isCorrect: opt.isCorrect ?? false,
+        sortOrder: oIdx + 1,
+      });
     }
+  }
+
+  if (questionRows.length > 0) {
+    await db
+      .insert(schema.questions)
+      .values(questionRows)
+      .onConflictDoNothing();
+  }
+
+  const OPTION_BATCH_SIZE = 150;
+  for (let i = 0; i < optionRows.length; i += OPTION_BATCH_SIZE) {
+    await db
+      .insert(schema.questionOptions)
+      .values(optionRows.slice(i, i + OPTION_BATCH_SIZE))
+      .onConflictDoNothing();
   }
 
   return versionId;

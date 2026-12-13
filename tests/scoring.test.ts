@@ -34,20 +34,20 @@ function toScoringQuestions(def: SeedTestDefinition): ScoringQuestionInput[] {
 
 describe("题库结构完整性校验", () => {
   it("七大测评题量与正确选项约束准确无误", () => {
-    expect(cognitiveTest.questions).toHaveLength(64);
+    expect(cognitiveTest.questions).toHaveLength(80);
     for (const q of cognitiveTest.questions) {
       const correctCount = q.options.filter((o) => o.isCorrect).length;
       expect(correctCount).toBe(1);
     }
 
-    expect(eqTest.questions).toHaveLength(40);
+    expect(eqTest.questions).toHaveLength(50);
     const objEq = eqTest.questions.filter((q) => q.assessmentMode === "objective_task");
     const subjEq = eqTest.questions.filter((q) => q.assessmentMode === "self_report");
-    expect(objEq).toHaveLength(20);
-    expect(subjEq).toHaveLength(20);
+    expect(objEq).toHaveLength(25);
+    expect(subjEq).toHaveLength(25);
     expect(subjEq.some((q) => q.reverseScored)).toBe(true);
 
-    expect(mbtiTest.questions).toHaveLength(60);
+    expect(mbtiTest.questions).toHaveLength(80);
     for (const q of mbtiTest.questions) {
       expect(q.options.length).toBeGreaterThanOrEqual(3);
       for (const o of q.options) {
@@ -78,17 +78,17 @@ describe("认知能力评估确定性计分", () => {
       dimensions: cognitiveTest.dimensions,
       questions,
       answers,
-      totalElapsedSec: 320,
+      totalElapsedSec: 400,
     });
 
     expect(out.rawSummary.overallAccuracyPercent).toBe(100);
-    expect(out.rawSummary.totalCorrect).toBe(64);
+    expect(out.rawSummary.totalCorrect).toBe(80);
     expect(out.dimensionScores.every((d) => d.normalizedScore === 100)).toBe(true);
     expect(out.difficultyBreakdown?.every((b) => b.accuracyPercent === 100)).toBe(true);
-    expect(out.timingStats.totalElapsedSec).toBe(320);
+    expect(out.timingStats.totalElapsedSec).toBe(400);
     expect(out.timingStats.averageSecPerQuestion).toBe(5);
     expect(out.timingStats.fastestSec).toBe(4);
-    expect(out.timingStats.slowestSec).toBe(10.3);
+    expect(out.timingStats.slowestSec).toBe(11.9);
   });
 
   it("全错时返回 0% 且各难度层准确率为 0%", () => {
@@ -142,7 +142,7 @@ describe("认知能力评估确定性计分", () => {
 
     expect(out.rawSummary.answeredCount).toBe(16);
     expect(out.rawSummary.totalCorrect).toBe(16);
-    expect(out.rawSummary.overallAccuracyPercent).toBe(25);
+    expect(out.rawSummary.overallAccuracyPercent).toBe(20);
     const basic = out.difficultyBreakdown?.find((d) => d.difficulty === "basic");
     const medium = out.difficultyBreakdown?.find((d) => d.difficulty === "medium");
     expect(basic?.accuracyPercent).toBe(100);
@@ -295,21 +295,17 @@ describe("MBTI 连续谱与中间临界区识别", () => {
   });
 
   it("精确 50%/50% 与 45%-55% 临界区识别并记录不确定提示", () => {
-    // 每轴 15 题：前 7 题选左极 value=2，接着 7 题选右极 value=2，第 15 题选 middle 等分 -> 精确 50%/50%
+    // 每轴 20 题：前 10 题选左极 value=2，后 10 题选右极 value=2 -> 精确 50%/50%
     const perDimCounter: Record<string, number> = {};
     const answers: ScoringAnswerInput[] = questions.map((q) => {
       const idx = perDimCounter[q.dimensionCode] ?? 0;
       perDimCounter[q.dimensionCode] = idx + 1;
       const poleLeft = q.dimensionCode[0];
       const poleRight = q.dimensionCode[1];
-      const middleOpt = q.options.find((o) => o.pole === "middle");
-      const opt =
-        idx >= 14 && middleOpt
-          ? middleOpt
-          : q.options.find(
-              (o) =>
-                o.pole === (idx < 7 ? poleLeft : poleRight) && o.value === 2
-            )!;
+      const opt = q.options.find(
+        (o) =>
+          o.pole === (idx < 10 ? poleLeft : poleRight) && o.value === 2
+      )!;
       return { questionId: q.id, selectedOptionId: opt.id };
     });
 

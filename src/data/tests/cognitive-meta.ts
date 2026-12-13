@@ -8,7 +8,7 @@ export const cognitiveMetadata: Omit<SeedTestDefinition, "questions"> = {
   evidenceTier: "exploratory_self_developed",
   evidenceBadgeText: "探索性自研评估 · 非正式 IQ",
   description:
-    "参考 Cattell-Horn-Carroll（CHC）认知能力结构与经典流体智力测量范式构建的 8 维度 64 题认知任务集，通过图形矩阵、数列、空间旋转、短时工作记忆与多步骤推理考察个体的认知加工特点。",
+    "参考 Cattell-Horn-Carroll（CHC）认知能力结构与经典流体智力测量范式构建的 8 维度 80 题认知任务集，通过图形矩阵、数列、空间旋转、短时工作记忆与多步骤推理考察个体的认知加工特点。",
   purpose:
     "帮助测试者了解自身在逻辑、抽象、数字、语言、空间、工作记忆、模式识别与问题解决 8 个维度的相对表现及不同难度梯度下的准确率与反应耗时特征，而非给出单一智力标签。",
   theoreticalBasis:
@@ -17,7 +17,7 @@ export const cognitiveMetadata: Omit<SeedTestDefinition, "questions"> = {
     "1. 本题库为平台基于认知心理学范式独立编写的探索性评估，尚未建立大规模中国人群代表性常模，也未完成正式信效度检验。\n2. 严禁将本测试得分直接换算为正式韦氏（WAIS）或瑞文（Raven）标准 IQ 分数，亦不提供虚假全球百分位排名。\n3. 作答状态、疲劳度、屏幕尺寸及网络环境均可能影响表现。",
   privacySummary:
     "支持完全匿名作答；原始答题与作答耗时仅用于生成您的本次个人报告，不会用于广告定向或未授权的第三方分享，您可随时在个人中心彻底删除记录。",
-  estimatedMinutes: 28,
+  estimatedMinutes: 34,
   targetAge: "通用人群",
   targetAudience: "希望客观了解自身多维认知加工偏好、推理习惯与解题策略的人群",
   sortOrder: 1,

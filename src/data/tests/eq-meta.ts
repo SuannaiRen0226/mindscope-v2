@@ -8,7 +8,7 @@ export const eqMetadata: Omit<SeedTestDefinition, "questions"> = {
   evidenceTier: "exploratory_self_developed",
   evidenceBadgeText: "探索性自研评估 · 主客观双轨",
   description:
-    "参考 Mayer-Salovey 四分支情绪智力模型与多维共情框架构建的双轨评估，通过 20 道客观情境判断任务（SJT）与 20 道主观自评量表题，考察情绪识别、理解、调节、运用与共情五个维度。",
+    "参考 Mayer-Salovey 四分支情绪智力模型与多维共情框架构建的双轨评估，通过 25 道客观情境判断任务（SJT）与 25 道主观自评量表题，考察情绪识别、理解、调节、运用与共情五个维度。",
   purpose:
     "区分“你在实际复杂情境中如何识别与处理情绪”（能力任务倾向）与“你主观认为自己通常如何应对情绪”（自我效能信念），帮助发现主客观表现的一致性或偏差。",
   theoreticalBasis:
@@ -17,7 +17,7 @@ export const eqMetadata: Omit<SeedTestDefinition, "questions"> = {
     "1. 本评估为平台依据公开情绪心理学模型独立设计的探索性工具，尚未经过大样本常模标定与正式心理测量学信效度检验。\n2. 不得将本评估结果称为标准化商业 EQ 分数（如 MSCEIT 或 EQ-i 标准分），也不应用于招聘筛选或临床情绪障碍诊断。\n3. 情境判断任务反映知识层面的有效策略识别，实际高压情景下的真实行为仍受即时状态与环境支持影响。",
   privacySummary:
     "支持匿名评测，您的情绪作答记录仅用于生成个人分析报告与主客观对照视图；您可在个人中心随时删除单条报告或彻底清空所有数据。",
-  estimatedMinutes: 18,
+  estimatedMinutes: 22,
   targetAge: "通用人群",
   targetAudience: "希望客观检视自身情绪觉察、调节策略及人际共情边界感的成年人与青少年",
   sortOrder: 2,
@@ -40,13 +40,13 @@ export const eqMetadata: Omit<SeedTestDefinition, "questions"> = {
     targetAge: "14+ 岁",
     targetPopulation: "一般成年人及青少年自我探索与人际沟通反思",
     scoringMethodSummary:
-      "每维度含 4 题客观 SJT（按专家策略一致性赋 0/1/2/3 分）与 4 题 5 点 Likert 自评（反向题按 6 - 原值转换），各占 50% 权重合成为 0–100 内部综合尺度，并单独对比主客观差距。",
+      "每维度含 5 题客观 SJT（按专家策略一致性赋 0/1/2/3 分）与 5 题 5 点 Likert 自评（反向题按 6 - 原值转换），各占 50% 权重合成为 0–100 内部综合尺度，并单独对比主客观差距。",
     reliabilityCronbachAlpha: "暂无经过验证的数据（需积累大样本施测后实证测算）",
     reliabilityMcdonaldsOmega: "暂无经过验证的数据",
     testRetestReliability: "暂无经过验证的数据",
     reliabilityDetail: [
-      { dimension: "客观情境判断子量表（20 题）", status: "待验证", value: "暂无经过验证的数据", note: "SJT 题目常呈多维度负荷，后续需检验分量表 Omega 与内部一致性" },
-      { dimension: "主观自评子量表（20 题）", status: "待验证", value: "暂无经过验证的数据", note: "含反向题防反应偏差，信度待样本收集后实证检验" },
+      { dimension: "客观情境判断子量表（25 题）", status: "待验证", value: "暂无经过验证的数据", note: "SJT 题目常呈多维度负荷，后续需检验分量表 Omega 与内部一致性" },
+      { dimension: "主观自评子量表（25 题）", status: "待验证", value: "暂无经过验证的数据", note: "含反向题防反应偏差，信度待样本收集后实证检验" },
     ],
     validityContent: "理论构念映射完成（覆盖情绪智力四分支与共情双成分），外部专家盲审评分待补充（待验证）",
     validityConstruct: "待验证（尚未完成验证性因素分析 CFA）",
